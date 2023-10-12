@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: WooCommerce Advanced Shipment Tracking\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2020-11-11 09:34+0000\n"
-"PO-Revision-Date: 2022-11-15 13:02+0000\n"
+"PO-Revision-Date: 2023-10-10 09:59+0000\n"
 "Last-Translator: John Doe\n"
 "Language-Team: Spanish (Spain)\n"
 "Language: es_ES\n"
@@ -12,36 +12,40 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Loco https://localise.biz/\n"
-"X-Loco-Version: 2.6.3; wp-6.1"
+"X-Loco-Version: 2.6.6; wp-6.3.1"
 
-#. %s: search WooCommerce plugin link
-#: includes/views/admin_options_shipping_provider.php:92
-#, php-format
-msgid "<a href=\"%s\" target=\"blank\">documentation</a>"
-msgstr "<a href=\"%s\" target=\"blank\">documentación</a>"
+#: includes/class-ast-integration-options.php:188
+msgid "3plwinner"
+msgstr "3plganador"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:2069
+#: includes/class-wc-advanced-shipment-tracking-admin.php:2106
+msgid "Add"
+msgstr "Agregar"
+
+#: includes/class-wc-advanced-shipment-tracking-admin.php:2054
 msgid "Add API Name alias"
 msgstr "Agregar alias de nombre de API"
 
-#: includes/views/admin_options_shipping_provider.php:66
+#: includes/views/edit_shipping_provider.php:103
 #| msgid ""
-#| "Add API name aliases to map Shipping providers names with the provider "
+#| "Add API name aliases to map \tShipping providers names with the provider "
 #| "names that are updated in the shipment tracking API by external shipping "
 #| "services"
 msgid ""
-"Add API name aliases to map \tShipping providers names with the provider "
-"names that are updated in the shipment tracking API by external shipping "
-"services"
+"Add API name aliases to map Shipping carriers names with the carrier names "
+"that are updated in the shipment tracking API by external shipping services"
 msgstr ""
-"Agregue alias de nombre de API para asignar nombres de proveedores de envío "
-"con los nombres de proveedores que se actualizan en la API de seguimiento de "
-"envío por servicios de envío externos"
+"Agregue alias de nombres de API para asignar los nombres de los "
+"transportistas de envío con los nombres de los transportistas que los "
+"servicios de envío externos actualizan en la API de seguimiento de envíos."
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:1558
-#: includes/class-wc-advanced-shipment-tracking-admin.php:1670
-msgid "Add Custom Provider"
-msgstr "Agregar proveedor personalizado"
+#: includes/views/admin_options_shipping_provider.php:32
+msgid "Add Carriers"
+msgstr "Agregar transportistas"
+
+#: includes/views/admin_options_shipping_provider.php:64
+msgid "Add Custom Carrier"
+msgstr "Agregar transportista personalizado"
 
 #. Description of the plugin
 msgid ""
@@ -56,11 +60,17 @@ msgstr ""
 "clientes (en el panel de pedidos) y en el correo electrónico completo de "
 "pedidos de WooCommerce."
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:515
+#: includes/class-wc-advanced-shipment-tracking-admin.php:1590
+#: includes/class-wc-advanced-shipment-tracking-admin.php:1676
+#: includes/views/admin_options_shipping_provider.php:53
+msgid "Add Shipping Carriers"
+msgstr "Agregar transportistas de envío"
+
+#: includes/class-wc-advanced-shipment-tracking-admin.php:534
 msgid "add the [wcast-track-order] shortcode in the selected page."
 msgstr "agregue el código corto [wcast-track-order] en la página seleccionada."
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:1530
+#: includes/class-wc-advanced-shipment-tracking-admin.php:1526
 msgid "Add Tracking"
 msgstr "Agregar seguimiento"
 
@@ -68,22 +78,14 @@ msgstr "Agregar seguimiento"
 msgid "Add Tracking - order\t"
 msgstr "Agregar seguimiento: pedido"
 
-#: includes/class-wc-advanced-shipment-tracking.php:530
+#: includes/class-wc-advanced-shipment-tracking.php:316
+#: includes/class-wc-advanced-shipment-tracking.php:452
 msgid "Add Tracking Info"
 msgstr "Agregar información de seguimiento"
 
-#: includes/views/admin_options_settings.php:29
-#| msgid "Add Tracking action "
-msgid "Add Tracking Options"
-msgstr "Acción \"Agregar seguimiento\""
-
-#: includes/class-wc-advanced-shipment-tracking-admin.php:633
+#: includes/class-wc-advanced-shipment-tracking-admin.php:732
 msgid "Add Tracking Order action"
 msgstr "Agregar acción de orden de seguimiento"
-
-#: includes/class-wc-advanced-shipment-tracking-admin.php:730
-msgid "Additional Order Emails Display"
-msgstr "Visualización de correos electrónicos de pedidos adicionales"
 
 #: includes/customizer/ast-customizer.php:482
 msgid "Additional text after header"
@@ -93,17 +95,25 @@ msgstr "Texto adicional después del encabezado"
 msgid "Advanced Shipment Tracking for WooCommerce"
 msgstr "Seguimiento avanzado de envíos para WooCommerce"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:1607
+#: includes/class-ast-integration-options.php:212
+msgid "AliExpress Dropshipping"
+msgstr "Envío directo de AliExpress"
+
+#: includes/class-wc-advanced-shipment-tracking-admin.php:1639
 msgid "API aliases"
 msgstr "Alias de API"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:755
+#: includes/class-wc-advanced-shipment-tracking-admin.php:754
 msgid "API Date Format"
 msgstr "Formato de fecha de API"
 
-#: includes/views/admin_options_shipping_provider.php:68
+#: includes/views/edit_shipping_provider.php:106
 msgid "API Name"
 msgstr "Nombre de API"
+
+#: includes/class-wc-advanced-shipment-tracking-admin.php:176
+msgid "Are you sure you want to delete this shipping carrier?"
+msgstr "¿Está seguro de que desea eliminar este transportista de envío?"
 
 #: includes/customizer/ast-customizer.php:89
 msgid "AST Customizer"
@@ -146,10 +156,35 @@ msgstr "Tamaño del botón"
 msgid "Button text"
 msgstr "Botón de texto"
 
+#: includes/class-ast-integration-options.php:272
+msgid "Byrd Fulfillment"
+msgstr "Cumplimiento de Byrd"
+
 #: includes/api/class-wc-advanced-shipment-tracking-rest-api-controller.php:222
 msgid "Cannot create existing order shipment tracking."
 msgstr ""
 "No se puede crear el seguimiento de envío de pedidos existente.\n"
+
+#: includes/views/admin_options_shipping_provider.php:89
+#: includes/views/edit_shipping_provider.php:89
+msgid "Carrier Name"
+msgstr "Nombre de la compañía"
+
+#: includes/views/admin_options_shipping_provider.php:141
+msgid "Carriers Added"
+msgstr "Transportistas agregados"
+
+#: includes/views/admin_options_shipping_provider.php:143
+msgid "Carriers Deleted"
+msgstr "Transportistas eliminados"
+
+#: includes/views/admin_options_shipping_provider.php:142
+msgid "Carriers Updated"
+msgstr "Transportistas actualizados"
+
+#: includes/class-ast-integration-options.php:98
+msgid "CartRover"
+msgstr "CarroRover"
 
 #: includes/class-wc-advanced-shipment-tracking-settings.php:225
 msgid "Change order status to"
@@ -172,46 +207,69 @@ msgstr ""
 msgid "Choose for which Order status to display"
 msgstr "Elegir en qué Estados de pedido mostrar"
 
-#: includes/views/admin_options_bulk_upload.php:33
+#: includes/class-wc-advanced-shipment-tracking-admin.php:755
+msgid ""
+"Choose the date format that you use when updating the shipment tracking API "
+"endpoint from external sources"
+msgstr ""
+"Elija el formato de fecha que utiliza al actualizar el punto final de la API "
+"de seguimiento de envíos desde fuentes externas"
+
+#: includes/views/admin_options_bulk_upload.php:30
 msgid "Choose the Shipped Date format"
 msgstr "Elija el formato de fecha de envío"
 
-#: includes/class-wc-advanced-shipment-tracking.php:480
+#: includes/class-wc-advanced-shipment-tracking-admin.php:733
+msgid ""
+"Choose which Order Status in your store you would like to display Add the "
+"Tracking icon in the Order Actions menu."
+msgstr ""
+"Elija qué estado del pedido en su tienda le gustaría mostrar. Agregue el "
+"ícono de Seguimiento en el menú Acciones del pedido."
+
+#: includes/class-wc-advanced-shipment-tracking.php:402
 msgid "Completed"
 msgstr "Terminada"
 
-#: includes/views/admin_options_bulk_upload.php:56
+#: includes/views/admin_options_bulk_upload.php:53
 msgid "Continue"
 msgstr "Seguir"
 
-#: includes/views/admin_options_shipping_provider.php:73
+#: includes/views/admin_options_shipping_provider.php:99
 msgid "Country"
 msgstr "País"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:273
-#: includes/class-wc-advanced-shipment-tracking-admin.php:277
-#: includes/views/admin_options_bulk_upload.php:9
+#: includes/class-wc-advanced-shipment-tracking-admin.php:292
+#: includes/class-wc-advanced-shipment-tracking-admin.php:296
 msgid "CSV Import"
 msgstr "Importación CSV"
 
-#: includes/views/admin_options_shipping_provider.php:66
+#: includes/views/edit_shipping_provider.php:102
 msgid "Custom API name"
 msgstr "Nombre de API personalizado"
 
-#: includes/views/admin_options_shipping_provider.php:62
+#: includes/views/admin_options_shipping_provider.php:90
+msgid "Custom Carrier"
+msgstr "Transportista personalizado"
+
+#: includes/views/admin_options_shipping_provider.php:94
+msgid "Custom Display Name"
+msgstr "Nombre para mostrar personalizado"
+
+#: includes/views/edit_shipping_provider.php:95
 msgid "Custom display name"
 msgstr "Nombre de visualización personalizado"
 
-#: includes/views/admin_options_shipping_provider.php:83
+#: includes/views/admin_options_shipping_provider.php:118
 msgid "Custom URL"
 msgstr "URL personalizada"
 
-#: includes/views/admin_options_settings.php:45
-msgid "Customer View"
-msgstr "Vista del cliente"
+#: includes/class-ast-integration-options.php:170
+msgid "CustomCat"
+msgstr "Gato personalizado"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:412
-#: includes/class-wc-advanced-shipment-tracking-admin.php:532
+#: includes/class-wc-advanced-shipment-tracking-admin.php:431
+#: includes/class-wc-advanced-shipment-tracking-admin.php:551
 msgid "Customize"
 msgstr "Personalizar"
 
@@ -220,16 +278,27 @@ msgid "Dark Font"
 msgstr ""
 "Fuente oscura\n"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:166
+#: includes/class-wc-advanced-shipment-tracking-admin.php:175
 msgid "Data saved successfully."
 msgstr "Datos guardados exitosamente."
 
-#: includes/class-wc-advanced-shipment-tracking-settings.php:549
-#: includes/class-wc-advanced-shipment-tracking.php:382
+#: includes/class-wc-advanced-shipment-tracking-settings.php:552
 msgid "Date shipped:"
 msgstr "Fecha de envío:"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:903
+#: includes/class-ast-integration-options.php:176
+msgid "Dear Systems"
+msgstr "Estimados sistemas"
+
+#: includes/class-wc-advanced-shipment-tracking-admin.php:1661
+msgid "Delete"
+msgstr "Borrar"
+
+#: includes/views/admin_options_shipping_provider.php:27
+msgid "Delete Selected"
+msgstr "Eliminar seleccionado"
+
+#: includes/class-wc-advanced-shipment-tracking-admin.php:921
 #: includes/class-wc-advanced-shipment-tracking-settings.php:141
 #: includes/class-wc-advanced-shipment-tracking-settings.php:159
 #: includes/class-wc-advanced-shipment-tracking-settings.php:213
@@ -244,18 +313,39 @@ msgid_plural "Delivered <span class=\"count\">(%s)</span>"
 msgstr[0] "Entregado <span class=\"count\">(%s)</span>"
 msgstr[1] "Entregado <span class=\"count\">(%s)</span>"
 
+#: includes/views/admin_options_shipping_provider.php:34
+msgid "Deselect All"
+msgstr "Deseleccionar todo"
+
+#: includes/class-ast-integration-options.php:146
+msgid "DHL Shipping Germany for WooCommerce"
+msgstr "Envío DHL Alemania para WooCommerce"
+
+#: includes/class-ast-integration-options.php:194
+msgid "Dianxiaomi"
+msgstr "Dianxiaomi"
+
 #: includes/customizer/ast-customizer.php:499
 msgid "Display shipment status section"
 msgstr "Mostrar la sección de estado del envío"
 
-#: includes/views/admin_options_bulk_upload.php:118
+#: includes/views/admin_options_bulk_upload.php:115
 #| msgid "Download sample csv"
 msgid "Download \tsample csv"
 msgstr "Descargar csv de muestra"
 
-#: includes/views/admin_options_shipping_provider.php:52
-msgid "Edit Shipping Provider"
-msgstr "Edit Shipping Provider"
+#: includes/class-wc-advanced-shipment-tracking-admin.php:1660
+msgid "Edit"
+msgstr "Editar"
+
+#: includes/views/edit_shipping_provider.php:41
+#| msgid "Edit Shipping Provider"
+msgid "Edit Shipping Carrier"
+msgstr "Editar transportista"
+
+#: includes/class-ast-integration-options.php:200
+msgid "EIZ"
+msgstr "ZIE"
 
 #: includes/customizer/ast-customizer.php:390
 #: includes/customizer/ast-customizer.php:391
@@ -291,38 +381,34 @@ msgstr "Tipo de correo electrónico"
 msgid "Enable email"
 msgstr "Habilitar correo electrónico"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:737
-msgid "Enable Track button in orders history (actions)"
-msgstr ""
-"Habilitar el botón de seguimiento en el historial de pedidos (acciones)"
+#: includes/class-ast-integration-options.php:73
+msgid "Enable Integration"
+msgstr "Habilitar integración"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:1996
+#: includes/class-wc-advanced-shipment-tracking-admin.php:1953
+#: includes/class-wc-advanced-shipment-tracking-admin.php:1970
 msgid "Filter by shipping provider"
 msgstr "Filtrar por proveedor de envío"
 
-#: includes/class-wc-advanced-shipment-tracking-settings.php:560
+#: includes/class-wc-advanced-shipment-tracking-settings.php:562
 msgid "Fulfill Order"
 msgstr "Cumplir con la orden"
 
-#: includes/views/admin_options_settings.php:77
-msgid "Fulfillment Dashboard"
-msgstr "Panel de Cumplimiento"
-
+#: includes/class-wc-advanced-shipment-tracking-admin.php:335
+#: includes/class-wc-advanced-shipment-tracking-admin.php:339
 #: includes/views/admin_options_settings.php:13
-#| msgid "Fulfillement WorkFlow"
-msgid "Fulfillment WorkFlow"
-msgstr "Flujo de trabajo de cumplimiento"
-
-#: includes/class-wc-advanced-shipment-tracking-admin.php:316
-#: includes/class-wc-advanced-shipment-tracking-admin.php:320
 msgid "General Settings"
 msgstr "Configuración general"
 
-#: includes/views/admin_options_shipping_provider.php:76
+#: includes/views/admin_options_shipping_provider.php:102
 msgid "Global"
 msgstr "Global"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:248
+#: includes/class-ast-integration-options.php:254
+msgid "GLS Sell & Send Italy"
+msgstr "GLS Vender y Enviar Italia"
+
+#: includes/class-wc-advanced-shipment-tracking-admin.php:268
 msgid "Go Pro"
 msgstr "Hazte Pro"
 
@@ -342,9 +428,9 @@ msgstr ""
 "Hola. pensamos que le gustaría saber que su pedido reciente de {site_title} "
 "ha sido enviado parcialmente.\n"
 
-#: includes/class-wc-advanced-shipment-tracking-settings.php:810
-#: includes/class-wc-advanced-shipment-tracking-settings.php:827
-#: includes/class-wc-advanced-shipment-tracking-settings.php:844
+#: includes/class-wc-advanced-shipment-tracking-settings.php:807
+#: includes/class-wc-advanced-shipment-tracking-settings.php:824
+#: includes/class-wc-advanced-shipment-tracking-settings.php:841
 msgid "hide details"
 msgstr ""
 "ocultar detalles\n"
@@ -359,7 +445,7 @@ msgstr "Ocultar imagen del proveedor de envío"
 msgid "Hide tracking header"
 msgstr "Ocultar encabezado de seguimiento"
 
-#: includes/views/admin_options_bulk_upload.php:119
+#: includes/views/admin_options_bulk_upload.php:116
 #| msgid "How to import tracking number from CSV files?"
 msgid "How to import \ttracking number from CSV files?"
 msgstr "¿Cómo importar el número de seguimiento de archivos CSV?"
@@ -372,11 +458,12 @@ msgstr "https://www.zorem.com"
 msgid "https://www.zorem.com/products/woocommerce-advanced-shipment-tracking/"
 msgstr "https://www.zorem.com/products/woocommerce-advanced-shipment-tracking/"
 
-#: includes/views/admin_options_bulk_upload.php:75
+#: includes/views/admin_options_bulk_upload.php:72
 msgid "Import in Progress"
 msgstr "Importación en curso"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:281
+#: includes/class-wc-advanced-shipment-tracking-admin.php:300
+#: includes/class-wc-advanced-shipment-tracking-admin.php:303
 msgid "Integrations"
 msgstr "integraciones"
 
@@ -385,7 +472,15 @@ msgid "Invalid order ID."
 msgstr ""
 "ID de pedido no válido\n"
 
-#: includes/views/admin_options_bulk_upload.php:47
+#: includes/class-ast-integration-options.php:248
+msgid "Inventory source"
+msgstr "fuente de inventario"
+
+#: includes/class-ast-integration-options.php:116
+msgid "JTL-Connector"
+msgstr "Conector JTL"
+
+#: includes/views/admin_options_bulk_upload.php:44
 #| msgid ""
 #| "Keep unchecked for the tracking info to be added to any existing tracking "
 #| "info added to the orders."
@@ -400,25 +495,26 @@ msgstr ""
 msgid "Large"
 msgstr "Largo"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:248
-msgid "License"
-msgstr "Licencia"
-
 #: includes/views/admin_options_osm.php:62
 msgid "Light Font"
 msgstr ""
 "Fuente de luz\n"
 
-#: includes/class-wc-advanced-shipment-tracking.php:313
+#: includes/views/admin_options_shipping_provider.php:112
+#: includes/views/edit_shipping_provider.php:112
+msgid "Logo image"
+msgstr "Logotipo"
+
+#: includes/class-wc-advanced-shipment-tracking.php:304
 msgid "Mark as Completed?"
 msgstr ""
 "¿Marcar como completado?\n"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:1539
+#: includes/class-wc-advanced-shipment-tracking-admin.php:1535
 msgid "Mark as Shipped"
 msgstr "Marcar como enviado"
 
-#: includes/class-wc-advanced-shipment-tracking.php:310
+#: includes/class-wc-advanced-shipment-tracking.php:301
 msgid "Mark as Shipped?"
 msgstr ""
 "¿Marcar como enviado?\n"
@@ -427,7 +523,7 @@ msgstr ""
 msgid "Mark order as delivered"
 msgstr "Marcar pedido como entregado"
 
-#: includes/class-wc-advanced-shipment-tracking.php:505
+#: includes/class-wc-advanced-shipment-tracking.php:427
 msgid "Mark order as:"
 msgstr ""
 "Marcar orden como:\n"
@@ -436,55 +532,84 @@ msgstr ""
 msgid "Mockup Order"
 msgstr "Orden de maqueta"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:516
+#: includes/class-ast-integration-options.php:59
+msgid "More Info"
+msgstr "Más información"
+
+#: includes/class-wc-advanced-shipment-tracking-admin.php:535
 msgid "more info"
 msgstr ""
 "más información\n"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:2069
+#: includes/class-wc-advanced-shipment-tracking-admin.php:2054
 msgid "Multiple API names mapping is a pro features"
 msgstr ""
 "La asignación de varios nombres de API es una característica profesional"
+
+#: includes/views/admin_options_shipping_provider.php:119
+msgid "My White Label Carrier URL"
+msgstr "URL de mi operador de etiqueta blanca"
+
+#: includes/class-wc-advanced-shipment-tracking-admin.php:2120
+msgid "No Shipping Carrier Found"
+msgstr "No se encontró ningún transportista"
 
 #: includes/customizer/ast-customizer.php:579
 msgid "Normal"
 msgstr "Normal"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:743
-#| msgid "Open the track link in a new tab"
-msgid "Open the Track Button link in a new tab"
-msgstr "Abrir el enlace de seguimiento en una pestaña nueva"
+#: includes/class-wc-advanced-shipment-tracking-admin.php:773
+msgid "Opt in to get email notifications for security & feature updates"
+msgstr ""
+"Suscríbase para recibir notificaciones por correo electrónico sobre "
+"actualizaciones de seguridad y funciones"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:325
-#: includes/class-wc-advanced-shipment-tracking-admin.php:329
+#: includes/class-wc-advanced-shipment-tracking-admin.php:779
+msgid "Opt in to share some basic WordPress environment info"
+msgstr "Opte por compartir información básica sobre el entorno de WordPress"
+
+#: includes/class-wc-advanced-shipment-tracking-admin.php:740
+msgid "Order Emails Display"
+msgstr "Visualización de correos electrónicos de pedidos"
+
+#: includes/class-wc-advanced-shipment-tracking-admin.php:344
+#: includes/class-wc-advanced-shipment-tracking-admin.php:348
 msgid "Order Statuses"
 msgstr "Estados de pedidos"
 
+#: includes/views/admin_options_settings.php:29
+msgid "Order Statuses & Notifications"
+msgstr "Estados de pedidos y notificaciones"
+
 #. %1$s: Reaplce with tracking provider, %2$s: Reaplce with tracking number
-#: includes/class-wc-advanced-shipment-tracking.php:1311
+#: includes/class-wc-advanced-shipment-tracking.php:1181
 #, php-format
 #| msgid "Order was shipped with %s and tracking number is: %s"
 msgid "Order was shipped with %1$s and tracking number is: %2$s"
-msgstr "El pedido se envió con% 1 $ s y el número de seguimiento es:% 2 $ s"
+msgstr "El pedido se envió con %1$s y el número de seguimiento es: %2$s"
 
 #. %s: Reaplce with tracking provider, %s: Reaplce with tracking number
-#: includes/class-wc-advanced-shipment-tracking.php:1235
+#: includes/class-wc-advanced-shipment-tracking.php:1105
 #, php-format
 msgid "Order was shipped with %s and tracking number is: %s"
 msgstr "El pedido se envió con %s y el número de seguimiento es: %s"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:508
+#: includes/class-ast-integration-options.php:91
+msgid "Ordoro"
+msgstr "ordoro"
+
+#: includes/class-wc-advanced-shipment-tracking-admin.php:527
 msgid "Other"
 msgstr "Otra"
 
-#: includes/class-wc-advanced-shipment-tracking.php:496
-msgid "Partial Shipped"
-msgstr ""
-"Envio parcial\n"
+#: includes/class-ast-integration-options.php:104
+msgid "ParcelForce"
+msgstr "ParcelForce"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:892
+#: includes/class-wc-advanced-shipment-tracking-admin.php:910
 #: includes/class-wc-advanced-shipment-tracking-settings.php:280
 #: includes/class-wc-advanced-shipment-tracking-settings.php:312
+#: includes/class-wc-advanced-shipment-tracking.php:418
 #: includes/customizer/ast-customizer.php:129
 #: includes/customizer/ast-customizer.php:361
 #: includes/customizer/ast-customizer.php:616
@@ -502,12 +627,20 @@ msgstr[0] ""
 msgstr[1] ""
 "Enviado parcialmente <span class=\"count\">(%s)</span>\n"
 
-#: includes/views/admin_options_settings.php:87
+#: includes/views/admin_options_settings.php:77
 msgid "PayPal Tracking"
 msgstr "Seguimiento de PayPal"
 
+#: includes/class-ast-integration-options.php:182
+msgid "Picqer"
+msgstr "Picqer"
+
+#: includes/class-ast-integration-options.php:218
+msgid "Pirate Ship"
+msgstr "Barco pirata"
+
 #. %s: search WooCommerce plugin link
-#: woocommerce-advanced-shipment-tracking.php:181
+#: woocommerce-advanced-shipment-tracking.php:185
 #, php-format
 #| msgid ""
 #| "Please install and activate %sWooCommerce%s for Advanced Shipment "
@@ -519,65 +652,55 @@ msgstr ""
 "Por favor, instala y activa %sWooCommerce%s para usar Advanced Shipment "
 "Tracking for WooCommerce!"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:170
+#: includes/class-wc-advanced-shipment-tracking-admin.php:179
 msgid "Please upload a valid CSV file."
 msgstr "Sube un archivo CSV válido."
 
-#: includes/class-wc-advanced-shipment-tracking.php:400
-msgid "Preview:"
-msgstr "Avance:"
+#: includes/class-ast-integration-options.php:260
+msgid "Print Label and Tracking Code for GLS"
+msgstr "Imprimir etiqueta y código de seguimiento para GLS"
 
-#: includes/class-wc-advanced-shipment-tracking-settings.php:545
-#: includes/class-wc-advanced-shipment-tracking.php:374
+#: includes/class-ast-integration-options.php:266
+msgid "Printful"
+msgstr "impreso"
+
+#: includes/class-wc-advanced-shipment-tracking-settings.php:548
 msgid "Product Code:"
 msgstr "Código de producto:"
 
-#: templates/emails/plain/tracking-info.php:32
+#: templates/emails/plain/fluid-tracking-info.php:32
 msgid "Provider"
 msgstr "Proveedor"
 
-#: includes/views/admin_options_shipping_provider.php:58
-msgid "Provider Name"
-msgstr ""
-"Nombre del proveedor\n"
+#: includes/class-ast-integration-options.php:152
+msgid "QuickBooks Commerce (formerly TradeGecko)"
+msgstr "Comercio de QuickBooks (anteriormente TradeGecko)"
 
-#: includes/views/admin_options_shipping_provider.php:117
-msgid "Providers Added"
-msgstr "Providers Added"
-
-#: includes/views/admin_options_shipping_provider.php:119
-msgid "Providers Deleted"
-msgstr "Providers Deleted"
-
-#: includes/views/admin_options_shipping_provider.php:118
-msgid "Providers Updated"
-msgstr "Providers Updated"
-
-#: includes/class-wc-advanced-shipment-tracking-admin.php:167
-msgid "Really delete this entry? This will not be undo."
-msgstr "¿De verdad borras esta entrada? Esto no se deshará."
+#: includes/class-ast-integration-options.php:158
+msgid "ReadyToShip"
+msgstr "Listo para enviar"
 
 #: includes/views/admin_options_osm.php:11
 msgid "Rename the “Completed” Order status label to “Shipped”"
 msgstr "Renombrar el estado de pedido \"Completado\" a \"Enviado\""
 
-#: includes/views/admin_options_bulk_upload.php:47
+#: includes/views/admin_options_bulk_upload.php:44
 msgid "Replace tracking information?"
 msgstr "¿Reemplazar la información de seguimiento?"
 
-#: includes/views/admin_options_shipping_provider.php:101
-msgid "Reset"
-msgstr "Reiniciar"
-
-#: includes/views/admin_options_shipping_provider.php:123
+#: includes/views/admin_options_shipping_provider.php:147
 #| msgid ""
 #| "Reset providers database, it will reset all your shipping provider "
-#| "database"
+#| "\tdatabase"
 msgid ""
-"Reset providers database, it will reset all your shipping provider \tdatabase"
+"Reset carriers database, it will reset all your shipping provider database"
 msgstr ""
-"Restablecer la base de datos de proveedores, restablecerá toda su base de "
-"datos de proveedores de envío"
+"Restablecer la base de datos de los transportistas, restablecerá toda la "
+"base de datos de su proveedor de envío"
+
+#: includes/class-ast-integration-options.php:164
+msgid "Royal Mail Click & Drop"
+msgstr "Haga clic y suelte de Royal Mail"
 
 #: includes/views/admin_options_settings.php:16
 #: includes/views/admin_options_settings.php:32
@@ -586,71 +709,71 @@ msgstr ""
 msgid "Save & Close"
 msgstr "Guardar cerrar"
 
-#: includes/class-wc-advanced-shipment-tracking.php:397
-msgid "Save Tracking"
-msgstr "Guardar seguimiento"
-
 #: includes/customizer/ast-customizer.php:155
 msgid "Saved"
 msgstr "Salvado"
 
-#: includes/views/admin_options_shipping_provider.php:28
-msgid "Search by provider / country"
-msgstr ""
-"Búsqueda por proveedor / país\n"
+#: includes/views/admin_options_shipping_provider.php:24
+#: includes/views/admin_options_shipping_provider.php:70
+#| msgid "Search by provider / country"
+msgid "Search by carrier / country"
+msgstr "Buscar por transportista / país"
 
-#: includes/class-wc-advanced-shipment-tracking.php:336
-msgid "Select Provider"
-msgstr "Seleccionar Proveedor"
+#: includes/views/admin_options_shipping_provider.php:62
+msgid "Search Shipping Carriers"
+msgstr "Buscar transportistas de envío"
+
+#: includes/views/admin_options_shipping_provider.php:33
+msgid "Select All"
+msgstr "Seleccionar todo"
 
 #: includes/views/admin_options_osm.php:72
 msgid "Send Email"
 msgstr ""
 "Enviar correo electrónico\n"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:627
-msgid ""
-"Set the \"mark as shipped\" option checked  when adding tracking info to "
-"orders"
-msgstr ""
-"Marcar la casilla \"Marcar como enviado\" cuando se añade información de "
-"seguimiento"
+#: includes/class-ast-integration-options.php:224
+msgid "Sendcloud"
+msgstr "Enviar nube"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:214
-#: includes/class-wc-advanced-shipment-tracking-admin.php:257
-#: includes/class-wc-advanced-shipment-tracking-admin.php:261
+#: includes/views/edit_shipping_provider.php:84
+msgid "Set default"
+msgstr "Establecer predeterminado"
+
+#: includes/class-wc-advanced-shipment-tracking-admin.php:233
+#: includes/class-wc-advanced-shipment-tracking-admin.php:276
+#: includes/class-wc-advanced-shipment-tracking-admin.php:280
 msgid "Settings"
 msgstr "Ajustes"
 
-#: includes/views/admin_options_bulk_upload.php:58
+#: includes/views/admin_options_bulk_upload.php:55
 msgid "Settings Saved."
 msgstr "Se guardó la configuración."
 
 #. %s: replace with status
-#: templates/emails/plain/tracking-info.php:28
+#: templates/emails/plain/fluid-tracking-info.php:28
 #, php-format
 msgid "Shipment status changed to %s"
 msgstr "El estado del envío cambió a% s"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:182
-#: includes/class-wc-advanced-shipment-tracking-admin.php:214
+#: includes/class-wc-advanced-shipment-tracking-admin.php:191
+#: includes/class-wc-advanced-shipment-tracking-admin.php:233
 #: includes/class-wc-advanced-shipment-tracking.php:142
-#: includes/class-wc-advanced-shipment-tracking.php:230
+#: includes/class-wc-advanced-shipment-tracking.php:225
 msgid "Shipment Tracking"
 msgstr "Rastreo de envío"
 
-#: includes/views/admin_options_settings.php:61
+#: includes/views/admin_options_settings.php:45
 msgid "Shipment Tracking API"
 msgstr "API de seguimiento de envíos"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:549
-#: includes/class-wc-advanced-shipment-tracking-admin.php:645
+#: includes/class-wc-advanced-shipment-tracking-admin.php:568
 #: includes/class-wc-advanced-shipment-tracking-settings.php:436
-#: includes/class-wc-advanced-shipment-tracking.php:480
+#: includes/class-wc-advanced-shipment-tracking.php:402
 #: includes/customizer/ast-customizer.php:125
 #: includes/customizer/ast-customizer.php:351
-#: templates/emails/fluid-tracking-info.php:90
-#: templates/emails/fluid-tracking-info.php:111
+#: templates/emails/fluid-tracking-info.php:93
+#: templates/emails/fluid-tracking-info.php:116
 msgid "Shipped"
 msgstr "Enviado"
 
@@ -664,77 +787,108 @@ msgstr[0] ""
 msgstr[1] ""
 "Enviado <span class=\"count\">(%s)</span>\n"
 
-#: templates/emails/fluid-tracking-info.php:93
-#: templates/emails/fluid-tracking-info.php:114
+#: templates/emails/fluid-tracking-info.php:100
+#: templates/emails/fluid-tracking-info.php:123
 msgid "Shipped on"
 msgstr "Embarcado"
 
 #. 1: shipping date
-#: includes/class-wc-advanced-shipment-tracking.php:266
+#: includes/class-wc-advanced-shipment-tracking.php:257
 #, php-format
 msgid "Shipped on %s"
 msgstr "Enviado en% s"
 
-#: templates/myaccount/tracking-info.php:81
+#: templates/myaccount/tracking-info.php:70
 msgid "Shipped on:"
 msgstr "Embarcado:"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:1494
+#: includes/class-wc-advanced-shipment-tracking-admin.php:1489
 msgid "Shipped Order"
 msgstr "Pedido enviado"
 
-#: includes/views/admin_options_shipping_provider.php:75
+#: includes/views/edit_shipping_provider.php:90
+msgid "Shipping Carrier"
+msgstr "Transportista"
+
+#: includes/class-wc-advanced-shipment-tracking-admin.php:2116
+msgid "Shipping Carrier Already Added"
+msgstr "Transportista ya agregado"
+
+#: includes/class-wc-advanced-shipment-tracking-admin.php:284
+#: includes/class-wc-advanced-shipment-tracking-admin.php:288
+#: includes/views/admin_options_shipping_provider.php:22
+msgid "Shipping Carriers"
+msgstr "Transportistas de envío"
+
+#: includes/views/admin_options_shipping_provider.php:145
+#| msgid "Shipping providers database reset successfully."
+msgid "Shipping carriers database reset successfully."
+msgstr "La base de datos de los transportistas se restableció correctamente."
+
+#: includes/views/admin_options_shipping_provider.php:101
 msgid "Shipping Country"
 msgstr ""
 "País de envío\n"
 
-#: includes/views/admin_options_shipping_provider.php:59
-msgid "Shipping Provider"
-msgstr "Proveedor de envío"
-
-#: includes/class-wc-advanced-shipment-tracking-settings.php:523
-#: includes/class-wc-advanced-shipment-tracking-settings.php:525
-#: includes/class-wc-advanced-shipment-tracking.php:334
+#: includes/class-wc-advanced-shipment-tracking-settings.php:526
+#: includes/class-wc-advanced-shipment-tracking-settings.php:528
 msgid "Shipping Provider:"
 msgstr "Proveedor de envío:"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:265
-#: includes/class-wc-advanced-shipment-tracking-admin.php:269
-msgid "Shipping Providers"
-msgstr "Proveedores de envío"
+#: includes/class-ast-integration-options.php:242
+msgid "Shippo"
+msgstr "Shippo"
 
-#: includes/views/admin_options_shipping_provider.php:121
-msgid "Shipping providers database reset successfully."
-msgstr ""
-"La base de datos de los proveedores de envío se restableció correctamente."
+#: includes/class-ast-integration-options.php:206
+msgid "Shippypro"
+msgstr "shippypro"
 
-#: includes/api/class-wc-advanced-shipment-tracking-rest-api-controller.php:235
-msgid "Special character not allowd in tracking number"
-msgstr ""
-"Carácter especial no permitido en el número de seguimiento\n"
+#: includes/class-ast-integration-options.php:122
+msgid "ShipStation"
+msgstr "Estación de barco"
 
-#: includes/views/admin_options_shipping_provider.php:111
-#: includes/views/admin_options_shipping_provider.php:125
-msgid "Sync Shipping Providers"
-msgstr ""
-"Proveedores de envío de sincronización\n"
+#: includes/class-ast-integration-options.php:230
+msgid "Shiptheory"
+msgstr "Teoría del barco"
 
-#: includes/views/admin_options_shipping_provider.php:115
-msgid ""
-"Syncing the shipping providers list add or updates the pre-set shipping "
-"providers and will not effect custom shipping providers."
-msgstr ""
-"La sincronización de la lista de proveedores de envío agrega o actualiza los "
-"proveedores de envío preestablecidos y no afectará a los proveedores de "
-"envío personalizados.\n"
+#: includes/class-ast-integration-options.php:278
+msgid "Shirtee Cloud"
+msgstr "Nube de camisa"
 
-#: includes/views/admin_options_shipping_provider.php:62
+#: includes/class-ast-integration-options.php:236
+msgid "Stamps.com"
+msgstr "Sellos.com"
+
+#: includes/views/admin_options_shipping_provider.php:35
+msgid "Sync Carriers"
+msgstr "Operadores de sincronización"
+
+#: includes/views/admin_options_shipping_provider.php:132
+#: includes/views/admin_options_shipping_provider.php:149
+#| msgid "Sync Shipping Providers"
+msgid "Sync Shipping Carriers"
+msgstr "Sincronizar transportistas de envío"
+
+#: includes/views/admin_options_shipping_provider.php:139
 #| msgid ""
-#| "The custom display name will show in the tracking info section on the "
+#| "Syncing the shipping providers list add or updates the pre-set shipping "
+#| "providers and will not effect custom shipping providers."
+msgid ""
+"Syncing the shipping carriers list add or updates the pre-set shipping "
+"carriers and will not effect custom shipping carriers."
+msgstr ""
+"La sincronización de la lista de transportistas agrega o actualiza los "
+"transportistas preestablecidos y no afectará a los transportistas "
+"personalizados."
+
+#: includes/views/admin_options_shipping_provider.php:94
+#: includes/views/edit_shipping_provider.php:96
+#| msgid ""
+#| "The custom display name will \tshow in the tracking info section on the "
 #| "customer order emails, my-account, and TrackShip's tracking page and "
 #| "email notifications"
 msgid ""
-"The custom display name will \tshow in the tracking info section on the "
+"The custom display name will show in the tracking info section on the "
 "customer order emails, my-account, and TrackShip's tracking page and email "
 "notifications"
 msgstr ""
@@ -743,24 +897,31 @@ msgstr ""
 "cliente, mi cuenta y la página de seguimiento y notificaciones por correo "
 "electrónico de TrackShip."
 
-#: includes/class-wc-advanced-shipment-tracking-settings.php:792
+#: includes/class-wc-advanced-shipment-tracking-settings.php:789
 msgid "There are some issue with sync, Please Retry."
 msgstr ""
 "Hay algún problema con la sincronización. Vuelva a intentarlo.\n"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:169
+#: includes/class-wc-advanced-shipment-tracking-admin.php:178
 msgid "This browser does not support HTML5."
 msgstr "Este navegador no es compatible con HTML5."
 
-#: includes/class-wc-advanced-shipment-tracking.php:797
-#: includes/class-wc-advanced-shipment-tracking.php:830
-#: includes/class-wc-advanced-shipment-tracking.php:848
-#: templates/emails/plain/tracking-info.php:34
+#: includes/class-wc-advanced-shipment-tracking-admin.php:741
+msgid ""
+"This option allows you to choose on which order status email you would like "
+"to display the tracking information"
+msgstr ""
+"Esta opción le permite elegir en qué correo electrónico de estado del pedido "
+"desea mostrar la información de seguimiento."
+
+#: includes/class-wc-advanced-shipment-tracking.php:719
+#: includes/class-wc-advanced-shipment-tracking.php:744
+#: includes/class-wc-advanced-shipment-tracking.php:753
+#: templates/emails/plain/fluid-tracking-info.php:34
 msgid "Track"
 msgstr "Rastrear"
 
-#: includes/class-wc-advanced-shipment-tracking.php:253
-#: includes/class-wc-advanced-shipment-tracking.php:400
+#: includes/class-wc-advanced-shipment-tracking.php:244
 msgid "Track Shipment"
 msgstr ""
 "Rastrear envio\n"
@@ -786,7 +947,7 @@ msgstr ""
 "Seguimiento del texto del encabezado\n"
 
 #. %s: Reaplce with tracking provider, %s: Reaplce with tracking number
-#: includes/class-wc-advanced-shipment-tracking.php:754
+#: includes/class-wc-advanced-shipment-tracking.php:676
 #, php-format
 #| msgid ""
 #| "Tracking info was deleted for tracking provider %1$s with tracking number "
@@ -797,14 +958,18 @@ msgstr ""
 "La información de seguimiento se eliminó para el proveedor de seguimiento %s "
 "con el número de seguimiento %s"
 
-#: templates/emails/plain/tracking-info.php:33
+#: templates/emails/plain/fluid-tracking-info.php:33
 msgid "Tracking Number"
 msgstr "El número de rastreo"
 
-#: includes/class-wc-advanced-shipment-tracking-settings.php:519
-#: includes/class-wc-advanced-shipment-tracking.php:330
+#: includes/class-wc-advanced-shipment-tracking-settings.php:522
 msgid "Tracking number:"
 msgstr "El número de rastreo:"
+
+#: includes/views/edit_shipping_provider.php:118
+#: includes/views/edit_shipping_provider.php:119
+msgid "Tracking URL"
+msgstr "URL de seguimiento"
 
 #: includes/customizer/ast-customizer.php:381
 #: includes/customizer/ast-customizer.php:382
@@ -815,11 +980,7 @@ msgstr "El número de rastreo:"
 msgid "Tracking Widget"
 msgstr "Widget de seguimiento"
 
-#: includes/views/admin_options_shipping_provider.php:100
-msgid "Update"
-msgstr "Actualizar"
-
-#: includes/class-wc-advanced-shipment-tracking-admin.php:920
+#: includes/class-wc-advanced-shipment-tracking-admin.php:938
 #: includes/class-wc-advanced-shipment-tracking-settings.php:265
 #: includes/class-wc-advanced-shipment-tracking-settings.php:298
 #: includes/class-wc-advanced-shipment-tracking-settings.php:417
@@ -837,36 +998,42 @@ msgstr[0] ""
 msgstr[1] ""
 "Seguimiento actualizado <span class=\"count\">(%s)</span>\n"
 
-#: includes/views/admin_options_bulk_upload.php:25
+#: includes/views/admin_options_shipping_provider.php:114
+#: includes/views/edit_shipping_provider.php:115
+msgid "Upload"
+msgstr "Subir"
+
+#: includes/views/admin_options_bulk_upload.php:22
 msgid "Upload a CSV file from your computer:"
 msgstr "Sube un archivo CSV desde tu computadora:"
 
-#: includes/views/admin_options_bulk_upload.php:108
+#: includes/views/admin_options_bulk_upload.php:105
 msgid "Upload again"
 msgstr "Subir de nuevo"
 
-#: includes/views/admin_options_bulk_upload.php:10
-msgid ""
-"Use our CSV Import Tool  to bulk Import tracking info to orders from a CSV "
-"file"
-msgstr ""
-"Utilice nuestra herramienta de importación CSV para importar de forma masiva "
-"información de seguimiento a pedidos desde un archivo CSV"
+#: includes/views/admin_options_settings.php:61
+#| msgid "Save Tracking"
+msgid "Usage Tracking"
+msgstr "Seguimiento de uso"
 
-#: includes/class-wc-advanced-shipment-tracking-settings.php:809
-#: includes/class-wc-advanced-shipment-tracking-settings.php:826
-#: includes/class-wc-advanced-shipment-tracking-settings.php:843
-#: includes/views/admin_options_bulk_upload.php:86
+#: includes/class-wc-advanced-shipment-tracking-settings.php:806
+#: includes/class-wc-advanced-shipment-tracking-settings.php:823
+#: includes/class-wc-advanced-shipment-tracking-settings.php:840
+#: includes/views/admin_options_bulk_upload.php:83
 msgid "view details"
 msgstr ""
 "ver detalles\n"
 
-#: includes/views/admin_options_bulk_upload.php:107
+#: includes/views/admin_options_bulk_upload.php:104
 msgid "View Orders"
 msgstr "Ver pedidos"
 
+#: includes/class-ast-integration-options.php:128
+msgid "WC Shipping"
+msgstr "Envío de WC"
+
 #. %s: replace with Partially Shipped order count
-#: woocommerce-advanced-shipment-tracking.php:484
+#: woocommerce-advanced-shipment-tracking.php:486
 #, php-format
 msgid ""
 "We detected %s orders that use the Delivered order status, You can reassign "
@@ -876,7 +1043,7 @@ msgstr ""
 "reasignar estos pedidos a un estado diferente"
 
 #. %s: replace with Partially Shipped order count
-#: woocommerce-advanced-shipment-tracking.php:466
+#: woocommerce-advanced-shipment-tracking.php:468
 #, php-format
 msgid ""
 "We detected %s orders that use the Partially Shipped order status, You can "
@@ -885,9 +1052,11 @@ msgstr ""
 "Detectamos% s pedidos que usan el estado de pedido Enviado parcialmente. "
 "Puede reasignar estos pedidos a un estado diferente."
 
-#: includes/views/admin_options_shipping_provider.php:63
-msgid "White Label Provider Name"
-msgstr "Nombre del proveedor de etiqueta blanca"
+#: includes/views/admin_options_shipping_provider.php:95
+#: includes/views/edit_shipping_provider.php:98
+#| msgid "White Label Provider Name"
+msgid "White Label Carrier Name"
+msgstr "Nombre del portador de etiqueta blanca"
 
 #: includes/customizer/ast-customizer.php:417
 #: includes/customizer/ast-customizer.php:455
@@ -899,9 +1068,15 @@ msgstr "Encabezado de widget"
 msgid "Widget Style"
 msgstr "Estilo de widget"
 
-#: includes/class-wc-advanced-shipment-tracking-settings.php:550
-#: includes/class-wc-advanced-shipment-tracking.php:383
-#: includes/class-wc-advanced-shipment-tracking.php:386
+#: includes/class-ast-integration-options.php:140
+msgid "WooCommerce Canada Post Shipping"
+msgstr "Envío postal de WooCommerce Canadá"
+
+#: includes/class-ast-integration-options.php:134
+msgid "WooCommerce UPS Shipping"
+msgstr "Envío de UPS de WooCommerce"
+
+#: includes/class-wc-advanced-shipment-tracking-settings.php:553
 msgid "Y-m-d"
 msgstr "Y-m-d"
 
@@ -909,30 +1084,9 @@ msgstr "Y-m-d"
 msgid "You are customizing"
 msgstr "tu estas personalizando"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:168
+#: includes/class-wc-advanced-shipment-tracking-admin.php:177
 msgid "You can upload only csv file."
 msgstr "Solo puede cargar un archivo csv."
-
-#. %s: search WooCommerce plugin link
-#: includes/views/admin_options_shipping_provider.php:90
-msgid ""
-"You can use the variables %number%, %postal_code% and %country_code% in the "
-"URL, for more info, check our "
-msgstr ""
-"Puede utilizar las variables% number%,% postal_code% y% country_code% en la "
-"URL, para obtener más información, consulte nuestra"
-
-#. %s: replace with status
-#: includes/class-wc-advanced-shipment-tracking-admin.php:1665
-#, php-format
-msgid "You did not create any %s shipping providers yet."
-msgstr "Todavía no ha creado ningún proveedor de envío% s."
-
-#. %s: replace with status
-#: includes/class-wc-advanced-shipment-tracking-admin.php:1676
-#, php-format
-msgid "You don't have any %s shipping providers."
-msgstr "No tiene ningún proveedor de envío% s."
 
 #: includes/customizer/ast-customizer.php:330
 msgid "Your Order is Partially Shipped"
@@ -942,6 +1096,10 @@ msgstr "Su pedido se envía parcialmente"
 msgid "Your {site_title} order is now partially shipped"
 msgstr ""
 "Su pedido de {site_title} ahora se envió parcialmente\n"
+
+#: includes/class-ast-integration-options.php:110
+msgid "Zenventory"
+msgstr "Zenventorio"
 
 #. Author of the plugin
 msgid "zorem"

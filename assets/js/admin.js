@@ -154,6 +154,7 @@ jQuery( function( $ ) {
 		delete_tracking: function() {
 
 			var tracking_id = $( this ).attr( 'rel' );
+			var nonce = $( this ).data( 'nonce' );
 
 			$( '#tracking-item-' + tracking_id ).block({
 				message: null,
@@ -167,7 +168,7 @@ jQuery( function( $ ) {
 				action:      'wc_shipment_tracking_delete_item',
 				order_id:    woocommerce_admin_meta_boxes.post_id,
 				tracking_id: tracking_id,
-				security:    $( '#wc_shipment_tracking_delete_nonce' ).val()
+				security:    nonce
 			};
 
 			$.post( woocommerce_admin_meta_boxes.ajax_url, data, function( response ) {
@@ -301,9 +302,11 @@ jQuery(document).on("click", ".add_inline_tracking", function(){
 			jQuery( ".add_tracking_popup" ).remove();
 			jQuery( ".tracking_details_popup" ).remove();	
 			jQuery("body").append(response.data.html);				
-			jQuery('.add_tracking_popup').show();
+			jQuery('.add_tracking_popup').slideOutForm();
 			jQuery( "#add_tracking_number_form #tracking_number" ).focus();		
-			jQuery('.tracking_provider_dropdown').select2();					
+			jQuery('.tracking_provider_dropdown').select2({
+				matcher: modelMatcher
+			});				
 			
 			var selected_provider = jQuery("#tracking_provider").val();	
 			
@@ -331,13 +334,9 @@ jQuery(document).on("click", ".mark_shipped_checkbox", function(){
 		jQuery(this).prop('checked', true);		
 	}
 });
-	
-jQuery(document).on("click", ".popupclose", function(){
-	jQuery('.add_tracking_popup').hide();	
-});
 
 jQuery(document).on("click", ".popup_close_icon", function(){
-	jQuery('.add_tracking_popup').hide();	
+	jQuery('.add_tracking_popup').slideInForm();	
 });
 
 jQuery(document).on("submit", "#add_tracking_number_form", function(){
@@ -484,3 +483,19 @@ function showerror(element){
 function hideerror(element){
 	element.css("border","1px solid #ddd");
 }
+
+(function($) {
+	$.fn.slideOutForm = function() {
+		var $formContainer = $(this);
+		$formContainer.addClass('slideout');
+		var htmlContent = '<div class="append_slideout"></div>';
+    	$('body').append(htmlContent);
+		$('body').css('overflow', 'hidden');
+	};
+	$.fn.slideInForm = function() {
+		var $formContainer = $(this);   
+		$formContainer.removeClass('slideout');
+		$('.append_slideout').remove();
+		$('body').css('overflow', '');
+	};
+})(jQuery);

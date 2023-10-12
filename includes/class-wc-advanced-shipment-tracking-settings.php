@@ -506,63 +506,63 @@ class WC_Advanced_Shipment_Tracking_Settings {
 		$default_provider = get_option( 'wc_ast_default_provider' );
 		ob_start();
 		?>
-		<div id="" class="trackingpopup_wrapper add_tracking_popup" style="display:none;">
-			<div class="trackingpopup_row">
-				<div class="popup_header">
-					<h3 class="popup_title"><?php esc_html_e( 'Add Tracking - order	', 'woo-advanced-shipment-tracking'); ?> - #<?php esc_html_e( $order_number ); ?></h2>					
-					<span class="dashicons dashicons-no-alt popup_close_icon"></span>
-				</div>
-				<div class="popup_body">
-					<form id="add_tracking_number_form" method="POST" class="add_tracking_number_form">	
-						<?php do_action( 'ast_tracking_form_between_form', $order_id, 'inline' ); ?>
-						<p class="form-field tracking_number_field form-50">
-							<label for="tracking_number"><?php esc_html_e( 'Tracking number:', 'woo-advanced-shipment-tracking'); ?></label>
-							<input type="text" class="short" name="tracking_number" id="tracking_number" value="" autocomplete="off"> 
-						</p>
-						<p class="form-field form-50">
-							<label for="tracking_number"><?php esc_html_e( 'Shipping Provider:', 'woo-advanced-shipment-tracking'); ?></label>
-							<select class="chosen_select tracking_provider_dropdown" id="tracking_provider" name="tracking_provider">
-								<option value=""><?php esc_html_e( 'Shipping Provider:', 'woo-advanced-shipment-tracking' ); ?></option>
-								<?php 
-								foreach ( $shippment_countries as $s_c ) {
-									if ( 'Global' != $s_c->shipping_country ) {
-										$country_name = esc_attr( $WC_Countries->countries[ $s_c->shipping_country ] );
-									} else {
-										$country_name = 'Global';
-									}
-									echo '<optgroup label="' . esc_html( $country_name ) . '">';
-									$country = $s_c->shipping_country;				
-									$shippment_providers_by_country = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %1s WHERE shipping_country = %s AND display_in_order = 1', $this->table, $country ) );			foreach ( $shippment_providers_by_country as $providers ) {											
-										$selected = ( esc_attr( $providers->provider_name ) == $default_provider ) ? 'selected' : '';
-										echo '<option value="' . esc_attr( $providers->ts_slug ) . '" ' . esc_html( $selected ) . '>' . esc_html( $providers->provider_name ) . '</option>';
-									}
-									echo '</optgroup>';	
-								}
-								?>
-							</select>
-						</p>					
-						<p class="form-field tracking_product_code_field form-50">
-							<label for="tracking_product_code"><?php esc_html_e( 'Product Code:', 'woo-advanced-shipment-tracking'); ?></label>
-							<input type="text" class="short" name="tracking_product_code" id="tracking_product_code" value=""> 
-						</p>
-						<p class="form-field date_shipped_field form-50">
-							<label for="date_shipped"><?php esc_html_e( 'Date shipped:', 'woo-advanced-shipment-tracking'); ?></label>
-							<input type="text" class="ast-date-picker-field" name="date_shipped" id="date_shipped" value="<?php echo esc_html( date_i18n( __( 'Y-m-d', 'woo-advanced-shipment-tracking' ), current_time( 'timestamp' ) ) ); ?>" placeholder="<?php echo esc_html( date_i18n( esc_html_e( 'Y-m-d', 'woo-advanced-shipment-tracking' ), time() ) ); ?>">						
-						</p>								
-						<?php do_action( 'ast_after_tracking_field', $order_id ); ?>
-						<hr>
-						<?php wc_advanced_shipment_tracking()->actions->mark_order_as_fields_html(); ?>
-						<hr>
-						<p>		
-							<?php wp_nonce_field( 'wc_ast_inline_tracking_form', 'wc_ast_inline_tracking_form_nonce' ); ?>
-							<input type="hidden" name="action" value="add_inline_tracking_number">
-							<input type="hidden" name="order_id" id="order_id" value="<?php esc_html_e( $order_id ); ?>">
-							<input type="submit" name="Submit" value="<?php esc_html_e( 'Fulfill Order', 'woo-advanced-shipment-tracking' ); ?>" class="button-primary btn_green">        
-						</p>			
-					</form>
-				</div>								
+		<div id="" class="slidout_container add_tracking_popup">
+			<div class="slidout_header">
+				<div class="slidout_header_title">
+					<h3 class="slidout_title"><?php esc_html_e( 'Add Tracking - order	', 'woo-advanced-shipment-tracking'); ?> - #<?php esc_html_e( $order_number ); ?></h3>
+				</div>	
+				<div class="slidout_header_action">
+					<span class="dashicons dashicons-no-alt popup_close_icon slidout_close"></span>
+				</div>	
 			</div>
-			<div class="popupclose"></div>
+			<div class="slidout_body">
+				<form id="add_tracking_number_form" method="POST" class="add_tracking_number_form">	
+					<?php do_action( 'ast_tracking_form_between_form', $order_id, 'inline' ); ?>
+					<p class="form-field tracking_number_field">
+						<label for="tracking_number"><?php esc_html_e( 'Tracking number:', 'woo-advanced-shipment-tracking'); ?></label>
+						<input type="text" class="short" name="tracking_number" id="tracking_number" value="" autocomplete="off"> 
+					</p>
+					<p class="form-field">
+						<label for="tracking_number"><?php esc_html_e( 'Shipping Provider:', 'woo-advanced-shipment-tracking'); ?></label>
+						<select class="chosen_select tracking_provider_dropdown" id="tracking_provider" name="tracking_provider">
+							<option value=""><?php esc_html_e( 'Shipping Provider:', 'woo-advanced-shipment-tracking' ); ?></option>
+							<?php 
+							foreach ( $shippment_countries as $s_c ) {
+								if ( 'Global' != $s_c->shipping_country ) {
+									$country_name = esc_attr( $WC_Countries->countries[ $s_c->shipping_country ] );
+								} else {
+									$country_name = 'Global';
+								}
+								echo '<optgroup label="' . esc_html( $country_name ) . '">';
+								$country = $s_c->shipping_country;				
+								$shippment_providers_by_country = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %1s WHERE shipping_country = %s AND display_in_order = 1', $this->table, $country ) );			foreach ( $shippment_providers_by_country as $providers ) {											
+									$selected = ( esc_attr( $providers->provider_name ) == $default_provider ) ? 'selected' : '';
+									echo '<option value="' . esc_attr( $providers->ts_slug ) . '" ' . esc_html( $selected ) . '>' . esc_html( $providers->provider_name ) . '</option>';
+								}
+								echo '</optgroup>';	
+							}
+							?>
+						</select>
+					</p>					
+					<p class="form-field tracking_product_code_field">
+						<label for="tracking_product_code"><?php esc_html_e( 'Product Code:', 'woo-advanced-shipment-tracking'); ?></label>
+						<input type="text" class="short" name="tracking_product_code" id="tracking_product_code" value=""> 
+					</p>
+					<p class="form-field date_shipped_field">
+						<label for="date_shipped"><?php esc_html_e( 'Date shipped:', 'woo-advanced-shipment-tracking'); ?></label>
+						<input type="text" class="ast-date-picker-field" name="date_shipped" id="date_shipped" value="<?php echo esc_html( date_i18n( __( 'Y-m-d', 'woo-advanced-shipment-tracking' ), current_time( 'timestamp' ) ) ); ?>" placeholder="<?php echo esc_html( date_i18n( esc_html_e( 'Y-m-d', 'woo-advanced-shipment-tracking' ), time() ) ); ?>">						
+					</p>								
+					<?php do_action( 'ast_after_tracking_field', $order_id ); ?>					
+					<?php wc_advanced_shipment_tracking()->actions->mark_order_as_fields_html(); ?>
+					<hr>
+					<p>		
+						<?php wp_nonce_field( 'wc_ast_inline_tracking_form', 'wc_ast_inline_tracking_form_nonce' ); ?>
+						<input type="hidden" name="action" value="add_inline_tracking_number">
+						<input type="hidden" name="order_id" id="order_id" value="<?php esc_html_e( $order_id ); ?>">
+						<input type="submit" name="Submit" value="<?php esc_html_e( 'Fulfill Order', 'woo-advanced-shipment-tracking' ); ?>" class="button-primary btn_green btn_ast2">        
+					</p>			
+				</form>
+			</div>			
 		</div>
 		<?php		
 		$html = ob_get_clean();

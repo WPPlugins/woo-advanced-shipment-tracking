@@ -403,33 +403,15 @@ jQuery(document).on("change", ".make_provider_default", function(){
 	});
 });
 
-jQuery(document).on("click", ".popupclose", function(){	
-	jQuery('.edit_provider_popup').hide();
-	jQuery('.sync_provider_popup').hide();	
+jQuery(document).on("click", ".popupclose", function(){			
 	jQuery('.ts_video_popup').hide();	
 	jQuery('.upgrade_to_pro_popup').hide();	
 });
-jQuery(document).on("click", ".popup_close_icon", function(){	
-	jQuery('.edit_provider_popup').hide();
-	jQuery('.sync_provider_popup').hide();
+jQuery(document).on("click", ".popup_close_icon", function(){		
 	jQuery('.upgrade_to_pro_popup').hide();
 });
-jQuery(document).on("click", ".popupclose_btn", function(){	
-	jQuery('.edit_provider_popup').hide();
-	jQuery('.sync_provider_popup').hide();	
+jQuery(document).on("click", ".popupclose_btn", function(){		
 	jQuery('.ts_video_popup').hide();	
-});
-jQuery(document).on("click", ".close_synch_popup", function(){		
-	jQuery('.sync_provider_popup').hide();
-	jQuery(".sync_message").show();
-	jQuery(".reset_db_fieldset").show();
-	jQuery(".synch_result").hide();
-	jQuery(".reset_db_message").hide();
-	jQuery(".view_synch_details").remove();
-	jQuery(".updated_details").remove();	
-	
-	jQuery(".sync_providers_btn").show();
-	jQuery(".close_synch_popup").hide();
 });
 
 jQuery(document).on("click", ".remove", function(){	
@@ -476,85 +458,34 @@ jQuery(document).on("click", ".edit_provider", function(){
 	var id = jQuery(this).data('pid');
 	var provider = jQuery(this).data('provider');
 	var nonce = jQuery( '#nonce_shipping_provider' ).val();
+	
+	jQuery("#content1").block({
+		message: null,
+		overlayCSS: {
+			background: "#fff",
+			opacity: .6
+		}	
+    });
+
 	var ajax_data = {
-		action: 'get_provider_details',		
+		action: 'get_provider_details',
+		provder_type: provider,	
 		provider_id: id,
-		security: nonce,	
+		security: nonce,
 	};
+	
 	jQuery.ajax({
 		url: ajaxurl,		
 		data: ajax_data,		
 		type: 'POST',
-		dataType: "json",
+		//dataType: "json",
 		success: function(response) {
-			
-			var provider_name = response.provider_name;
-			var custom_provider_name = response.custom_provider_name;
-			var provider_url = response.provider_url;
-			var shipping_country = response.shipping_country;
-			var custom_thumb_id = response.custom_thumb_id;									
-			var image = response.image;
-			var api_length = 0;
-			jQuery('.edit_provider_title').html(provider_name);
-			jQuery('.edit_provider_popup').removeClass('default_provider');	
-			jQuery('.edit_provider_popup').removeClass('custom_provider');	
-			jQuery('.edit_provider_popup').addClass(provider);	
-			
-			if(provider == 'custom_provider'){				
-				jQuery('.edit_provider_popup .shipping_provider').val(provider_name);
-				jQuery('.edit_provider_popup .shipping_display_name').val(custom_provider_name);
-				jQuery('.edit_provider_popup .api_provider_name').val(api_provider_name);
-				jQuery('.edit_provider_popup .tracking_url').val(provider_url);
-				jQuery('.edit_provider_popup .thumb_url').val(image);
-				jQuery('.edit_provider_popup .thumb_id').val(custom_thumb_id);
-				jQuery('.edit_provider_popup #provider_id').val(id);
-				jQuery(".edit_provider_popup .shipping_country").val(shipping_country);
-				jQuery('.edit_provider_popup #provider_type').val(provider);
-				jQuery('.edit_provider_popup .tracking_url').parent('div').show();
-				jQuery(".edit_provider_popup .shipping_country").parent('div').show();
-				jQuery(".edit_provider_popup .shipping_provider").parent('div').show();
-				jQuery('.edit_provider_popup').show();					
-				jQuery('.api_provider_name_container').hide();
-				jQuery('.reset_default_provider').hide();
-				jQuery('.custom_provider_instruction').show();				
-			} else{				
-				jQuery('.edit_provider_popup .shipping_provider').val(provider_name);
-				jQuery('.edit_provider_popup .shipping_display_name').val(custom_provider_name);								
-				jQuery('.api_provider_new').remove(); 
-				
-				if(response.api_provider_name == null){									
-				} else if( IsValidJSONString(response.api_provider_name) ){
-					var api_provider_name = jQuery.parseJSON( response.api_provider_name );
-					var api_length = api_provider_name.length;
-					
-					if( api_length > 1){
-						jQuery( api_provider_name ).each(function( index, value ){							
-							if( index  == 0){
-								jQuery('.edit_provider_popup .api_provider_name').val(value);
-							} else{
-								//jQuery('.api_provider_name_container').append('<div class="api_provider_new"><input type="text" name="api_provider_name[]" class="api_provider_name" value="'+value+'" placeholder="API Name"></div>');
-							}						
-						});		
-					} else{
-						jQuery('.edit_provider_popup .api_provider_name').val(api_provider_name);	
-					}
-					jQuery('.api_provider_name_container').show();
-				} else{
-					jQuery('.edit_provider_popup .api_provider_name').val(response.api_provider_name);	
-					
-				}
-				jQuery('.api_provider_name_container').show();
-				jQuery('.edit_provider_popup .thumb_url').val(image);
-				jQuery('.edit_provider_popup .thumb_id').val(custom_thumb_id);
-				jQuery('.edit_provider_popup #provider_id').val(id);
-				jQuery('.edit_provider_popup #provider_type').val(provider);
-				jQuery('.edit_provider_popup .tracking_url').parent('div').hide();
-				jQuery(".edit_provider_popup .shipping_country").parent('div').hide();
-				jQuery(".edit_provider_popup .shipping_provider").parent('div').hide();					
-				jQuery('.edit_provider_popup').show();					
-				jQuery('.reset_default_provider').show();				
-				jQuery('.custom_provider_instruction').hide();
-			}						
+			jQuery(".edit_provider_popup").html(response);
+			jQuery( '.tipTip' ).tipTip( {
+				'attribute': 'data-tip'		
+			} );		
+			jQuery('.edit_provider_popup').slideOutForm();	
+			jQuery("#content1").unblock();							
 		},
 		error: function(response) {
 			console.log(response);			
@@ -683,7 +614,33 @@ jQuery( ".thumb_url" ).blur(function() {
   }
 });
 
+jQuery(document).on("click", ".bulk_select_provider", function(){
+	if (jQuery('input[name="bulk_select_provider[]"]:checked').length > 0) {
+		jQuery('#delete_provider_bulk').show();
+	} else {
+		jQuery('#delete_provider_bulk').hide();
+	}
+});
+
 jQuery(document).on("click", ".reset_providers", function(){	
+	
+	var reset_checked = jQuery(this).data('reset');	
+
+	if ( 1 == reset_checked ) {
+		jQuery('.bulk_select_provider').prop('checked', true);
+		jQuery('#delete_provider_bulk').show();
+	} else {
+		jQuery('.bulk_select_provider').prop('checked', false);
+		jQuery('#delete_provider_bulk').hide();
+	}	
+});
+
+jQuery(document).on("click", "#delete_provider_bulk", function(){	
+	
+	var selectedProviderValues = jQuery('input[name="bulk_select_provider[]"]:checked').map(function() {
+		return jQuery(this).val();
+	}).get();
+
 	jQuery("#content1 ").block({
 		message: null,
 		overlayCSS: {
@@ -691,7 +648,7 @@ jQuery(document).on("click", ".reset_providers", function(){
 			opacity: .6
 		}	
     });
-	var r = confirm( 'Do you really want to change all provider status?' );
+	var r = confirm( shipment_tracking_table_rows.i18n.delete_provider );
 	if (r === true) {		
 	} else {
 		jQuery("#content1").unblock();	
@@ -700,14 +657,14 @@ jQuery(document).on("click", ".reset_providers", function(){
 	
 	jQuery('#search_provider').removeAttr('value');	
 	jQuery(".provider-settings-ul").hide();
-	var reset_checked = jQuery(this).data('reset');
-	var error;
+	
 	var nonce = jQuery( '#nonce_shipping_provider' ).val();	
+	var error;		
 	
 	var ajax_data = {
 		action: 'update_provider_status',
-		status: reset_checked,
-		security: nonce,		
+		providers_id: selectedProviderValues,
+		security: nonce,	
 	};
 	
 	jQuery.ajax({
@@ -715,13 +672,25 @@ jQuery(document).on("click", ".reset_providers", function(){
 		data: ajax_data,		
 		type: 'POST',
 		success: function(response) {
-			jQuery(".provider_list").replaceWith(response);					
-			jQuery("#content1").unblock();		
+			jQuery(".provider_list").replaceWith(response);
+			jQuery('#delete_provider_bulk').hide();
+			jQuery("#content1").unblock();					
 		},
 		error: function(response) {
 			console.log(response);			
 		}
 	});
+});
+
+jQuery(document).on("click", ".provider_actions_btn", function(){	
+	jQuery(this).siblings('.provider-action-ul').show();
+});
+
+jQuery(document).click(function(event){
+	var $trigger = jQuery(".grid-provider-settings");
+    if($trigger !== event.target && !$trigger.has(event.target).length){
+		jQuery(".provider-action-ul").hide();
+    }   
 });
 
 jQuery(document).on("click", ".upgrade_to_ast_pro", function(){		
@@ -730,14 +699,13 @@ jQuery(document).on("click", ".upgrade_to_ast_pro", function(){
 
 jQuery(document).on("click", ".sync_providers", function(){		
 	jQuery(".provider-settings-ul").hide();
-	jQuery('.sync_provider_popup').show();
+	jQuery('.sync_provider_popup').slideOutForm();
 	jQuery("#reset_tracking_providers").prop("checked", false);	
 });
 
 jQuery(document).on("click", ".sync_providers_btn", function(){
 	
 	jQuery('.sync_providers_btn').attr("disabled", true);	
-	jQuery('.sync_provider_popup .spinner').addClass('active');	
 	jQuery('#reset_tracking_providers').val;
 	
 	var reset_checked = 0;
@@ -749,6 +717,14 @@ jQuery(document).on("click", ".sync_providers_btn", function(){
 	jQuery('#search_provider').removeAttr('value');
 	var nonce = jQuery( '#nonce_shipping_provider' ).val();
 	
+	jQuery(".sync_provider_popup").block({
+		message: null,
+		overlayCSS: {
+			background: "#fff",
+			opacity: .6
+		}	
+    });
+
 	var ajax_data = {
 		action: 'sync_providers',
 		reset_checked: reset_checked,
@@ -760,7 +736,7 @@ jQuery(document).on("click", ".sync_providers_btn", function(){
 		type: 'POST',
 		dataType: "json",
 		success: function(response) {			
-			jQuery('.sync_provider_popup .spinner').removeClass('active');			
+			jQuery(".sync_provider_popup").unblock();	
 			jQuery(".provider_list").replaceWith(response.html);			
 			
 			if(response.sync_error == 1 ){
@@ -800,6 +776,120 @@ jQuery(document).on("click", ".sync_providers_btn", function(){
 			console.log(response);			
 		}
 	});
+});
+
+jQuery(document).on("click", ".add_custom_provider", function(){
+	jQuery(".provider-settings-ul").hide();
+	jQuery('.add_provider_popup').slideOutForm();
+	jQuery('.custom_provider_instruction').show();
+});
+
+jQuery("#search_default_provider").keyup(function(event) {
+	if (event.which === 13) {
+		jQuery(".search-carrier-icon").click();
+	}
+});
+
+jQuery(document).on( "click", ".search-carrier-icon", function(){	
+	var search_term = jQuery('#search_default_provider').val();
+	var nonce = jQuery( '#nonce_shipping_provider' ).val();
+	var ajax_data = {
+		action: 'search_disabled_default_carrier',
+		search_term: search_term,
+		security: nonce,	
+	};
+
+	jQuery("#add_default_carrier_section ").block({
+		message: null,
+		overlayCSS: {
+			background: "#fff",
+			opacity: .6
+		}	
+    });
+
+	jQuery.ajax({
+		url: ajaxurl,		
+		data: ajax_data,
+		type: 'POST',
+		success: function(response) {	
+			jQuery(".default_privder_list").html(response);
+			jQuery("#add_default_carrier_section").unblock();							
+		},
+		error: function(response) {	
+			console.log(response);				
+		}
+	});	
+});
+
+jQuery(document).on("click", ".add_default_provider", function(){
+	var button = jQuery(this);
+	var id = jQuery(this).data('id');
+	var checked = 1;	
+	var nonce = jQuery( '#nonce_shipping_provider' ).val();
+
+	var error;	
+	var ajax_data = {
+		action: 'update_shipment_status',
+		id: id,
+		checked: checked,
+		security: nonce,	
+	};
+	jQuery.ajax({
+		url: ajaxurl,		
+		data: ajax_data,		
+		type: 'POST',
+		success: function(response) {	
+			refresh_shipping_carriers_list();						
+			button.html('Added');
+			button.prop('disabled', true);			
+		},
+		error: function(response) {
+			console.log(response);			
+		}
+	});
+});
+
+function refresh_shipping_carriers_list() {
+	var search_term = '';
+	var nonce = jQuery( '#nonce_shipping_provider' ).val();
+	var ajax_data = {
+		action: 'filter_shipping_provider_list',
+		search_term: search_term,
+		security: nonce,	
+	};
+
+	jQuery.ajax({
+		url: ajaxurl,		
+		data: ajax_data,
+		type: 'POST',
+		success: function(response) {	
+			jQuery(".provider_list").replaceWith(response);								
+		},
+		error: function(response) {	
+			console.log(response);				
+		}
+	});	
+}
+
+jQuery(document).on("click", ".add_slidout_close", function(){
+	jQuery('.add_provider_popup').slideInForm();	
+});
+
+jQuery(document).on("click", ".edit_slidout_close", function(){
+	jQuery('.edit_provider_popup').slideInForm();	
+});
+
+jQuery(document).on("click", ".close_synch_popup, .synch_slidout_close", function(){		
+	jQuery('.sync_provider_popup').slideInForm();
+	jQuery(".sync_message").show();
+	jQuery(".reset_db_fieldset").show();
+	jQuery(".synch_result").hide();
+	jQuery(".reset_db_message").hide();
+	jQuery(".view_synch_details").remove();
+	jQuery(".updated_details").remove();	
+	
+	jQuery(".sync_providers_btn").show();
+	jQuery(".close_synch_popup").hide();
 });
 
 jQuery(document).on("click", "#view_added_details", function(){	
@@ -965,58 +1055,42 @@ jQuery( ".ud-checkbox li" ).on("click", function (e) {
 	}
 });
 
-jQuery(document).on("click", ".submit_usage_data", function(e){	
-	
-	var form = jQuery('#ast_usage_data_form');
-	jQuery(".ud-box-container").block({
+jQuery(document).on("click", ".integration_settings", function(){
+	var nonce = jQuery( '#integrations_settings_form_nonce' ).val();
+	var integration_id = jQuery(this).data('iid');
+	var ajax_data = {
+		action: 'integration_settings_slideout',
+		security: nonce,
+		integration_id: integration_id,	
+	};
+
+	jQuery("#integrations_content").block({
 		message: null,
 		overlayCSS: {
 			background: "#fff",
 			opacity: .6
 		}	
-    });
+	});
 
 	jQuery.ajax({
-		url: ajaxurl,		
-		data: form.serialize(),		
-		type: 'POST',		
-		success: function(response) {	
-			jQuery(".ud-box-container").unblock();	
-			location.reload(true);
+		url: ajaxurl,
+		data: ajax_data,
+		type: 'POST',
+		//dataType:"json",	
+		success: function(response) {
+			jQuery("#integrations_content").unblock();
+			jQuery(".integration_settings_popup").html(response);
+			jQuery('.integration_settings_popup').slideOutForm();
 		},
 		error: function(response) {
-			console.log(response);			
+			console.log(response);
 		}
-	});
-	return false;
+	});	
 });
 
-jQuery(document).on("click", ".skip_usage_data", function(e){	
-	
-	var form = jQuery('#ast_skip_usage_data_form');
-	jQuery(".ud-box-container").block({
-		message: null,
-		overlayCSS: {
-			background: "#fff",
-			opacity: .6
-		}	
-    });
-	
-	jQuery.ajax({
-		url: ajaxurl,		
-		data: form.serialize(),		
-		type: 'POST',		
-		success: function(response) {	
-			jQuery(".ud-box-container").unblock();
-			location.reload(true);
-		},
-		error: function(response) {
-			console.log(response);			
-		}
-	});
-	return false;
+jQuery(document).on("click", ".integration_slidout_close", function(){
+	jQuery('.integration_settings_popup').slideInForm();	
 });
-
 
 /* zorem_snackbar jquery */
 (function( $ ){
@@ -1043,3 +1117,19 @@ jQuery(document).on("click", ".skip_usage_data", function(e){
 		return this;
 	}; 
 })( jQuery );
+
+(function($) {
+	$.fn.slideOutForm = function() {
+		var $formContainer = $(this);
+		$formContainer.addClass('slideout');
+		var htmlContent = '<div class="append_slideout"></div>';
+    	$('body').append(htmlContent);
+		$('body').css('overflow', 'hidden');
+	};
+	$.fn.slideInForm = function() {
+		var $formContainer = $(this);   
+		$formContainer.removeClass('slideout');
+		$('.append_slideout').remove();
+		$('body').css('overflow', '');
+	};
+  })(jQuery);

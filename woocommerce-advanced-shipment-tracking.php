@@ -4,13 +4,13 @@
  * Plugin Name: Advanced Shipment Tracking for WooCommerce 
  * Plugin URI: https://www.zorem.com/products/woocommerce-advanced-shipment-tracking/ 
  * Description: Add shipment tracking information to your WooCommerce orders and provide customers with an easy way to track their orders. Shipment tracking Info will appear in customers accounts (in the order panel) and in WooCommerce order complete email. 
- * Version: 3.5.3
+ * Version: 3.6
  * Author: zorem
  * Author URI: https://www.zorem.com 
  * License: GPL-2.0+
  * License URI: 
  * Text Domain: woo-advanced-shipment-tracking 
- * WC tested up to: 7.6.0
+ * WC tested up to: 8.2.0
 */
 
 class Zorem_Woocommerce_Advanced_Shipment_Tracking {
@@ -20,7 +20,7 @@ class Zorem_Woocommerce_Advanced_Shipment_Tracking {
 	 *
 	 * @var string
 	 */
-	public $version = '3.5.3';
+	public $version = '3.6';
 	
 	/**
 	 * Initialize the main plugin function
@@ -57,6 +57,10 @@ class Zorem_Woocommerce_Advanced_Shipment_Tracking {
 			$this->table = $wpdb->prefix . 'woo_shippment_provider';	
 		}				
 		
+		if ( $this->is_ast_pro_active() ) {
+			deactivate_plugins( 'woo-advanced-shipment-tracking/woocommerce-advanced-shipment-tracking.php' );
+		}
+
 		if ( ! $this->is_ast_pro_active() || ! $this->ast_pro_version_check() ) {
 			if ( $this->is_wc_active() ) {			
 				
@@ -97,7 +101,7 @@ class Zorem_Woocommerce_Advanced_Shipment_Tracking {
 	public function on_activation() {
 
 		// Require parent plugin
-		if ( is_plugin_active( 'ast-pro/ast-pro.php' ) && current_user_can( 'activate_plugins' ) ) {
+		if ( is_plugin_active( 'ast-pro/ast-pro.php' ) && is_plugin_active( 'advanced-shipment-tracking-pro/advanced-shipment-tracking-pro.php' ) && current_user_can( 'activate_plugins' ) ) {
 			
 			//admin notice for not allow activate plugin
 			wp_redirect( admin_url() . 'plugins.php?ast-not-allow=true' );
@@ -113,7 +117,7 @@ class Zorem_Woocommerce_Advanced_Shipment_Tracking {
 		if ( ! function_exists( 'is_plugin_active' ) ) {
 			require_once( ABSPATH . '/wp-admin/includes/plugin.php' );
 		}
-		if ( is_plugin_active( 'ast-pro/ast-pro.php' ) ) {
+		if ( is_plugin_active( 'ast-pro/ast-pro.php' ) || is_plugin_active( 'advanced-shipment-tracking-pro/advanced-shipment-tracking-pro.php' ) ) {
 			$is_active = true;
 		} else {
 			$is_active = false;
@@ -247,9 +251,7 @@ class Zorem_Woocommerce_Advanced_Shipment_Tracking {
 		$wc_ast_status_updated_tracking = get_option( 'wc_ast_status_updated_tracking' );		
 		if ( $wc_ast_status_updated_tracking ) {
 			add_action( 'woocommerce_order_status_updated-tracking', array( $this, 'email_trigger_updated_tracking' ), 10, 2 );	
-		}
-		
-		add_action( 'ast_add_tracking_btn', array( $this->actions, 'ast_add_tracking_btn' ) );				
+		}			
 	}		
 	
 	/**
@@ -316,8 +318,8 @@ class Zorem_Woocommerce_Advanced_Shipment_Tracking {
 		require_once $this->get_plugin_path() . '/includes/class-wc-advanced-shipment-tracking-settings.php';
 		$this->settings = WC_Advanced_Shipment_Tracking_Settings::get_instance();
 
-		require_once $this->get_plugin_path() . '/includes/class-wc-advanced-shipment-tracking-tracker.php';
-		$this->ast_tracker = WC_AST_Tracker::get_instance();
+		require_once plugin_dir_path( __FILE__ ) . '/includes/class-ast-integration-options.php';
+		$this->ast_integration = AST_Integration::get_instance();
 		
 		require_once $this->get_plugin_path() . '/includes/email-manager.php';				
 	}
@@ -609,3 +611,20 @@ add_action( 'before_woocommerce_init', function() {
 		\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true );
 	}
 } );
+
+if ( ! function_exists( 'zorem_ast_tracking' ) ) {
+	function zorem_ast_tracking() {
+		require_once dirname(__FILE__) . '/zorem-tracking/zorem-tracking.php';
+		$plugin_name = 'Advanced Shipment Tracking for WooCommerce';
+		$plugin_slug = 'ast';
+		$user_id = '1';
+		$setting_page_type = 'top-level';
+		$setting_page_location =  'A custom top-level admin menu (admin.php)';
+		$parent_menu_type = '';
+		$menu_slug = 'woocommerce-advanced-shipment-tracking';
+		$plugin_id = '1';
+		$zorem_tracking = WC_Trackers::get_instance( $plugin_name, $plugin_slug, $user_id, $setting_page_type, $setting_page_location, $parent_menu_type, $menu_slug, $plugin_id );
+		return $zorem_tracking;
+	}
+	zorem_ast_tracking();
+}

@@ -75,12 +75,7 @@ class WC_Advanced_Shipment_Tracking_Install {
 		// Add transient to trigger redirect.
 		set_transient( '_ast_activation_redirect', 1, 30 );		
 		
-		$this->ast_insert_shipping_providers();								
-		
-		$wc_ast_default_mark_shipped = get_option( 'wc_ast_default_mark_shipped' );
-		if ( '' == $wc_ast_default_mark_shipped ) {
-			update_option( 'wc_ast_default_mark_shipped', 1 );
-		}
+		$this->ast_insert_shipping_providers();		
 		
 		$wc_ast_unclude_tracking_info = get_option( 'wc_ast_unclude_tracking_info' );
 		if ( empty( $wc_ast_unclude_tracking_info ) ) {	

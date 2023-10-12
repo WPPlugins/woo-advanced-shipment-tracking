@@ -17,8 +17,7 @@
 }
 .zorem-layout__header .zorem-layout__header-logo{
     width: 100px;
-    padding: 0 20px;
-    margin: 0;;
+    padding: 0 0 0 20px;
 }
 .zorem-layout__header .page_heading {
     font-size: 14px;
@@ -26,6 +25,7 @@
     padding: 0 20px;
     margin: auto 0;
 	font-weight: 400;
+    width: 100%;
 }
 .zorem-layout__header .page_heading a {
     text-decoration: none;
@@ -35,9 +35,8 @@
     vertical-align: middle;
     line-height: 20px;
 }
-.woocommerce-layout__activity-panel-tabs {
-    right: 0;
-    position: absolute;
+.woocommerce-layout__activity-panel{
+    position: relative;
 }
 .woocommerce-layout__activity-panel-tabs .dashicons{
     width: 24px;
@@ -81,7 +80,7 @@
     transition-timing-function: ease-in-out;
     position: absolute;
     right: 0;
-    top: 293px;
+    top: 52px;
     z-index: 1000;
     overflow-x: hidden;
     overflow-y: auto;	
@@ -278,9 +277,9 @@ label.inner_tab_label {
     vertical-align: middle;
 }
 .ast_premium_menu::after {
-    content: "Premium";
-    background: #3bc4e4;
-    border-radius: 20px;
+    content: "UPGRADE TO PRO";
+    background: #005b9a;
+    border-radius: 4px;
     color: #fff;
     font-size: 12px;
     font-style: italic;
@@ -315,11 +314,10 @@ input.inner_tab_input:checked + label.ts_tabs_label{
 }
 .provider_settings_icon {
     text-decoration: none;
-    margin: 5px;
-    line-height: 30px;
+    margin: 0 5px;
     color: #005B9A;
 }
-.provider_settings_icon span{
+.provider_settings_icon span {
     width: 22px;
     height: 22px;
     font-size: 22px;
@@ -333,6 +331,7 @@ input.inner_tab_input:checked + label.ts_tabs_label{
 .provider-settings-ul {
     position: absolute;
     right: 32px;
+    top: -10px;
     background: #fff;
     padding: 15px;
     margin: 0;
@@ -684,8 +683,8 @@ table.wp-list-table img.provider-thumb{
 }
 span.provider_name {
     font-weight: 500;
-	font-size: 14px;
-	margin-bottom: 5px;
+    font-size: 15px;
+    line-height: 21px;
     display: block;
 }
 .default_label {
@@ -704,7 +703,7 @@ span.provider_name {
     min-height: 45px;
     border-radius: 0;
 }
-.search_section .search-icon{
+.search_section .search-icon, .search_section .search-carrier-icon {
     position: absolute;
     right: 0;
     padding: 12px;
@@ -712,17 +711,43 @@ span.provider_name {
     border-left: 1px solid #e0e0e0;
     cursor: pointer;
 }
+.zorem_admin_layout .provider_search_bar {
+    width: 100%;
+    min-width: 250px;
+    font-size: 13px;
+    border: 1px solid #e0e0e0;
+    background: #fff;
+    padding: 0 10px 0;
+    line-height: 2;
+    min-height: 45px;
+    border-radius: 0;
+}
 .provider_top {
     display: flex;
     position: relative;
+    height: 30px;
 }
 .search_section{
     display: flex;
     flex: auto;
     position: relative;
+    align-items: center;
+}
+.shipping_carrier_heading {
+    margin: 0;
+    font-size: 24px;
+    line-height: 24px;
+    color: #3c4858;
 }
 .provider_settings{
     display: flex;
+    align-items: center;
+}
+.provider_msg {
+    color: #bdbdbd;
+    font-size: 14px;
+    text-align: center;
+    margin: 20px 0;
 }
 .popupwrapper {
 	position: fixed;
@@ -873,6 +898,10 @@ span.provider_name {
 }
 .sync_provider_popup .spinner.active{
 	display: inline-block;
+}
+.sync_provider_popup .synch_result {
+    display: none;
+    margin: 0 0 20px;
 }
 .popupclose {
 	position: absolute;
@@ -1059,7 +1088,7 @@ a.reset_default_provider {
     margin: 10px 0 0;	
 }
 .ast_admin_content #wc_ast_upload_csv_form div.submit{
-	margin: 0 0 15px;	
+	margin: 0;	
 }
 .woocommerce.zorem_admin_layout table.form-table th{
 	padding: 20px;	
@@ -1120,12 +1149,12 @@ span.multiple_checkbox {
     border-bottom: 0;
 }
 .settings_ul .settings_radio_li>label,.settings_ul .multiple_select_li>label {
-    width: 20%;
-    display: inline-block;
+    display: block;
+    margin-bottom: 5px;
 }
 .settings_ul .settings_radio_li .radio_section{
 	display: inline-block;
-	padding: 0 10px;
+	padding: 0 10px 0 0;
 }
 .settings_ul fieldset {
     display: inline-block;
@@ -1420,11 +1449,12 @@ span.dashicons.dashicons-edit.edit_provider {
     background: #005b9a;
 }
 .ast_admin_content .woocommerce-progress-form-wrapper{
-	margin: 25px 0;
+	margin: 25px 0 0;
     max-width: 100%;
 }
 .bulk_upload_documentation_ul{
 	text-align: left;
+    margin-bottom: 0;
 }
 .bulk_upload_documentation_ul li {
     padding: 0 10px 0 0;
@@ -1588,7 +1618,55 @@ input[type=checkbox].ast-tgl {
   left: 55%;
   background: #09d3ac;
 }
+input[type="checkbox"].ast-toggle {
+	display: none;
+}
 
+input[type="checkbox"].ast-toggle + label {
+	position: relative;
+	display: flex;
+	align-items: center;
+	cursor: pointer;  
+}
+
+input[type="checkbox"].ast-toggle + label::before {
+	content: "";
+	width: 35px;
+	height: 17px;	
+	border: 1px solid #ccc;
+	border-radius: 1em;	
+	transition: background-color 200ms ease-in-out;
+}
+
+input[type="checkbox"].ast-toggle + label::after {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	position: absolute;
+	content: "\2715";
+	font-size: 8px;
+	height: 0.9em;
+	left: 3px;
+	width: 13px;
+	height: 13px;
+	background-color: #bdbdbd;
+	color: #bdbdbd;
+	border-radius: 1em;
+	transition: ease-in-out, transform 200ms ease-in-out;
+}
+
+input[type="checkbox"].ast-toggle:checked + label::before {
+	border: 1px solid #ccc;
+	background: #ffff;
+}
+
+input[type="checkbox"].ast-toggle:checked + label::after {
+	content: "\2713";
+	transform: translateX(100%);
+	background-color: #09d3ac;
+	left: 8px;
+	color: #09d3ac;
+}
 /** Snackbar CSS **/
 @-webkit-keyframes fadein {
 	from {
@@ -1851,7 +1929,7 @@ ul.csv_error_details_ul li:before{
     width: calc(100% - 33px);
 }
 .ui-datepicker{
-	z-index: 1000000 !important;
+	z-index: 10000000 !important;
 }
 
 .ast_container_with_sidebar{
@@ -1885,19 +1963,23 @@ ul.csv_error_details_ul li:before{
     margin-top: -85px;
 }
 .shipping_provider_container{
-    margin: 10px 20px;
-    flex: 1;
+    margin: 20px;
 }
 .csv_import_container{
-    margin: 10px 0 0 20px;
-    flex: 1;
+    margin: 20px;    
+    background: #fff;
+    padding: 20px 45px;
+    border-radius: 10px;
 }
 /** Accordion Design **/
 .accordion_container{
-    flex: 1;
+    margin-top: 20px;
+}
+.integration_container{
+    margin: 20px;
 }
 .accordion_set {
-    padding-left: 20px;
+    padding: 0 20px;
 }
 .tab_section .accordion{
     padding: 15px;
@@ -1931,9 +2013,9 @@ ul.csv_error_details_ul li:before{
 .tab_section .accordion.ast_premium{
     pointer-events: none;
 }
-.tab_section .accordion.heading label .ast_premium_badge{
-    background: #3bc4e4;
-    border-radius: 20px;
+.ast_premium_badge{
+    background: #005b9a;
+    border-radius: 4px;
     color: #fff;
     font-size: 13px;    
     font-style: italic;        
@@ -1941,7 +2023,10 @@ ul.csv_error_details_ul li:before{
     padding: 3px 15px;
     margin-left: 10px;    
 }
-
+.ast_premium_badge.ast_premium_badge_menu{
+    float: right;
+    margin: 10px 20px;
+}
 .tab_section .accordion.heading.active label{
 	color: #3c4758;
 }
@@ -2009,10 +2094,33 @@ ul.csv_error_details_ul li:before{
 }
 .provider-grid-row .grid-item{
     padding: 10px;
-	background: #ffffff;
-	border: 1px solid #e0e0e0;    
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
     border-radius: 3px;
-	margin: 0 10px 10px 0;
+    margin: 0 10px 10px 0;
+    height: 58px;
+}
+.integration_list .provider-grid-row .grid-item {
+    padding: 15px;
+}
+.add-provider-container {
+    position: relative;
+}
+.add-provider-box {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    text-align: center;
+}
+.add-provider-box .add-provider-label {
+    font-size: 16px;
+    cursor: pointer;
+}
+.add-provider-box .dashicons {
+    margin-right: 5px;
+    cursor: pointer;
 }
 .provider-grid-row .grid-item:hover{
 	background: #f6f6f6;
@@ -2067,8 +2175,9 @@ ul.csv_error_details_ul li:before{
 }
 
 .grid-top {
-    display: flex; 
-	margin-bottom: 15px;
+    display: flex;
+    height: 58px;
+    align-items: center;
 }
 .grid-provider-img{
     display: flex;
@@ -2076,15 +2185,58 @@ ul.csv_error_details_ul li:before{
     margin-right: 15px;
 }
 .grid-provider-img img{
-	width: 40px;
-	border-radius: 5px;
+    width: 48px;
+    border-radius: 5px;
+}
+.integration_list .grid-provider-name {
+    display: flex;
+    align-items: center;
+}
+.integration_list .grid-provider-settings .dashicons {
+    cursor: pointer;
 }
 .grid-provider-settings {
-	display: none; 
-	margin-left: auto;
+    margin-left: auto;
+    position: relative;
 }
-.provider-grid-row .grid-item:hover .grid-provider-settings{
-	display: flex;
+.grid-provider-settings .provider_actions_btn {
+    cursor: pointer;
+    color: #616161;
+    display: block;
+    margin: 0 0 15px 0;
+    transform: rotate(90deg);
+    font-size: 15px;
+    width: 15px;
+    height: 15px;
+}
+.grid-provider-settings .provider-action-ul {
+    position: absolute;
+    right: 32px;
+    background: #fff;
+    padding: 15px;
+    margin: 0;
+    border-radius: 5px;
+    border: 1px solid #e0e0e0;
+    display: none;
+    top: -15px;
+}
+.grid-provider-settings .provider-action-ul:before {
+    content: '';
+    width: 0.75rem;
+    height: 0.75rem;
+    position: absolute;
+    z-index: 1;
+    top: 16px;
+    right: -8px;
+    background-color: #fff;
+    transform: rotate(135deg);
+    border: 1px solid #e0e0e0;
+    border-width: 1px 0 0 1px;
+}
+.grid-provider-settings .provider-action-ul li a {
+    text-decoration: none;
+    color: #424242;
+    line-height: 20px;
 }
 .grid-provider-settings .provider_actions_btn{
 	cursor: pointer;
@@ -2270,22 +2422,21 @@ span.dashicons.dashicons-trash.remove {
     display: none!important;
 }
 .admin-message-panel {
-    background: #fff;    
-    padding: 1px;    
+    margin: 20px 0 10px; 
 }
 .admin_message_header{
-	font-size: 18px;
-    line-height: 20px;
+    font-size: 22px;
+    line-height: 30px;
     margin: 0;
-    font-weight: 500;
-    color: #212121;
+    font-weight: 700;
+    color: #005b9a;
 }
 .admin-message-panel .admin-message-row{
 	padding: 15px;
-    background: #EBF9FC;
+    background: #fff;
     border: 1px solid #e0e0e0;
     border-radius: 3px;
-    margin: 0 20px 20px;
+    margin: 0 20px 10px;
     position: relative;
 }
 .admin-message-panel p{
@@ -2337,46 +2488,6 @@ span.dashicons.dashicons-trash.remove {
     align-items: center;
     background: radial-gradient(#ffffffcf 20%, #ffffff00 50%);
 }
-
-/*** Usage Data Signup Box CSS ***/
-.ud-box-container{
-    width: 600px;
-    background: #fff;
-    margin: 60px auto 20px auto;    
-    border-radius: 3px;
-    overflow: hidden;
-}
-.ud-content{
-    padding: 5px 20px 15px;
-}
-.ud-content h2 {
-    line-height: 1.5em;
-}
-.ud-box-container .ud-content p {
-    padding: 0;
-    font-size: 1.2em;
-}
-.ud-box-container .ud-actions {
-    padding: 10px 20px;
-    background: #fff;
-    border-top: 1px solid #f1f1f1;
-    display: flex;
-}
-.ud-box-container .ud-checkbox {
-    padding: 5px 20px;
-    margin: 0;
-}
-.ud-box-container .ud-actions .button {
-    padding: 0 10px 1px;
-    line-height: 35px;
-    height: 37px;
-    font-size: 16px;
-    margin-bottom: 0;
-}
-.button.skip_usage_data{
-    margin-left: auto;
-}
-/** End CSS ***/
 
 /*** RTL CSS ***/
 .rtl .tab_section .accordion span.dashicons {
