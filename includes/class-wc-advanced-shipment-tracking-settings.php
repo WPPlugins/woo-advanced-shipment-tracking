@@ -501,8 +501,7 @@ class WC_Advanced_Shipment_Tracking_Settings {
 		$WC_Countries = new WC_Countries();
 		$countries = $WC_Countries->get_countries();
 		
-		$shippment_countries = $wpdb->get_results( $wpdb->prepare( 'SELECT shipping_country FROM %1s WHERE display_in_order = 1 GROUP BY shipping_country', $this->table ) );			
-		
+		$shippment_countries = $wpdb->get_results( $wpdb->prepare( 'SELECT shipping_country FROM %1s WHERE display_in_order = 1 GROUP BY shipping_country', $this->table ) );		
 		$default_provider = get_option( 'wc_ast_default_provider' );
 		ob_start();
 		?>
@@ -535,7 +534,9 @@ class WC_Advanced_Shipment_Tracking_Settings {
 								}
 								echo '<optgroup label="' . esc_html( $country_name ) . '">';
 								$country = $s_c->shipping_country;				
-								$shippment_providers_by_country = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %1s WHERE shipping_country = %s AND display_in_order = 1', $this->table, $country ) );			foreach ( $shippment_providers_by_country as $providers ) {											
+								$shippment_providers_by_country = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %1s WHERE shipping_country = %s AND display_in_order = 1', $this->table, $country ) );
+								
+								foreach ( $shippment_providers_by_country as $providers ) {											
 									$selected = ( esc_attr( $providers->provider_name ) == $default_provider ) ? 'selected' : '';
 									echo '<option value="' . esc_attr( $providers->ts_slug ) . '" ' . esc_html( $selected ) . '>' . esc_html( $providers->provider_name ) . '</option>';
 								}
@@ -543,6 +544,13 @@ class WC_Advanced_Shipment_Tracking_Settings {
 							}
 							?>
 						</select>
+						<?php
+						if ( empty( $shippment_countries ) ) {
+							?>
+							<span><?php echo sprintf( __( 'Please add shipping carriers from <a href="%s">here</a>', 'woo-advanced-shipment-tracking' ), admin_url('admin.php?page=woocommerce-advanced-shipment-tracking&tab=shipping-providers') ); ?></span>
+							<?php
+						}
+						?>
 					</p>					
 					<p class="form-field tracking_product_code_field">
 						<label for="tracking_product_code"><?php esc_html_e( 'Product Code:', 'woo-advanced-shipment-tracking'); ?></label>
@@ -592,7 +600,7 @@ class WC_Advanced_Shipment_Tracking_Settings {
 		$reset_checked = isset( $_POST[ 'reset_checked' ] ) ? wc_clean( $_POST[ 'reset_checked' ] ) : '';
 		global $wpdb;		
 		
-		$url =	apply_filters( 'ast_sync_provider_url', 'https://trackship.info/wp-json/WCAST/v1/Provider' );
+		$url =	apply_filters( 'ast_sync_provider_url', 'http://trackship.info/wp-json/WCAST/v1/Provider?paypal_slug' );
 		$resp = wp_remote_get( $url );
 
 		$upload_dir   = wp_upload_dir();	
@@ -601,6 +609,9 @@ class WC_Advanced_Shipment_Tracking_Settings {
 		if ( !is_dir( $ast_directory ) ) {
 			wp_mkdir_p( $ast_directory );	
 		}
+		
+		$WC_Countries = new WC_Countries();
+		$countries = $WC_Countries->get_countries();
 		
 		if ( is_array( $resp ) && ! is_wp_error( $resp ) ) {
 			$providers = json_decode( $resp['body'], true );
@@ -616,6 +627,13 @@ class WC_Advanced_Shipment_Tracking_Settings {
 					$provider_name = $provider['shipping_provider'];
 					$provider_url = $provider['provider_url'];
 					$shipping_country = $provider['shipping_country'];
+
+					if ( 'Global' == $provider['shipping_country'] ) {
+						$shipping_country_name = $provider['shipping_country'];
+					} else {
+						$shipping_country_name = $countries[ $provider['shipping_country'] ];
+					}
+
 					$ts_slug = $provider['shipping_provider_slug'];	
 					$img_url = $provider['img_url'];			
 					$trackship_supported = $provider['trackship_supported'];							
@@ -630,6 +648,7 @@ class WC_Advanced_Shipment_Tracking_Settings {
 								
 					$data_array = array(
 						'shipping_country' => sanitize_text_field( $shipping_country ),
+						'shipping_country_name' => sanitize_text_field( $shipping_country_name ),
 						'provider_name' => sanitize_text_field( $provider_name ),
 						'ts_slug' => $ts_slug,
 						'provider_url' => sanitize_text_field( $provider_url ),			
@@ -675,6 +694,13 @@ class WC_Advanced_Shipment_Tracking_Settings {
 					$provider_name = $provider['shipping_provider'];
 					$provider_url = $provider['provider_url'];
 					$shipping_country = $provider['shipping_country'];
+					
+					if ( 'Global' == $provider['shipping_country'] ) {
+						$shipping_country_name = $provider['shipping_country'];
+					} else {
+						$shipping_country_name = $countries[ $provider['shipping_country'] ];
+					}
+					
 					$ts_slug = $provider['shipping_provider_slug'];
 					$trackship_supported = $provider['trackship_supported'];
 					
@@ -683,6 +709,7 @@ class WC_Advanced_Shipment_Tracking_Settings {
 						$db_provider_name = $shippment_providers[ $ts_slug ]->provider_name;
 						$db_provider_url = $shippment_providers[ $ts_slug ]->provider_url;
 						$db_shipping_country = $shippment_providers[ $ts_slug ]->shipping_country;
+						$db_shipping_country_name = $shippment_providers[$ts_slug]->shipping_country_name;
 						$db_ts_slug = $shippment_providers[ $ts_slug ]->ts_slug;
 						$db_trackship_supported = $shippment_providers[ $ts_slug ]->trackship_supported;
 						
@@ -693,6 +720,8 @@ class WC_Advanced_Shipment_Tracking_Settings {
 						} elseif ( $db_provider_url != $provider_url ) {
 							$update_needed = true;
 						} elseif ( $db_shipping_country != $shipping_country ) {
+							$update_needed = true;
+						} elseif ( $db_shipping_country_name != $shipping_country_name ) {
 							$update_needed = true;
 						} elseif ( $db_ts_slug != $ts_slug ) {
 							$update_needed = true;
@@ -707,6 +736,7 @@ class WC_Advanced_Shipment_Tracking_Settings {
 								'ts_slug' => $ts_slug,
 								'provider_url' => $provider_url,
 								'shipping_country' => $shipping_country,
+								'shipping_country_name' => $shipping_country_name,
 								'trackship_supported' => $trackship_supported,								
 							);
 							
@@ -728,9 +758,16 @@ class WC_Advanced_Shipment_Tracking_Settings {
 						$data = wp_remote_retrieve_body( $response );
 						
 						file_put_contents( $img, $data );
+
+						if ( 'Global' == $shipping_country ) {
+							$shipping_country_name = $shipping_country;
+						} else {
+							$shipping_country_name = $countries[ $shipping_country ];
+						}
 																		
 						$data_array = array(
 							'shipping_country' => sanitize_text_field( $shipping_country ),
+							'shipping_country_name' => $shipping_country_name,
 							'provider_name' => sanitize_text_field( $provider_name ),
 							'ts_slug' => $ts_slug,
 							'provider_url' => sanitize_text_field( $provider_url ),

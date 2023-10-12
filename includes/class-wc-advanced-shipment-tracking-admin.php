@@ -1551,7 +1551,7 @@ class WC_Advanced_Shipment_Tracking_Admin {
 		$countries = $WC_Countries->get_countries();
 		
 		// items per page
-		$items_per_page = 49;
+		$items_per_page = 99;
 		
 		// offset
 		$offset = ( $page - 1 ) * $items_per_page;

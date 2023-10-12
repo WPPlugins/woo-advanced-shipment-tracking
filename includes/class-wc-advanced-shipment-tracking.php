@@ -401,7 +401,7 @@ class WC_Advanced_Shipment_Tracking_Actions {
 		$wc_ast_status_shipped = get_option( 'wc_ast_status_shipped', 0 );
 		$shipped_label = ( 1 == $wc_ast_status_shipped ) ? __( 'Shipped', 'woo-advanced-shipment-tracking' ) : __( 'Completed', 'woo-advanced-shipment-tracking' );
 		
-		$wc_ast_default_mark_shipped	= 1;
+		$wc_ast_default_mark_shipped	= apply_filters( 'wc_ast_default_mark_shipped', 1 );
 		$wc_ast_status_partial_shipped	= get_option( 'wc_ast_status_partial_shipped' );
 		
 		$order_status_array = apply_filters( 'mark_order_as_fields_data' , array(

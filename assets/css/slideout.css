@@ -201,7 +201,7 @@ input.tab_input_carrier:checked + label {
     height: 36px !important;
 }
 .select2-container.select2-container--open {
-    z-index: 1000000;
+    z-index: 100000000 !important;
 }
 .slidout_container .select2-container .select2-selection--single .select2-selection__rendered{
     padding-left: 0;
