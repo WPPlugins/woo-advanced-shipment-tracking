@@ -11,6 +11,7 @@ class WC_Advanced_Shipment_Tracking_Install {
 	 * @var object Class Instance
 	 */
 	private static $instance;
+	public $table;
 	
 	/**
 	 * Initialize the main plugin function

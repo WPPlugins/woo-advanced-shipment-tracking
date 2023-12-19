@@ -75,7 +75,7 @@
 				<div class="accordion heading ast_premium">
 					<label>
 						<?php esc_html_e( 'PayPal Tracking', 'woo-advanced-shipment-tracking' ); ?>
-						<span class="ast_premium_badge">UPGRADE TO PRO</span>
+						<span class="ast_premium_badge">PRO</span>
 						<span class="dashicons dashicons-arrow-right-alt2"></span>
 					</label>
 				</div>					

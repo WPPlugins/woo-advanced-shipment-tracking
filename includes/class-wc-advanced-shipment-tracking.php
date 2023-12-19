@@ -1,5 +1,4 @@
 <?php
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -14,6 +13,7 @@ class WC_Advanced_Shipment_Tracking_Actions {
 	 * @var object Class Instance
 	 */
 	private static $instance;
+	public $table;
 	
 	public function __construct() {
 		
@@ -178,15 +178,23 @@ class WC_Advanced_Shipment_Tracking_Actions {
 		$tracking_items = $this->get_tracking_items( $order_id, true );		
 
 		if ( count( $tracking_items ) > 0 ) {
+			
 			echo '<ul class="wcast-tracking-number-list">';
 
 			foreach ( $tracking_items as $tracking_item ) {
+
+				if ( '' != $tracking_item[ 'formatted_tracking_provider' ] ) {
+					$provider_name = $tracking_item[ 'formatted_tracking_provider' ]; 
+				} else {
+					$provider_name = $tracking_item[ 'tracking_provider' ];
+				}
+
 				if ( $tracking_item['ast_tracking_link'] ) {
 					printf(
 						'<li id="tracking-item-%s" class="tracking-item-%s"><div><b>%s</b></div><a href="%s" target="_blank" class=ft11>%s</a><a class="inline_tracking_delete" rel="%s" data-order="%s" data-nonce="' . esc_html( wp_create_nonce( 'delete-tracking-item' ) ) . '"><span class="dashicons dashicons-trash"></span></a></li>',
 						esc_attr( $tracking_item['tracking_id'] ),
 						esc_attr( $tracking_item['tracking_id'] ),
-						esc_html( $tracking_item['formatted_tracking_provider'] ),
+						esc_html( $provider_name ),
 						esc_url( $tracking_item['ast_tracking_link'] ),
 						esc_html( $tracking_item['tracking_number'] ),
 						esc_attr( $tracking_item['tracking_id'] ),
@@ -197,7 +205,7 @@ class WC_Advanced_Shipment_Tracking_Actions {
 						'<li id="tracking-item-%s" class="tracking-item-%s"><div><b>%s</b></div>%s<a class="inline_tracking_delete" rel="%s" data-order="%s" data-nonce="' . esc_html( wp_create_nonce( 'delete-tracking-item' ) ) . '"><span class="dashicons dashicons-trash"></span></a></li>',
 						esc_attr( $tracking_item['tracking_id'] ),
 						esc_attr( $tracking_item['tracking_id'] ),
-						esc_html( $tracking_item['formatted_tracking_provider'] ),
+						esc_html( $provider_name ),
 						esc_html( $tracking_item['tracking_number'] ),
 						esc_attr( $tracking_item['tracking_id'] ),
 						esc_attr( $order_id )
@@ -233,11 +241,17 @@ class WC_Advanced_Shipment_Tracking_Actions {
 		global $wpdb;
 		
 		$formatted = $this->get_formatted_tracking_item( $order_id, $item );
+		
+		if ( '' != $formatted[ 'formatted_tracking_provider' ] ) {
+			$shipping_provider = $formatted[ 'formatted_tracking_provider' ]; 
+		} else {
+			$shipping_provider = $item[ 'tracking_provider' ];
+		}
 		?>
 		<div class="tracking-item" id="tracking-item-<?php echo esc_attr( $item['tracking_id'] ); ?>">
 			<div class="tracking-content">
 				<div class="tracking-content-div">
-					<strong><?php echo esc_html( $formatted['formatted_tracking_provider'] ); ?></strong>						
+					<strong><?php echo esc_html( $shipping_provider ); ?></strong>						
 					<?php if ( strlen( $formatted['ast_tracking_link'] ) > 0 ) { ?>
 						- 
 						<?php 							
@@ -297,7 +311,7 @@ class WC_Advanced_Shipment_Tracking_Actions {
 		
 		$wc_ast_status_shipped = get_option( 'wc_ast_status_shipped' );
 		
-		if ( 1 == $wc_ast_status_shipped ) {
+		if ( 1 == $wc_ast_status_shipped && $order->has_status( array( 'pending', 'on-hold', 'processing' ) ) ) {
 			$change_order_status_label = __( 'Mark as Shipped?', 'woo-advanced-shipment-tracking' );
 			$shipped_label = 'Shipped';
 		} else {
@@ -313,7 +327,70 @@ class WC_Advanced_Shipment_Tracking_Actions {
 		}
 		echo '</div>';
 
-		echo '<a class="button button-primary btn_ast2 btn_full add_inline_tracking" style="line-height: 32px;text-align: center;margin-top: 10px;" href="#' . esc_html( $order_id ) . '">' . esc_html__( 'Add Tracking Info', 'woo-advanced-shipment-tracking' ) . '</a>';				
+		// echo '<a class="button button-primary btn_ast2 btn_full add_inline_tracking" style="line-height: 32px;text-align: center;margin-top: 10px;" href="#' . esc_html( $order_id ) . '">' . esc_html__( 'Add Tracking Info', 'woo-advanced-shipment-tracking' ) . '</a>';				
+		echo '<a class="button button-primary btn_ast2 btn_full add_tracking_inside" style="line-height: 32px;margin-top: 10px;text-align: center;" href="javascript:void(0)">' . esc_html__( 'Add Tracking Info', 'woo-advanced-shipment-tracking' ) . '</a>';
+
+		?>
+		<div id="" class="slidout_container add_inside_tracking_popup">
+			<div class="slidout_header">
+				<div class="slidout_header_title">
+					<h3 class="slidout_title"><?php esc_html_e( 'Add Tracking - order	', 'ast-pro'); ?> - #<?php esc_html_e( $order->get_order_number() ); ?></h3>
+				</div>	
+				<div class="slidout_header_action">
+					<span class="dashicons dashicons-no-alt popup_close_icon slidout_close"></span>
+				</div>	
+			</div>
+			<div class="slidout_body">				
+				<?php do_action( 'ast_tracking_form_between_form', $order_id, 'inline' ); ?>
+				<p class="form-field tracking_number_field">
+					<label for="tracking_number"><?php esc_html_e( 'Tracking number:', 'ast-pro'); ?></label>
+					<input type="text" class="short" name="tracking_number" id="tracking_number" value="" autocomplete="off"> 
+				</p>
+				<p class="form-field">
+					<label for="tracking_number"><?php esc_html_e( 'Shipping Provider:', 'ast-pro'); ?></label>
+					<select class="chosen_select tracking_provider_dropdown" id="tracking_provider" name="tracking_provider">
+						<option value=""><?php esc_html_e( 'Shipping Provider:', 'ast-pro' ); ?></option>
+						<?php 
+							
+						foreach ( $shippment_countries as $s_c ) {
+							
+							if ( 'Global' != $s_c->shipping_country ) {
+								$country_name = esc_attr( $WC_Countries->countries[ $s_c->shipping_country ] );
+							} else {
+								$country_name = 'Global';
+							}
+							
+							echo '<optgroup label="' . esc_html( $country_name ) . '">';
+							
+							$country = $s_c->shipping_country;				
+							$shippment_providers_by_country = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %1s WHERE shipping_country = %s AND display_in_order = 1', $this->table, $country ) );
+							
+							foreach ( $shippment_providers_by_country as $providers ) {
+								$selected = ( esc_attr( $providers->id ) == $default_provider ) ? 'selected' : '';
+								echo '<option value="' . esc_attr( $providers->ts_slug ) . '" ' . esc_html( $selected ) . '>' . esc_html( $providers->provider_name ) . '</option>';
+							}
+							
+							echo '</optgroup>';
+						}
+						?>
+					</select>
+				</p>	
+				<p class="form-field date_shipped_field">
+					<label for="date_shipped"><?php esc_html_e( 'Date shipped:', 'ast-pro'); ?></label>
+					<input type="text" class="ast-date-picker-field" name="date_shipped" id="date_shipped" value="<?php echo esc_html( date_i18n( __( 'Y-m-d', 'ast-pro' ), current_time( 'timestamp' ) ) ); ?>" placeholder="<?php echo esc_html( date_i18n( esc_html_e( 'Y-m-d', 'ast-pro' ), time() ) ); ?>">						
+				</p>								
+				<?php do_action( 'ast_after_tracking_field', $order_id ); ?>					
+				<?php wc_advanced_shipment_tracking()->actions->mark_order_as_fields_html(); ?>						
+				<hr>
+				<p class="fulfill_order_btn_sidebar">		
+					<?php wp_nonce_field( 'wc_ast_inline_tracking_form', 'wc_ast_inline_tracking_form_nonce' ); ?>
+					<input type="hidden" name="order_id" id="order_id" value="<?php esc_html_e( $order_id ); ?>">
+					<input type="button" value="<?php esc_html_e( 'Fulfill Order', 'ast-pro' ); ?>" class="button-primary btn_green add_inside_tracking_button">        
+				</p>
+				<!-- <p class="preview_tracking_link"><?php //esc_html_e( 'Preview:', 'ast-pro' ); ?>&nbsp;<a href="" target="_blank"><?php //esc_html_e( 'Track Shipment', 'ast-pro' ); ?></a></p>					 -->
+			</div>			
+		</div>
+		<?php
 		
 		$provider_array = array();
 
@@ -368,9 +445,9 @@ class WC_Advanced_Shipment_Tracking_Actions {
 			WC()->add_inline_js( $js );
 		}
 		
-		wp_enqueue_style( 'ast_styles', wc_advanced_shipment_tracking()->plugin_dir_url() . 'assets/css/admin.css', array(), wc_advanced_shipment_tracking()->version );
-		wp_enqueue_style( 'ast_slideout_styles', wc_advanced_shipment_tracking()->plugin_dir_url() . 'assets/css/slideout.css', array(), wc_advanced_shipment_tracking()->version );				
-		wp_enqueue_script( 'woocommerce-advanced-shipment-tracking-js', wc_advanced_shipment_tracking()->plugin_dir_url() . 'assets/js/admin.js', array( 'jquery' ), wc_advanced_shipment_tracking()->version, true );
+		wp_enqueue_style( 'ast_styles', wc_advanced_shipment_tracking()->plugin_dir_url() . 'assets/css/admin.css', array(), time() );
+		wp_enqueue_style( 'ast_slideout_styles', wc_advanced_shipment_tracking()->plugin_dir_url() . 'assets/css/slideout.css', array(), time() );				
+		wp_enqueue_script( 'woocommerce-advanced-shipment-tracking-js', wc_advanced_shipment_tracking()->plugin_dir_url() . 'assets/js/admin.js', array(), time() );
 		wp_localize_script(
 			'woocommerce-advanced-shipment-tracking-js',
 			'ast_orders_params',
@@ -564,7 +641,7 @@ class WC_Advanced_Shipment_Tracking_Actions {
 	 */
 	public function save_meta_box_ajax() {
 		
-		check_ajax_referer( 'create-tracking-item', 'security', true );
+		check_ajax_referer( 'wc_ast_inline_tracking_form', 'security', true );
 		
 		$tracking_provider = isset( $_POST['tracking_provider'] ) ? wc_clean( $_POST['tracking_provider'] ) : '';
 		$tracking_number = isset( $_POST['tracking_number'] ) ? wc_clean( $_POST['tracking_number'] ) : '';
@@ -672,8 +749,8 @@ class WC_Advanced_Shipment_Tracking_Actions {
 				$tracking_provider = $formated_tracking_item['formatted_tracking_provider'];
 				$order = wc_get_order(  $order_id );
 				
-				/* translators: %s: Reaplce with tracking provider, %s: Reaplce with tracking number */
-				$note = sprintf( __( 'Tracking info was deleted for tracking provider %s with tracking number %s', 'woo-advanced-shipment-tracking' ), $tracking_provider, $tracking_number );
+				/* translators: %1$s: Reaplce with tracking provider, %2$s: Reaplce with tracking number */
+				$note = sprintf( __( 'Tracking info was deleted for tracking provider %1$s with tracking number %2$s', 'woo-advanced-shipment-tracking' ), $tracking_provider, $tracking_number );
 				
 				// Add the note
 				$order->add_order_note( $note );
@@ -1101,8 +1178,8 @@ class WC_Advanced_Shipment_Tracking_Actions {
 		$formated_tracking_item = $this->get_formatted_tracking_item( $order_id, $tracking_item );
 		$tracking_provider = $formated_tracking_item['formatted_tracking_provider'];								
 		
-		/* translators: %s: Reaplce with tracking provider, %s: Reaplce with tracking number */
-		$note = sprintf( __( 'Order was shipped with %s and tracking number is: %s', 'woo-advanced-shipment-tracking' ), $tracking_provider, $tracking_item['tracking_number'] );
+		/* translators: %1$s: Reaplce with tracking provider, %2$s: Reaplce with tracking number */
+		$note = sprintf( __( 'Order was shipped with %1$s and tracking number is: %2$s', 'woo-advanced-shipment-tracking' ), $tracking_provider, $tracking_item['tracking_number'] );
 		
 		// Add the note
 		$order->add_order_note( $note );

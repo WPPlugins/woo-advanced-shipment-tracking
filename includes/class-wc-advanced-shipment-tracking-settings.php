@@ -5,6 +5,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class WC_Advanced_Shipment_Tracking_Settings {		
 	
+	public $table;
+	
 	/**
 	 * Initialize the main plugin function
 	*/
@@ -540,14 +542,22 @@ class WC_Advanced_Shipment_Tracking_Settings {
 									$selected = ( esc_attr( $providers->provider_name ) == $default_provider ) ? 'selected' : '';
 									echo '<option value="' . esc_attr( $providers->ts_slug ) . '" ' . esc_html( $selected ) . '>' . esc_html( $providers->provider_name ) . '</option>';
 								}
-								echo '</optgroup>';	
+								echo '</optgroup>';
 							}
 							?>
 						</select>
 						<?php
 						if ( empty( $shippment_countries ) ) {
 							?>
-							<span><?php echo sprintf( __( 'Please add shipping carriers from <a href="%s">here</a>', 'woo-advanced-shipment-tracking' ), admin_url('admin.php?page=woocommerce-advanced-shipment-tracking&tab=shipping-providers') ); ?></span>
+							<span>
+								<?php
+								echo sprintf(
+									// translators: Please add shipping carriers from <a>here</a> (link to shipping providers page)
+									wp_kses( __( 'Please add shipping carriers from <a href="%s">here</a>', 'woo-advanced-shipment-tracking' ), array( 'a' => array( 'href' => array() ) ) ),
+									esc_url( admin_url( 'admin.php?page=woocommerce-advanced-shipment-tracking&tab=shipping-providers' ) )
+								);
+								?>
+							</span>
 							<?php
 						}
 						?>

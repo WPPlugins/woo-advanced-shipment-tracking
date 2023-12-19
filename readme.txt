@@ -2,9 +2,9 @@
 Contributors: zorem,gaurav1092
 Tags: WooCommerce, delivery, shipping, shipment tracking, tracking
 Requires at least: 5.3
-Tested up to: 6.3.1
+Tested up to: 6.4.2
 Requires PHP: 7.2
-Stable tag: 3.6.2
+Stable tag: 3.6.3
 License: GPLv2 
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -104,6 +104,16 @@ Yes, if you use external shipping services that work with the WooCommerce REST A
 3. Select default shipping provider from setting page and add tracking number in order page.
 
 == Changelog ==
+
+= 3.6.3 =
+* Enhancement - Update the settings page design
+* Enhancement - Updated the Shipping Carriers design
+* Dev - Test plugin with WordPress 6.4
+* Dev - Compatibility with PHP 8.2
+* Improve - the add tracking in edit order details page
+* Fix - Undefined property: stdClass::$custom_tracking_url
+* Fix - Undefined variable $fluid_hide_shipping_date
+* Fix - Remove Mark as Shipped from actions column when the order status is Shipped
 
 = 3.6.2 =
 * Fix - Shipping carrier not showing on add tracking sidebar

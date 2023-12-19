@@ -47,8 +47,8 @@ class WC_Advanced_Shipment_Tracking_Admin_Notice {
 		//add_action( 'admin_notices', array( $this, 'ast_fulfillment_survay' ) );	
 		//add_action( 'admin_init', array( $this, 'ast_fulfillment_survay_ignore' ) );
 		
-		//add_action( 'before_shipping_provider_list', array( $this, 'ast_db_update_notice' ) );	
-		//add_action( 'admin_init', array( $this, 'ast_db_update_notice_ignore' ) );
+		add_action( 'before_shipping_provider_list', array( $this, 'ast_db_update_notice' ) );	
+		add_action( 'admin_init', array( $this, 'ast_db_update_notice_ignore' ) );
 
 		add_action( 'admin_notices', array( $this, 'ast_trackship_notice' ) );	
 		add_action( 'admin_init', array( $this, 'ast_trackship_notice_ignore' ) );
@@ -203,11 +203,11 @@ class WC_Advanced_Shipment_Tracking_Admin_Notice {
 		}	
 		
 		$dismissable_url = esc_url(  add_query_arg( 'ast-db-update-notice-updated-ignore', 'true' ) );
-		$update_providers_url = esc_url( admin_url( '/admin.php?page=woocommerce-advanced-shipment-tracking&tab=shipping-providers&open=synch_providers' ) );
+		// $update_providers_url = esc_url( admin_url( '/admin.php?page=woocommerce-advanced-shipment-tracking&tab=shipping-providers&open=synch_providers' ) );
 		?>
 		<style>		
 		.wp-core-ui .notice.ast-pro-dismissable-notice a.notice-dismiss{
-			padding: 9px;
+			padding:13px 10px;
 			text-decoration: none;
 		}
 		.wp-core-ui .button-primary.ast_notice_btn {
@@ -227,11 +227,16 @@ class WC_Advanced_Shipment_Tracking_Admin_Notice {
 			padding: 1px 12px;
 			box-shadow: none;
 		}
+		.ast_notice_p{
+			display:inline-block;
+			margin:10px 0 !important;
+		}
 		</style>	
 		<div class="ast-notice notice notice-success is-dismissible ast-pro-dismissable-notice">			
 			<a href="<?php esc_html_e( $dismissable_url ); ?>" class="notice-dismiss"><span class="screen-reader-text">Dismiss this notice.</span></a>			
-			<p>Shipping providers update is available, please click on update providers to update the shipping providers list.</p>
-			<a class="button-primary ast_notice_btn" href="<?php esc_html_e( $update_providers_url ); ?>">Update Providers</a>			
+			<p class="ast_notice_p">Shipping carriers update is available, please click on update carriers to update the shipping providers list.</p>
+			<!-- <a class="button-primary ast_notice_btn" href="<?php //esc_html_e( $update_providers_url ); ?>">Update Providers</a>	 -->
+			<button class="sync_providers shipping_carriers_notice_btn" target="_blank">UPDATE CARRIERS</button>		
 		</div>
 	<?php 		
 	}	

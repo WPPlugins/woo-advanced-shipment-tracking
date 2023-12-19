@@ -14,7 +14,15 @@ if ( !class_exists( 'WC_Trackers' ) ) {
 		 * @var string
 		 */
 		private static $api_url = 'https://tracking.zorem.com/wp-json/usage-tracking/v1/update';
-	
+		public $plugin_name;
+		public $plugin_slug;
+		public $user_id;
+		public $setting_page_type;
+		public $setting_page_location;
+		public $parent_menu_type;
+		public $menu_slug;
+		public $plugin_id;
+		public $plugin_slug_with_hyphens;
 		/**
 		 * Initialize the main plugin function
 		*/
@@ -82,14 +90,18 @@ if ( !class_exists( 'WC_Trackers' ) ) {
 			]);
 			
 		}
-		public function load_admin_page() {			
+		public function load_admin_page() {
+		
 			if (isset($_GET['page']) && $_GET['page'] === $this->menu_slug) {
-				if (!get_option($this->plugin_slug_with_hyphens . '_usage_data_selector')) {					
+				if (!get_option($this->plugin_slug_with_hyphens . '_usage_data_selector')) {
+					
 					$this->usage_data_signup_box();
-				}				
+				}
+				
 			}
 		}
-		public function usage_data_signup_box() {			
+		public function usage_data_signup_box() {
+			
 			include 'views/usage_data_signup_box.php';
 		}
 	
@@ -421,9 +433,6 @@ if ( !class_exists( 'WC_Trackers' ) ) {
 				$last = $min_max['last'];
 			}
 			$firstDate = strtotime('-12 months');
-			$current_date = gmdate('Y-m-d');
-			$last_12_months_start_date = gmdate('Y-m-d', strtotime('-12 months', strtotime($current_date)));
-			$orderStatuses = array('wc-completed', 'wc-processing');
 			$countQuery = $wpdb->get_var(
 				$wpdb->prepare(
 					"
@@ -431,7 +440,7 @@ if ( !class_exists( 'WC_Trackers' ) ) {
 					FROM {$wpdb->prefix}wc_order_stats 
 					WHERE date_created_gmt >= %s 
 					AND date_created_gmt <= %s
-					AND status IN ('" . implode("','", $orderStatuses) . "')
+					AND status NOT IN ('wc-trash','wc-pending','wc-failed','wc-cancelled','wc-on-hold','wc-refund-requested')
 					",
 					$first,
 					$last
@@ -450,11 +459,13 @@ if ( !class_exists( 'WC_Trackers' ) ) {
 				if ($months > 0) {
 					$monthly_average = round( $total_orders / $months, 2 );
 				} else {
-					$monthly_average = $days !== '0' ? round( $total_orders / $days, 2 ) : 0; // Set a default value or handle this case accordingly
+					$monthly_average = '0' !== $days ? round($total_orders / $days, 2) : 0; // Set a default value or handle this case accordingly
 				}
 			} else {
 				$monthly_average = round( $total_orders / 12, 2 );
 			}
+			
+		
 			return $monthly_average;
 		}
 		/**
@@ -482,9 +493,6 @@ if ( !class_exists( 'WC_Trackers' ) ) {
 				$last = $min_max['last'];
 			}
 			$firstDate = strtotime('-3 months');
-			$current_date = gmdate('Y-m-d');
-			$last_12_months_start_date = gmdate('Y-m-d', strtotime('-12 months', strtotime($current_date)));
-			$orderStatuses = array('wc-completed', 'wc-processing');
 			$countQuery = $wpdb->get_var(
 				$wpdb->prepare(
 					"
@@ -492,7 +500,7 @@ if ( !class_exists( 'WC_Trackers' ) ) {
 					FROM {$wpdb->prefix}wc_order_stats 
 					WHERE date_created_gmt >= %s 
 					AND date_created_gmt <= %s
-					AND status IN ('" . implode("','", $orderStatuses) . "')
+					AND status NOT IN ('wc-trash','wc-pending','wc-failed','wc-cancelled','wc-on-hold','wc-refund-requested')
 					",
 					$first,
 					$last
@@ -510,11 +518,13 @@ if ( !class_exists( 'WC_Trackers' ) ) {
 				if ($months > 0) {
 					$monthly_average = round( $total_orders / $months, 2 );
 				} else {
-					$monthly_average = $days !== '0' ? round( $total_orders / $days, 2 ) : 0;
+					$monthly_average = '0' !== $days ? round($total_orders / $days, 2) : 0;
 				}
 			} else {
 				$monthly_average = round( $total_orders / 3, 2 );
-			}
+			} 
+			
+		
 			return $monthly_average;
 		}
 		
@@ -543,8 +553,6 @@ if ( !class_exists( 'WC_Trackers' ) ) {
 				$first = $min_max['first'];
 				$last = $min_max['last'];
 			}
-			
-			$orderStatuses = array('wc-completed', 'wc-processing');
 			$net_total = $wpdb->get_var(
 				$wpdb->prepare(
 					"
@@ -552,10 +560,11 @@ if ( !class_exists( 'WC_Trackers' ) ) {
 					FROM {$wpdb->prefix}wc_order_stats 
 					WHERE date_created_gmt >= %s 
 					AND date_created_gmt <= %s
-					AND status IN ('" . implode("','", $orderStatuses) . "')
+					AND status NOT IN ('wc-trash','wc-pending','wc-failed','wc-cancelled','wc-on-hold','wc-refund-requested')
 					",
 					$first,
 					$last
+					
 				)
 			);
 			$firstDate = strtotime('-12 months');
@@ -568,11 +577,12 @@ if ( !class_exists( 'WC_Trackers' ) ) {
 				$days = $interval->days;
 				if ($months > 0) {
 					$monthly_average = $net_total / $months;
+				} else {
+					$monthly_average = '0' !== $days ? round($net_total / $days, 2) : 0;
 				}
-				else {
-					$monthly_average = $days !== '0' ? round( $net_total / $days, 2 ) : 0;
-				}				
+				
 			} else {
+				// Calculate monthly average based on the last 12 months
 				$monthly_average = $net_total / 12;
 			}
 			
@@ -604,8 +614,6 @@ if ( !class_exists( 'WC_Trackers' ) ) {
 				$first = $min_max['first'];
 				$last = $min_max['last'];
 			}
-			
-			$orderStatuses = array('wc-completed', 'wc-processing');
 			$net_total = $wpdb->get_var(
 				$wpdb->prepare(
 					"
@@ -613,7 +621,7 @@ if ( !class_exists( 'WC_Trackers' ) ) {
 					FROM {$wpdb->prefix}wc_order_stats 
 					WHERE date_created_gmt >= %s 
 					AND date_created_gmt <= %s
-					AND status IN ('" . implode("','", $orderStatuses) . "')
+					AND status NOT IN ('wc-trash','wc-pending','wc-failed','wc-cancelled','wc-on-hold','wc-refund-requested')
 					",
 					$first,
 					$last
@@ -629,14 +637,16 @@ if ( !class_exists( 'WC_Trackers' ) ) {
 				$days = $interval->days;
 				if ($months > 0) {
 					$monthly_average = $net_total / $months;
-				}
-				else {
-					$monthly_average = $days !== '0' ? round( $net_total / $days, 2 ) : 0;
+				} else {
+					$monthly_average = '0' !== $days ? round($net_total / $days, 2) : 0;
 				}
 			} else {
+				// Calculate monthly average based on the last 12 months
 				$monthly_average = $net_total / 3;
-			}			
-			return $monthly_average;			
+			}
+			
+			return $monthly_average;
+			
 		}
 		
 	}

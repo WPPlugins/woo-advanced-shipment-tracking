@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the Plugins - Advanced Shipment Tracking for WooCommerce - Development (trunk) package.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2023-10-10 10:04+0000\n"
+"PO-Revision-Date: 2023-12-18 11:12+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -15,39 +15,24 @@ msgstr ""
 "Language-Team: Croatian\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-12-06 07:16+0000\n"
-"Last-Translator: John Doe\n"
-"X-Loco-Version: 2.6.6; wp-6.3.1"
+"Last-Translator: \n"
+"X-Loco-Version: 2.6.6; wp-6.4.2"
 
 #: includes/class-ast-integration-options.php:188
 msgid "3plwinner"
 msgstr "3plpobjednik"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:2106
+#: includes/class-wc-advanced-shipment-tracking-admin.php:1897
+#: includes/class-wc-advanced-shipment-tracking-admin.php:2210
 msgid "Add"
 msgstr "Dodati"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:2054
+#: includes/class-wc-advanced-shipment-tracking-admin.php:2154
 msgid "Add API Name alias"
 msgstr "Dodajte alias naziva API-ja"
 
-#: includes/views/edit_shipping_provider.php:103
-#| msgid ""
-#| "Add API name aliases to map \tShipping providers names with the provider "
-#| "names that are updated in the shipment tracking API by external shipping "
-#| "services"
-msgid ""
-"Add API name aliases to map Shipping carriers names with the carrier names "
-"that are updated in the shipment tracking API by external shipping services"
-msgstr ""
-"Dodajte pseudonime naziva API-ja za mapiranje naziva prijevoznika s nazivima "
-"prijevoznika koje ažuriraju u API-ju za praćenje pošiljaka vanjske usluge "
-"dostave"
-
-#: includes/views/admin_options_shipping_provider.php:32
-msgid "Add Carriers"
-msgstr "Dodajte prijevoznike"
-
-#: includes/views/admin_options_shipping_provider.php:64
+#: includes/views/admin_options_shipping_provider.php:30
+#: includes/views/admin_options_shipping_provider.php:114
 msgid "Add Custom Carrier"
 msgstr "Dodaj prilagođenog prijevoznika"
 
@@ -63,34 +48,28 @@ msgstr ""
 "praćenju pošiljke pojavit će se na korisničkim računima (na ploči za "
 "narudžbu) iu kompletnoj e-pošti narudžbe WooCommerce."
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:1590
-#: includes/class-wc-advanced-shipment-tracking-admin.php:1676
-#: includes/views/admin_options_shipping_provider.php:53
-msgid "Add Shipping Carriers"
-msgstr "Dodajte prijevoznike"
-
-#: includes/class-wc-advanced-shipment-tracking-admin.php:534
+#: includes/class-wc-advanced-shipment-tracking-admin.php:539
 msgid "add the [wcast-track-order] shortcode in the selected page."
 msgstr "dodajte kratki kod [wcast-track-order] na odabranu stranicu."
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:1526
+#: includes/class-wc-advanced-shipment-tracking-admin.php:1538
 msgid "Add Tracking"
 msgstr "Dodajte praćenje"
 
-#: includes/class-wc-advanced-shipment-tracking-settings.php:512
+#: includes/class-wc-advanced-shipment-tracking-settings.php:513
 msgid "Add Tracking - order\t"
 msgstr "Dodaj praćenje - narudžba"
 
-#: includes/class-wc-advanced-shipment-tracking.php:316
-#: includes/class-wc-advanced-shipment-tracking.php:452
+#: includes/class-wc-advanced-shipment-tracking.php:331
+#: includes/class-wc-advanced-shipment-tracking.php:529
 msgid "Add Tracking Info"
 msgstr "Unesi Detalje Pošiljke"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:732
+#: includes/class-wc-advanced-shipment-tracking-admin.php:737
 msgid "Add Tracking Order action"
 msgstr "Dodaj radnju za praćenje narudžbe"
 
-#: includes/customizer/ast-customizer.php:482
+#: includes/customizer/ast-customizer.php:484
 msgid "Additional text after header"
 msgstr "Dodatni tekst iza zaglavlja"
 
@@ -102,59 +81,55 @@ msgstr "Napredno praćenje pošiljke za WooCommerce"
 msgid "AliExpress Dropshipping"
 msgstr "AliExpress Dropshipping"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:1639
+#: includes/class-wc-advanced-shipment-tracking-admin.php:1651
 msgid "API aliases"
 msgstr "API aliasi"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:754
+#: includes/class-wc-advanced-shipment-tracking-admin.php:759
 msgid "API Date Format"
 msgstr "API format datuma"
 
-#: includes/views/edit_shipping_provider.php:106
-msgid "API Name"
-msgstr "Naziv API-ja"
-
-#: includes/class-wc-advanced-shipment-tracking-admin.php:176
+#: includes/class-wc-advanced-shipment-tracking-admin.php:180
 msgid "Are you sure you want to delete this shipping carrier?"
 msgstr "Jeste li sigurni da želite izbrisati ovog prijevoznika?"
 
-#: includes/customizer/ast-customizer.php:89
+#: includes/customizer/ast-customizer.php:91
 msgid "AST Customizer"
 msgstr "AST Customizer"
 
-#: includes/customizer/ast-customizer.php:678
+#: includes/customizer/ast-customizer.php:680
 msgid "Available Placeholders:"
 msgstr "Dostupna rezervirana mjesta:"
 
-#: includes/customizer/ast-customizer.php:522
+#: includes/customizer/ast-customizer.php:524
 msgid "Background color"
 msgstr "Boja pozadine"
 
-#: includes/customizer/ast-customizer.php:530
+#: includes/customizer/ast-customizer.php:532
 msgid "Border color"
 msgstr "Boja obruba"
 
-#: includes/customizer/ast-customizer.php:538
+#: includes/customizer/ast-customizer.php:540
 msgid "Border radius"
 msgstr "Polumjer granice"
 
-#: includes/customizer/ast-customizer.php:586
+#: includes/customizer/ast-customizer.php:588
 msgid "Button color"
 msgstr "Boja gumba"
 
-#: includes/customizer/ast-customizer.php:594
+#: includes/customizer/ast-customizer.php:596
 msgid "Button font color"
 msgstr "Boja fonta gumba"
 
-#: includes/customizer/ast-customizer.php:602
+#: includes/customizer/ast-customizer.php:604
 msgid "Button radius"
 msgstr "Radijus gumba"
 
-#: includes/customizer/ast-customizer.php:574
+#: includes/customizer/ast-customizer.php:576
 msgid "Button size"
 msgstr "Veličina gumba"
 
-#: includes/customizer/ast-customizer.php:564
+#: includes/customizer/ast-customizer.php:566
 msgid "Button text"
 msgstr "Tekst gumba"
 
@@ -166,20 +141,15 @@ msgstr "Byrd ispunjenje"
 msgid "Cannot create existing order shipment tracking."
 msgstr "Nije moguće kreirati praćenje pošiljke postojeće narudžbe."
 
-#: includes/views/admin_options_shipping_provider.php:89
-#: includes/views/edit_shipping_provider.php:89
-msgid "Carrier Name"
-msgstr "Naziv prijevoznika"
-
-#: includes/views/admin_options_shipping_provider.php:141
+#: includes/views/admin_options_shipping_provider.php:181
 msgid "Carriers Added"
 msgstr "Nosači dodani"
 
-#: includes/views/admin_options_shipping_provider.php:143
+#: includes/views/admin_options_shipping_provider.php:183
 msgid "Carriers Deleted"
 msgstr "Prijevoznici izbrisani"
 
-#: includes/views/admin_options_shipping_provider.php:142
+#: includes/views/admin_options_shipping_provider.php:182
 msgid "Carriers Updated"
 msgstr "Prijevoznici ažurirani"
 
@@ -187,27 +157,27 @@ msgstr "Prijevoznici ažurirani"
 msgid "CartRover"
 msgstr "CartRover"
 
-#: includes/class-wc-advanced-shipment-tracking-settings.php:225
+#: includes/class-wc-advanced-shipment-tracking-settings.php:227
 msgid "Change order status to"
 msgstr "Promijeni status narudžbe u"
 
 #. %s: search order status label
-#: includes/class-wc-advanced-shipment-tracking-settings.php:191
-#: includes/class-wc-advanced-shipment-tracking-settings.php:381
-#: includes/class-wc-advanced-shipment-tracking-settings.php:392
+#: includes/class-wc-advanced-shipment-tracking-settings.php:193
+#: includes/class-wc-advanced-shipment-tracking-settings.php:383
+#: includes/class-wc-advanced-shipment-tracking-settings.php:394
 #, php-format
 msgid "Change status to %s"
 msgstr "Promijeni status u %s"
 
-#: includes/class-wc-advanced-shipment-tracking-settings.php:472
+#: includes/class-wc-advanced-shipment-tracking-settings.php:474
 msgid "Change status to shipped"
 msgstr "Promijeni status u otpremljeno"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:756
+#: includes/class-wc-advanced-shipment-tracking-admin.php:761
 msgid "Choose for which Order status to display"
 msgstr "Odaberite status narudžbe za prikaz"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:755
+#: includes/class-wc-advanced-shipment-tracking-admin.php:760
 msgid ""
 "Choose the date format that you use when updating the shipment tracking API "
 "endpoint from external sources"
@@ -219,7 +189,7 @@ msgstr ""
 msgid "Choose the Shipped Date format"
 msgstr "Odaberite format datuma isporuke"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:733
+#: includes/class-wc-advanced-shipment-tracking-admin.php:738
 msgid ""
 "Choose which Order Status in your store you would like to display Add the "
 "Tracking icon in the Order Actions menu."
@@ -227,7 +197,7 @@ msgstr ""
 "Odaberite koji status narudžbe u svojoj trgovini želite prikazati. Dodajte "
 "ikonu za praćenje u izborniku Radnje narudžbe."
 
-#: includes/class-wc-advanced-shipment-tracking.php:402
+#: includes/class-wc-advanced-shipment-tracking.php:479
 msgid "Completed"
 msgstr "Dovršeno"
 
@@ -235,41 +205,17 @@ msgstr "Dovršeno"
 msgid "Continue"
 msgstr "Nastaviti"
 
-#: includes/views/admin_options_shipping_provider.php:99
-msgid "Country"
-msgstr "Zemlja"
-
-#: includes/class-wc-advanced-shipment-tracking-admin.php:292
 #: includes/class-wc-advanced-shipment-tracking-admin.php:296
+#: includes/class-wc-advanced-shipment-tracking-admin.php:300
 msgid "CSV Import"
 msgstr "CSV uvoz"
-
-#: includes/views/edit_shipping_provider.php:102
-msgid "Custom API name"
-msgstr "Prilagođeni naziv API-ja"
-
-#: includes/views/admin_options_shipping_provider.php:90
-msgid "Custom Carrier"
-msgstr "Prilagođeni prijevoznik"
-
-#: includes/views/admin_options_shipping_provider.php:94
-msgid "Custom Display Name"
-msgstr "Prilagođeno ime za prikaz"
-
-#: includes/views/edit_shipping_provider.php:95
-msgid "Custom display name"
-msgstr "Prilagođeni naziv za prikaz"
-
-#: includes/views/admin_options_shipping_provider.php:118
-msgid "Custom URL"
-msgstr "Prilagođeni URL"
 
 #: includes/class-ast-integration-options.php:170
 msgid "CustomCat"
 msgstr "CustomCat"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:431
-#: includes/class-wc-advanced-shipment-tracking-admin.php:551
+#: includes/class-wc-advanced-shipment-tracking-admin.php:436
+#: includes/class-wc-advanced-shipment-tracking-admin.php:556
 msgid "Customize"
 msgstr "Prilagodite"
 
@@ -277,11 +223,11 @@ msgstr "Prilagodite"
 msgid "Dark Font"
 msgstr "Tamni font"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:175
+#: includes/class-wc-advanced-shipment-tracking-admin.php:179
 msgid "Data saved successfully."
 msgstr "Podaci su uspješno spremljeni."
 
-#: includes/class-wc-advanced-shipment-tracking-settings.php:552
+#: includes/class-wc-advanced-shipment-tracking-settings.php:570
 msgid "Date shipped:"
 msgstr "Datum slanja:"
 
@@ -289,23 +235,19 @@ msgstr "Datum slanja:"
 msgid "Dear Systems"
 msgstr "Dragi Systems"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:1661
+#: includes/class-wc-advanced-shipment-tracking-admin.php:1673
 msgid "Delete"
 msgstr "Izbrisati"
 
-#: includes/views/admin_options_shipping_provider.php:27
-msgid "Delete Selected"
-msgstr "Obriši odabrano"
-
-#: includes/class-wc-advanced-shipment-tracking-admin.php:921
-#: includes/class-wc-advanced-shipment-tracking-settings.php:141
-#: includes/class-wc-advanced-shipment-tracking-settings.php:159
-#: includes/class-wc-advanced-shipment-tracking-settings.php:213
+#: includes/class-wc-advanced-shipment-tracking-admin.php:926
+#: includes/class-wc-advanced-shipment-tracking-settings.php:143
+#: includes/class-wc-advanced-shipment-tracking-settings.php:161
+#: includes/class-wc-advanced-shipment-tracking-settings.php:215
 msgid "Delivered"
 msgstr "Isporučeno"
 
 #. %s: search number of order
-#: includes/class-wc-advanced-shipment-tracking-settings.php:147
+#: includes/class-wc-advanced-shipment-tracking-settings.php:149
 #, php-format
 msgid "Delivered <span class=\"count\">(%s)</span>"
 msgid_plural "Delivered <span class=\"count\">(%s)</span>"
@@ -313,7 +255,7 @@ msgstr[0] "Isporučeno <span class=\"count\">(%s)</span>"
 msgstr[1] "Isporučeno <span class=\"count\">(%s)</span>"
 msgstr[2] ""
 
-#: includes/views/admin_options_shipping_provider.php:34
+#: includes/views/admin_options_shipping_provider.php:33
 msgid "Deselect All"
 msgstr "Odznači sve"
 
@@ -325,7 +267,7 @@ msgstr "DHL Dostava Njemačka za WooCommerce"
 msgid "Dianxiaomi"
 msgstr "Dianxiaomi"
 
-#: includes/customizer/ast-customizer.php:499
+#: includes/customizer/ast-customizer.php:501
 msgid "Display shipment status section"
 msgstr "Prikaz odjeljka statusa pošiljke"
 
@@ -334,7 +276,7 @@ msgstr "Prikaz odjeljka statusa pošiljke"
 msgid "Download \tsample csv"
 msgstr "Preuzmite uzorak csv"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:1660
+#: includes/class-wc-advanced-shipment-tracking-admin.php:1672
 msgid "Edit"
 msgstr "Uredi"
 
@@ -347,37 +289,43 @@ msgstr "Uredi prijevoznika"
 msgid "EIZ"
 msgstr "EIZ"
 
-#: includes/customizer/ast-customizer.php:390
-#: includes/customizer/ast-customizer.php:391
-#: includes/customizer/ast-customizer.php:400
-#: includes/customizer/ast-customizer.php:444
-#: includes/customizer/ast-customizer.php:445
-#: includes/customizer/ast-customizer.php:622
+#: includes/customizer/ast-customizer.php:392
+#: includes/customizer/ast-customizer.php:393
+#: includes/customizer/ast-customizer.php:402
+#: includes/customizer/ast-customizer.php:446
+#: includes/customizer/ast-customizer.php:447
+#: includes/customizer/ast-customizer.php:624
 msgid "Email Content"
 msgstr "Sadržaj e-pošte"
 
-#: includes/customizer/ast-customizer.php:666
+#: includes/customizer/ast-customizer.php:668
 msgid "Email content"
 msgstr "Sadržaj e-pošte"
 
-#: includes/customizer/ast-customizer.php:704
+#: includes/customizer/ast-customizer.php:706
 msgid "Email Customizer"
 msgstr "Alat za prilagodbu e-pošte"
 
-#: includes/customizer/ast-customizer.php:654
+#: includes/customizer/ast-customizer.php:656
 msgid "Email heading"
 msgstr "Naslov e-pošte"
 
-#: includes/customizer/ast-customizer.php:643
+#: includes/customizer/ast-customizer.php:645
 msgid "Email Subject"
 msgstr "Predmet e-pošte"
 
-#: includes/customizer/ast-customizer.php:629
+#: includes/customizer/ast-customizer.php:631
 #| msgid "Email Type"
 msgid "Email type"
 msgstr "Vrsta e-pošte"
 
-#: includes/customizer/ast-customizer.php:865
+#: includes/class-wc-advanced-shipment-tracking-admin.php:1602
+#: includes/class-wc-advanced-shipment-tracking-admin.php:1688
+#: includes/views/admin_options_shipping_provider.php:29
+msgid "Enable Carriers"
+msgstr "Omogući operatere"
+
+#: includes/customizer/ast-customizer.php:867
 msgid "Enable email"
 msgstr "Omogući e-poštu"
 
@@ -385,30 +333,31 @@ msgstr "Omogući e-poštu"
 msgid "Enable Integration"
 msgstr "Omogući integraciju"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:1953
-#: includes/class-wc-advanced-shipment-tracking-admin.php:1970
+#: includes/views/admin_options_shipping_provider.php:75
+#| msgid "Add Shipping Carriers"
+msgid "Enable Shipping Carriers"
+msgstr "Omogući prijevoznike"
+
+#: includes/class-wc-advanced-shipment-tracking-admin.php:2046
+#: includes/class-wc-advanced-shipment-tracking-admin.php:2063
 msgid "Filter by shipping provider"
 msgstr "Filtrirajte prema dobavljaču dostave"
 
-#: includes/class-wc-advanced-shipment-tracking-settings.php:562
+#: includes/class-wc-advanced-shipment-tracking-settings.php:580
 msgid "Fulfill Order"
 msgstr "Ispuniti narudžbu"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:335
-#: includes/class-wc-advanced-shipment-tracking-admin.php:339
+#: includes/class-wc-advanced-shipment-tracking-admin.php:340
+#: includes/class-wc-advanced-shipment-tracking-admin.php:344
 #: includes/views/admin_options_settings.php:13
 msgid "General Settings"
 msgstr "Opće postavke"
-
-#: includes/views/admin_options_shipping_provider.php:102
-msgid "Global"
-msgstr "Globalno"
 
 #: includes/class-ast-integration-options.php:254
 msgid "GLS Sell & Send Italy"
 msgstr "GLS Prodaj i Pošalji u Italiju"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:268
+#: includes/class-wc-advanced-shipment-tracking-admin.php:272
 msgid "Go Pro"
 msgstr "Idi Pro"
 
@@ -420,7 +369,7 @@ msgstr ""
 "Bok tamo. mislili smo da želite znati da je praćenje pošiljke za vašu "
 "nedavnu narudžbu sa {site_title} ažurirano."
 
-#: includes/customizer/ast-customizer.php:331
+#: includes/customizer/ast-customizer.php:333
 msgid ""
 "Hi there. we thought you'd like to know that your recent order from "
 "{site_title} has been partially shipped."
@@ -428,18 +377,18 @@ msgstr ""
 "Bok tamo. mislili smo da biste željeli znati da je vaša nedavna narudžba s "
 "{site_title} djelomično poslana."
 
-#: includes/class-wc-advanced-shipment-tracking-settings.php:807
-#: includes/class-wc-advanced-shipment-tracking-settings.php:824
-#: includes/class-wc-advanced-shipment-tracking-settings.php:841
+#: includes/class-wc-advanced-shipment-tracking-settings.php:854
+#: includes/class-wc-advanced-shipment-tracking-settings.php:871
+#: includes/class-wc-advanced-shipment-tracking-settings.php:888
 msgid "hide details"
 msgstr "sakri detalje"
 
-#: includes/customizer/ast-customizer.php:548
+#: includes/customizer/ast-customizer.php:550
 #| msgid "Display shipping provider image"
 msgid "Hide shipping provider image"
 msgstr "Prikaži sliku dobavljača dostave"
 
-#: includes/customizer/ast-customizer.php:463
+#: includes/customizer/ast-customizer.php:465
 #| msgid "Hide Tracking Header"
 msgid "Hide tracking header"
 msgstr "Sakrij zaglavlje praćenja"
@@ -449,20 +398,12 @@ msgstr "Sakrij zaglavlje praćenja"
 msgid "How to import \ttracking number from CSV files?"
 msgstr "Kako uvesti broj za praćenje iz CSV datoteka?"
 
-#. Author URI of the plugin
-msgid "https://www.zorem.com"
-msgstr "https://www.zorem.com"
-
-#. URI of the plugin
-msgid "https://www.zorem.com/products/woocommerce-advanced-shipment-tracking/"
-msgstr "https://www.zorem.com/products/woocommerce-advanced-shipment-tracking/"
-
 #: includes/views/admin_options_bulk_upload.php:72
 msgid "Import in Progress"
 msgstr "Uvoz u tijeku"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:300
-#: includes/class-wc-advanced-shipment-tracking-admin.php:303
+#: includes/class-wc-advanced-shipment-tracking-admin.php:304
+#: includes/class-wc-advanced-shipment-tracking-admin.php:307
 msgid "Integrations"
 msgstr "Integracije"
 
@@ -489,7 +430,7 @@ msgstr ""
 "Držite poništeno kako bi se podaci o praćenju dodali svim postojećim "
 "podacima za praćenje dodanim narudžbama."
 
-#: includes/customizer/ast-customizer.php:580
+#: includes/customizer/ast-customizer.php:582
 msgid "Large"
 msgstr "velika"
 
@@ -497,32 +438,27 @@ msgstr "velika"
 msgid "Light Font"
 msgstr "Svijetli font"
 
-#: includes/views/admin_options_shipping_provider.php:112
-#: includes/views/edit_shipping_provider.php:112
-msgid "Logo image"
-msgstr "Slika logotipa"
-
-#: includes/class-wc-advanced-shipment-tracking.php:304
+#: includes/class-wc-advanced-shipment-tracking.php:318
 msgid "Mark as Completed?"
 msgstr "Označiti kao dovršeno?"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:1535
+#: includes/class-wc-advanced-shipment-tracking-admin.php:1547
 msgid "Mark as Shipped"
 msgstr "Označi kao isporučeno"
 
-#: includes/class-wc-advanced-shipment-tracking.php:301
+#: includes/class-wc-advanced-shipment-tracking.php:315
 msgid "Mark as Shipped?"
 msgstr "Označiti kao isporučeno?"
 
-#: includes/class-wc-advanced-shipment-tracking-settings.php:250
+#: includes/class-wc-advanced-shipment-tracking-settings.php:252
 msgid "Mark order as delivered"
 msgstr "Označi narudžbu kao dostavljenu"
 
-#: includes/class-wc-advanced-shipment-tracking.php:427
+#: includes/class-wc-advanced-shipment-tracking.php:504
 msgid "Mark order as:"
 msgstr "Označi narudžbu kao:"
 
-#: includes/customizer/ast-customizer.php:1081
+#: includes/customizer/ast-customizer.php:1083
 msgid "Mockup Order"
 msgstr "Narudžba makete"
 
@@ -530,43 +466,35 @@ msgstr "Narudžba makete"
 msgid "More Info"
 msgstr "Više informacija"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:535
+#: includes/class-wc-advanced-shipment-tracking-admin.php:540
 msgid "more info"
 msgstr "više informacija"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:2054
+#: includes/class-wc-advanced-shipment-tracking-admin.php:2154
 msgid "Multiple API names mapping is a pro features"
 msgstr "Mapiranje više API imena je profesionalna značajka"
 
-#: includes/views/admin_options_shipping_provider.php:119
-msgid "My White Label Carrier URL"
-msgstr "Moj White Label Carrier URL"
-
-#: includes/class-wc-advanced-shipment-tracking-admin.php:2120
-msgid "No Shipping Carrier Found"
-msgstr "Nije pronađen prijevoznik"
-
-#: includes/customizer/ast-customizer.php:579
+#: includes/customizer/ast-customizer.php:581
 msgid "Normal"
 msgstr "Normalan"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:773
+#: includes/class-wc-advanced-shipment-tracking-admin.php:778
 msgid "Opt in to get email notifications for security & feature updates"
 msgstr ""
 "Uključite se za primanje obavijesti e-poštom o sigurnosnim ažuriranjima i "
 "ažuriranjima značajki"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:779
+#: includes/class-wc-advanced-shipment-tracking-admin.php:784
 msgid "Opt in to share some basic WordPress environment info"
 msgstr ""
 "Uključite se za dijeljenje nekih osnovnih informacija o WordPress okruženju"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:740
+#: includes/class-wc-advanced-shipment-tracking-admin.php:745
 msgid "Order Emails Display"
 msgstr "Prikaz e-pošte za narudžbe"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:344
-#: includes/class-wc-advanced-shipment-tracking-admin.php:348
+#: includes/class-wc-advanced-shipment-tracking-admin.php:349
+#: includes/class-wc-advanced-shipment-tracking-admin.php:353
 msgid "Order Statuses"
 msgstr "Statusi narudžbi"
 
@@ -575,22 +503,17 @@ msgid "Order Statuses & Notifications"
 msgstr "Statusi narudžbi i obavijesti"
 
 #. %1$s: Reaplce with tracking provider, %2$s: Reaplce with tracking number
-#: includes/class-wc-advanced-shipment-tracking.php:1181
+#: includes/class-wc-advanced-shipment-tracking.php:1182
+#: includes/class-wc-advanced-shipment-tracking.php:1258
 #, php-format
 msgid "Order was shipped with %1$s and tracking number is: %2$s"
 msgstr "Narudžba je poslana s %1$s, a broj za praćenje je: %2$s"
-
-#. %s: Reaplce with tracking provider, %s: Reaplce with tracking number
-#: includes/class-wc-advanced-shipment-tracking.php:1105
-#, php-format
-msgid "Order was shipped with %s and tracking number is: %s"
-msgstr "Narudžba je poslana s %s, a broj za praćenje je: %s"
 
 #: includes/class-ast-integration-options.php:91
 msgid "Ordoro"
 msgstr "Ordoro"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:527
+#: includes/class-wc-advanced-shipment-tracking-admin.php:532
 msgid "Other"
 msgstr "Ostalo"
 
@@ -598,18 +521,18 @@ msgstr "Ostalo"
 msgid "ParcelForce"
 msgstr "ParcelForce"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:910
-#: includes/class-wc-advanced-shipment-tracking-settings.php:280
-#: includes/class-wc-advanced-shipment-tracking-settings.php:312
-#: includes/class-wc-advanced-shipment-tracking.php:418
-#: includes/customizer/ast-customizer.php:129
-#: includes/customizer/ast-customizer.php:361
-#: includes/customizer/ast-customizer.php:616
+#: includes/class-wc-advanced-shipment-tracking.php:495
+#: includes/class-wc-advanced-shipment-tracking-admin.php:915
+#: includes/class-wc-advanced-shipment-tracking-settings.php:282
+#: includes/class-wc-advanced-shipment-tracking-settings.php:314
+#: includes/customizer/ast-customizer.php:131
+#: includes/customizer/ast-customizer.php:363
+#: includes/customizer/ast-customizer.php:618
 msgid "Partially Shipped"
 msgstr "Djelomično otpremljeno"
 
 #. %s: replace with Partially Shipped Count
-#: includes/class-wc-advanced-shipment-tracking-settings.php:286
+#: includes/class-wc-advanced-shipment-tracking-settings.php:288
 #, php-format
 msgid "Partially Shipped <span class=\"count\">(%s)</span>"
 msgid_plural "Partially Shipped <span class=\"count\">(%s)</span>"
@@ -629,8 +552,14 @@ msgstr "Picqer"
 msgid "Pirate Ship"
 msgstr "Gusarski brod"
 
+#. Please add shipping carriers from <a>here</a> (link to shipping providers page)
+#: includes/class-wc-advanced-shipment-tracking-settings.php:556
+#, php-format
+msgid "Please add shipping carriers from <a href=\"%s\">here</a>"
+msgstr "<a href=\"%s\">Odavde</a> dodajte prijevoznike"
+
 #. %s: search WooCommerce plugin link
-#: woocommerce-advanced-shipment-tracking.php:185
+#: woocommerce-advanced-shipment-tracking.php:196
 #, php-format
 msgid ""
 "Please install and activate %1$sWooCommerce%2$s for Advanced Shipment "
@@ -639,7 +568,7 @@ msgstr ""
 "Molimo instalirajte i aktivirajte %1$sWooCommerce%2$s za napredno praćenje "
 "pošiljke za WooCommerce!"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:179
+#: includes/class-wc-advanced-shipment-tracking-admin.php:183
 msgid "Please upload a valid CSV file."
 msgstr "Prenesite valjanu CSV datoteku."
 
@@ -651,7 +580,7 @@ msgstr "Ispis naljepnice i koda za praćenje za GLS"
 msgid "Printful"
 msgstr "Ispis"
 
-#: includes/class-wc-advanced-shipment-tracking-settings.php:548
+#: includes/class-wc-advanced-shipment-tracking-settings.php:566
 msgid "Product Code:"
 msgstr "Šifra proizvoda:"
 
@@ -667,6 +596,11 @@ msgstr "QuickBooks Commerce (bivši TradeGecko)"
 msgid "ReadyToShip"
 msgstr "ReadyToShip"
 
+#: includes/views/admin_options_shipping_provider.php:24
+#| msgid "Delete Selected"
+msgid "Remove Selected"
+msgstr "Ukloni odabrano"
+
 #: includes/views/admin_options_osm.php:11
 msgid "Rename the “Completed” Order status label to “Shipped”"
 msgstr "Preimenujte oznaku statusa narudžbe \"Dovršeno\" u \"Otpremljeno\""
@@ -675,7 +609,7 @@ msgstr "Preimenujte oznaku statusa narudžbe \"Dovršeno\" u \"Otpremljeno\""
 msgid "Replace tracking information?"
 msgstr "Zamijeniti podatke o praćenju?"
 
-#: includes/views/admin_options_shipping_provider.php:147
+#: includes/views/admin_options_shipping_provider.php:187
 #| msgid ""
 #| "Reset providers database, it will reset all your shipping provider "
 #| "\tdatabase"
@@ -696,21 +630,16 @@ msgstr "Royal Mail Click & Drop"
 msgid "Save & Close"
 msgstr "Spremi i zatvori"
 
-#: includes/customizer/ast-customizer.php:155
+#: includes/customizer/ast-customizer.php:157
 msgid "Saved"
 msgstr "Spremljeno"
 
-#: includes/views/admin_options_shipping_provider.php:24
-#: includes/views/admin_options_shipping_provider.php:70
+#: includes/views/admin_options_shipping_provider.php:88
 #| msgid "Search by provider / country"
 msgid "Search by carrier / country"
 msgstr "Pretraživanje prema prijevozniku / zemlji"
 
-#: includes/views/admin_options_shipping_provider.php:62
-msgid "Search Shipping Carriers"
-msgstr "Pretražite prijevoznike"
-
-#: includes/views/admin_options_shipping_provider.php:33
+#: includes/views/admin_options_shipping_provider.php:32
 msgid "Select All"
 msgstr "Odaberi sve"
 
@@ -722,13 +651,9 @@ msgstr "Pošalji e-mail"
 msgid "Sendcloud"
 msgstr "Sendcloud"
 
-#: includes/views/edit_shipping_provider.php:84
-msgid "Set default"
-msgstr "Postavi zadano"
-
-#: includes/class-wc-advanced-shipment-tracking-admin.php:233
-#: includes/class-wc-advanced-shipment-tracking-admin.php:276
+#: includes/class-wc-advanced-shipment-tracking-admin.php:237
 #: includes/class-wc-advanced-shipment-tracking-admin.php:280
+#: includes/class-wc-advanced-shipment-tracking-admin.php:284
 msgid "Settings"
 msgstr "Postavke"
 
@@ -742,10 +667,10 @@ msgstr "Postavke spremljene."
 msgid "Shipment status changed to %s"
 msgstr "Status pošiljke je promijenjen u %s"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:191
-#: includes/class-wc-advanced-shipment-tracking-admin.php:233
 #: includes/class-wc-advanced-shipment-tracking.php:142
-#: includes/class-wc-advanced-shipment-tracking.php:225
+#: includes/class-wc-advanced-shipment-tracking.php:233
+#: includes/class-wc-advanced-shipment-tracking-admin.php:195
+#: includes/class-wc-advanced-shipment-tracking-admin.php:237
 msgid "Shipment Tracking"
 msgstr "Praćenje pošiljke"
 
@@ -753,18 +678,18 @@ msgstr "Praćenje pošiljke"
 msgid "Shipment Tracking API"
 msgstr "API za praćenje pošiljke"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:568
-#: includes/class-wc-advanced-shipment-tracking-settings.php:436
-#: includes/class-wc-advanced-shipment-tracking.php:402
-#: includes/customizer/ast-customizer.php:125
-#: includes/customizer/ast-customizer.php:351
+#: includes/class-wc-advanced-shipment-tracking.php:479
+#: includes/class-wc-advanced-shipment-tracking-admin.php:573
+#: includes/class-wc-advanced-shipment-tracking-settings.php:438
+#: includes/customizer/ast-customizer.php:127
+#: includes/customizer/ast-customizer.php:353
 #: templates/emails/fluid-tracking-info.php:93
 #: templates/emails/fluid-tracking-info.php:116
 msgid "Shipped"
 msgstr "Isporučeno"
 
 #. %s: replace with shipped order count
-#: includes/class-wc-advanced-shipment-tracking-settings.php:456
+#: includes/class-wc-advanced-shipment-tracking-settings.php:458
 #, php-format
 msgid "Shipped <span class=\"count\">(%s)</span>"
 msgid_plural "Shipped <span class=\"count\">(%s)</span>"
@@ -778,7 +703,7 @@ msgid "Shipped on"
 msgstr "Otpremljeno"
 
 #. 1: shipping date
-#: includes/class-wc-advanced-shipment-tracking.php:257
+#: includes/class-wc-advanced-shipment-tracking.php:271
 #, php-format
 msgid "Shipped on %s"
 msgstr "Isporučeno %s"
@@ -787,35 +712,31 @@ msgstr "Isporučeno %s"
 msgid "Shipped on:"
 msgstr "Otpremljeno:"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:1489
+#: includes/class-wc-advanced-shipment-tracking-admin.php:1501
 msgid "Shipped Order"
 msgstr "Isporučena narudžba"
 
-#: includes/views/edit_shipping_provider.php:90
-msgid "Shipping Carrier"
-msgstr "Prijevoznik"
-
-#: includes/class-wc-advanced-shipment-tracking-admin.php:2116
+#: includes/class-wc-advanced-shipment-tracking-admin.php:2220
 msgid "Shipping Carrier Already Added"
 msgstr "Prijevoznik je već dodan"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:284
+#: includes/class-wc-advanced-shipment-tracking-admin.php:2224
+msgid "Shipping Carrier Not Found!"
+msgstr "Prijevoznik nije pronađen!"
+
 #: includes/class-wc-advanced-shipment-tracking-admin.php:288
-#: includes/views/admin_options_shipping_provider.php:22
+#: includes/class-wc-advanced-shipment-tracking-admin.php:292
+#: includes/views/admin_options_shipping_provider.php:19
 msgid "Shipping Carriers"
 msgstr "Prijevoznici"
 
-#: includes/views/admin_options_shipping_provider.php:145
+#: includes/views/admin_options_shipping_provider.php:185
 #| msgid "Shipping providers database reset successfully."
 msgid "Shipping carriers database reset successfully."
 msgstr "Baza podataka prijevoznika uspješno je poništena."
 
-#: includes/views/admin_options_shipping_provider.php:101
-msgid "Shipping Country"
-msgstr "Zemlja dostave"
-
-#: includes/class-wc-advanced-shipment-tracking-settings.php:526
-#: includes/class-wc-advanced-shipment-tracking-settings.php:528
+#: includes/class-wc-advanced-shipment-tracking-settings.php:527
+#: includes/class-wc-advanced-shipment-tracking-settings.php:529
 msgid "Shipping Provider:"
 msgstr "Dostavna služba:"
 
@@ -843,17 +764,17 @@ msgstr "Shirtee Cloud"
 msgid "Stamps.com"
 msgstr "Marke.com"
 
-#: includes/views/admin_options_shipping_provider.php:35
+#: includes/views/admin_options_shipping_provider.php:31
 msgid "Sync Carriers"
 msgstr "Nosači sinkronizacije"
 
-#: includes/views/admin_options_shipping_provider.php:132
-#: includes/views/admin_options_shipping_provider.php:149
+#: includes/views/admin_options_shipping_provider.php:171
+#: includes/views/admin_options_shipping_provider.php:189
 #| msgid "Sync Shipping Providers"
 msgid "Sync Shipping Carriers"
 msgstr "Sinkroniziraj prijevoznike"
 
-#: includes/views/admin_options_shipping_provider.php:139
+#: includes/views/admin_options_shipping_provider.php:179
 #| msgid ""
 #| "Syncing the shipping providers list add or updates the pre-set shipping "
 #| "providers and will not effect custom shipping providers."
@@ -864,30 +785,15 @@ msgstr ""
 "Sinkronizacija popisa prijevoznika dodaje ili ažurira unaprijed postavljene "
 "prijevoznike i neće utjecati na prilagođene prijevoznike."
 
-#: includes/views/admin_options_shipping_provider.php:94
-#: includes/views/edit_shipping_provider.php:96
-#| msgid ""
-#| "The custom display name will \tshow in the tracking info section on the "
-#| "customer order emails, my-account, and TrackShip's tracking page and "
-#| "email notifications"
-msgid ""
-"The custom display name will show in the tracking info section on the "
-"customer order emails, my-account, and TrackShip's tracking page and email "
-"notifications"
-msgstr ""
-"Prilagođeno ime za prikaz prikazat će se u odjeljku s informacijama o "
-"praćenju u e-porukama o narudžbama kupaca, mom računu i TrackShip stranici "
-"za praćenje i obavijestima e-poštom"
-
-#: includes/class-wc-advanced-shipment-tracking-settings.php:789
+#: includes/class-wc-advanced-shipment-tracking-settings.php:836
 msgid "There are some issue with sync, Please Retry."
 msgstr "Postoji neki problem sa sinkronizacijom, pokušajte ponovo."
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:178
+#: includes/class-wc-advanced-shipment-tracking-admin.php:182
 msgid "This browser does not support HTML5."
 msgstr "Ovaj preglednik ne podržava HTML5."
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:741
+#: includes/class-wc-advanced-shipment-tracking-admin.php:746
 msgid ""
 "This option allows you to choose on which order status email you would like "
 "to display the tracking information"
@@ -895,90 +801,80 @@ msgstr ""
 "Ova vam opcija omogućuje da odaberete na kojoj e-poruci statusa narudžbe "
 "želite prikazati podatke o praćenju"
 
-#: includes/class-wc-advanced-shipment-tracking.php:719
-#: includes/class-wc-advanced-shipment-tracking.php:744
-#: includes/class-wc-advanced-shipment-tracking.php:753
+#: includes/class-wc-advanced-shipment-tracking.php:796
+#: includes/class-wc-advanced-shipment-tracking.php:821
+#: includes/class-wc-advanced-shipment-tracking.php:830
 #: templates/emails/plain/fluid-tracking-info.php:34
 msgid "Track"
 msgstr "Prati"
 
-#: includes/class-wc-advanced-shipment-tracking.php:244
+#: includes/class-wc-advanced-shipment-tracking.php:258
 msgid "Track Shipment"
 msgstr "Prati Pošiljku"
 
-#: includes/customizer/ast-customizer.php:319
+#: includes/customizer/ast-customizer.php:321
 msgid "Track Your Order"
 msgstr "Pratite svoju narudžbu"
 
-#: includes/customizer/ast-customizer.php:508
+#: includes/customizer/ast-customizer.php:510
 msgid "Tracker type"
 msgstr "Vrsta tragača"
 
-#: includes/customizer/ast-customizer.php:435
-#: includes/customizer/ast-customizer.php:558
+#: includes/customizer/ast-customizer.php:437
+#: includes/customizer/ast-customizer.php:560
 #| msgid "Track Button"
 msgid "Tracking Button"
 msgstr "Gumb za praćenje"
 
-#: includes/customizer/ast-customizer.php:472
+#: includes/customizer/ast-customizer.php:474
 #| msgid "Tracking Header text"
 msgid "Tracking header text"
 msgstr "Praćenje teksta zaglavlja"
 
-#. %s: Reaplce with tracking provider, %s: Reaplce with tracking number
-#: includes/class-wc-advanced-shipment-tracking.php:676
+#. %1$s: Reaplce with tracking provider, %2$s: Reaplce with tracking number
+#: includes/class-wc-advanced-shipment-tracking.php:753
 #, php-format
 #| msgid ""
-#| "Tracking info was deleted for tracking provider %1$s with tracking number "
-#| "%2$s"
+#| "Tracking info was deleted for tracking provider %s with tracking number %s"
 msgid ""
-"Tracking info was deleted for tracking provider %s with tracking number %s"
+"Tracking info was deleted for tracking provider %1$s with tracking number "
+"%2$s"
 msgstr ""
-"Podaci o praćenju su izbrisani za pružatelja praćenja %s s brojem za "
-"praćenje %s"
+"Podaci o praćenju izbrisani su za pružatelja usluga praćenja %1$s s brojem "
+"za praćenje %2$s"
 
 #: templates/emails/plain/fluid-tracking-info.php:33
 msgid "Tracking Number"
 msgstr "Broj za Praćenje"
 
-#: includes/class-wc-advanced-shipment-tracking-settings.php:522
+#: includes/class-wc-advanced-shipment-tracking-settings.php:523
 msgid "Tracking number:"
 msgstr "Broj pošiljke:"
 
-#: includes/views/edit_shipping_provider.php:118
-#: includes/views/edit_shipping_provider.php:119
-msgid "Tracking URL"
-msgstr "URL za praćenje"
-
-#: includes/customizer/ast-customizer.php:381
-#: includes/customizer/ast-customizer.php:382
-#: includes/customizer/ast-customizer.php:408
-#: includes/customizer/ast-customizer.php:418
-#: includes/customizer/ast-customizer.php:427
-#: includes/customizer/ast-customizer.php:436
+#: includes/customizer/ast-customizer.php:383
+#: includes/customizer/ast-customizer.php:384
+#: includes/customizer/ast-customizer.php:410
+#: includes/customizer/ast-customizer.php:420
+#: includes/customizer/ast-customizer.php:429
+#: includes/customizer/ast-customizer.php:438
 msgid "Tracking Widget"
 msgstr "Widget za praćenje"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:938
-#: includes/class-wc-advanced-shipment-tracking-settings.php:265
-#: includes/class-wc-advanced-shipment-tracking-settings.php:298
-#: includes/class-wc-advanced-shipment-tracking-settings.php:417
+#: includes/class-wc-advanced-shipment-tracking-admin.php:943
+#: includes/class-wc-advanced-shipment-tracking-settings.php:267
+#: includes/class-wc-advanced-shipment-tracking-settings.php:300
+#: includes/class-wc-advanced-shipment-tracking-settings.php:419
 msgid "Updated Tracking"
 msgstr "Ažurirano praćenje"
 
 #. %s: replace with Updated Tracking Count
-#: includes/class-wc-advanced-shipment-tracking-settings.php:271
+#: includes/class-wc-advanced-shipment-tracking-settings.php:273
 #, php-format
 msgid "Updated Tracking <span class=\"count\">(%s)</span>"
 msgid_plural "Updated Tracking <span class=\"count\">(%s)</span>"
 msgstr[0] "Ažurirano praćenje <span class=\"count\">(%s)</span>"
 msgstr[1] "Ažurirano praćenje <span class=\"count\">(%s)</span>"
 msgstr[2] "Ažurirano praćenje <span class=\"count\">(%s)</span>"
-
-#: includes/views/admin_options_shipping_provider.php:114
-#: includes/views/edit_shipping_provider.php:115
-msgid "Upload"
-msgstr "Učitaj"
 
 #: includes/views/admin_options_bulk_upload.php:22
 msgid "Upload a CSV file from your computer:"
@@ -993,9 +889,9 @@ msgstr "Ponovno prenesite"
 msgid "Usage Tracking"
 msgstr "Praćenje korištenja"
 
-#: includes/class-wc-advanced-shipment-tracking-settings.php:806
-#: includes/class-wc-advanced-shipment-tracking-settings.php:823
-#: includes/class-wc-advanced-shipment-tracking-settings.php:840
+#: includes/class-wc-advanced-shipment-tracking-settings.php:853
+#: includes/class-wc-advanced-shipment-tracking-settings.php:870
+#: includes/class-wc-advanced-shipment-tracking-settings.php:887
 #: includes/views/admin_options_bulk_upload.php:83
 msgid "view details"
 msgstr "pregledavati pojedinosti"
@@ -1009,7 +905,7 @@ msgid "WC Shipping"
 msgstr "Dostava WC-a"
 
 #. %s: replace with Partially Shipped order count
-#: woocommerce-advanced-shipment-tracking.php:486
+#: woocommerce-advanced-shipment-tracking.php:497
 #, php-format
 msgid ""
 "We detected %s orders that use the Delivered order status, You can reassign "
@@ -1019,7 +915,7 @@ msgstr ""
 "možete preusmjeriti u drugi status"
 
 #. %s: replace with Partially Shipped order count
-#: woocommerce-advanced-shipment-tracking.php:468
+#: woocommerce-advanced-shipment-tracking.php:479
 #, php-format
 msgid ""
 "We detected %s orders that use the Partially Shipped order status, You can "
@@ -1028,19 +924,13 @@ msgstr ""
 "Otkrili smo %s narudžbi koje koriste status djelomično otpremljene narudžbe. "
 "Te narudžbe možete dodijeliti drugom statusu"
 
-#: includes/views/admin_options_shipping_provider.php:95
-#: includes/views/edit_shipping_provider.php:98
-#| msgid "White Label Provider Name"
-msgid "White Label Carrier Name"
-msgstr "White Label naziv prijevoznika"
-
-#: includes/customizer/ast-customizer.php:417
-#: includes/customizer/ast-customizer.php:455
+#: includes/customizer/ast-customizer.php:419
+#: includes/customizer/ast-customizer.php:457
 msgid "Widget Header"
 msgstr "Zaglavlje widgeta"
 
-#: includes/customizer/ast-customizer.php:426
-#: includes/customizer/ast-customizer.php:493
+#: includes/customizer/ast-customizer.php:428
+#: includes/customizer/ast-customizer.php:495
 msgid "Widget Style"
 msgstr "Stil widgeta"
 
@@ -1052,30 +942,26 @@ msgstr "Dostava WooCommerce Kanadske pošte"
 msgid "WooCommerce UPS Shipping"
 msgstr "WooCommerce UPS dostava"
 
-#: includes/class-wc-advanced-shipment-tracking-settings.php:553
+#: includes/class-wc-advanced-shipment-tracking-settings.php:571
 msgid "Y-m-d"
 msgstr "Y-m-d"
 
-#: includes/customizer/ast-customizer.php:702
+#: includes/customizer/ast-customizer.php:704
 msgid "You are customizing"
 msgstr "Vi se prilagođavate"
 
-#: includes/class-wc-advanced-shipment-tracking-admin.php:177
+#: includes/class-wc-advanced-shipment-tracking-admin.php:181
 msgid "You can upload only csv file."
 msgstr "Možete prenijeti samo csv datoteku."
 
-#: includes/customizer/ast-customizer.php:330
+#: includes/customizer/ast-customizer.php:332
 msgid "Your Order is Partially Shipped"
 msgstr "Vaša je narudžba djelomično otpremljena"
 
-#: includes/customizer/ast-customizer.php:329
+#: includes/customizer/ast-customizer.php:331
 msgid "Your {site_title} order is now partially shipped"
 msgstr "Vaša narudžba {site_title} sada je djelomično poslana"
 
 #: includes/class-ast-integration-options.php:110
 msgid "Zenventory"
 msgstr "Zenventory"
-
-#. Author of the plugin
-msgid "zorem"
-msgstr "zorem"

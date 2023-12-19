@@ -35,9 +35,9 @@
 									<?php esc_html_e( $array['title'] ); ?>
 								</span>	
 							</div>	
-							<div class="grid-provider-settings">
-								<span class="dashicons dashicons-admin-generic integration_settings" data-iid="<?php esc_html_e( $integrations_id ); ?>"></span>								
-							</div>		
+							<!-- <div class="grid-provider-settings">
+								<span class="dashicons dashicons-admin-generic integration_settings" data-iid="<?php //esc_html_e( $integrations_id ); ?>"></span>								
+							</div>		 -->
 						</div>						
 					</div>	
 					<?php

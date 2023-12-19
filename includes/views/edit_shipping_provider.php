@@ -12,7 +12,7 @@
 		$image = null;
 	}
 	
-	if ( '' != $shippment_provider->custom_tracking_url ) {
+	if ( isset( $shippment_provider->custom_tracking_url ) && '' != $shippment_provider->custom_tracking_url ) {
 		$tracking_url = $shippment_provider->custom_tracking_url;	
 	} else {
 		$tracking_url = $shippment_provider->provider_url;
@@ -74,13 +74,14 @@
 </div>
 
 <div class="slidout_body">
-
+	<div class="menu_devider"></div>
 	<div class="get_feature_container">
-		<a href="https://www.zorem.com/product/woocommerce-advanced-shipment-tracking/" target="_blank"><span class="get_feature_span">Get Feature</span></a>
+		<a href="https://www.zorem.com/product/woocommerce-advanced-shipment-tracking/" target="_blank"><span class="get_feature_span"><span class="dashicons dashicons-arrow-up-alt"></span>Get Feature</span></a>
 		<div>Upgrade to Shipment Tracking Pro and gain the power to Add Custom Shipping Carriers. Ditch limitations, offer more shipping choices, enhance customer satisfaction, and streamline operations. Elevate your e-commerce game today!</div>
 	</div>
 
-	<div class="form-field set_default_container">
+	<?php
+	/* <div class="form-field set_default_container">
 		<label><input type="checkbox" name="make_provider_default" class="make_provider_default" <?php echo esc_html( $checked ); ?> value="1" disabled>&nbsp;&nbsp;<span><?php esc_html_e( 'Set default', 'woo-advanced-shipment-tracking' ); ?></span></label>							
 	</div>
 	
@@ -117,5 +118,6 @@
 	<div class="form-field">
 		<label><?php esc_html_e( 'Tracking URL', 'woo-advanced-shipment-tracking' ); ?></label>
 		<input type="text" name="tracking_url" class="tracking_url" value="<?php echo esc_html( $tracking_url ); ?>" placeholder="<?php esc_html_e( 'Tracking URL', 'woo-advanced-shipment-tracking' ); ?>" disabled>
-	</div>	
+	</div>	*/
+	?>
 </div>

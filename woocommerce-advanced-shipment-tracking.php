@@ -4,13 +4,13 @@
  * Plugin Name: Advanced Shipment Tracking for WooCommerce 
  * Plugin URI: https://www.zorem.com/products/woocommerce-advanced-shipment-tracking/ 
  * Description: Add shipment tracking information to your WooCommerce orders and provide customers with an easy way to track their orders. Shipment tracking Info will appear in customers accounts (in the order panel) and in WooCommerce order complete email. 
- * Version: 3.6.2
+ * Version: 3.6.3
  * Author: zorem
  * Author URI: https://www.zorem.com 
  * License: GPL-2.0+
  * License URI: 
  * Text Domain: woo-advanced-shipment-tracking 
- * WC tested up to: 8.2.0
+ * WC tested up to: 8.4.0
 */
 
 class Zorem_Woocommerce_Advanced_Shipment_Tracking {
@@ -20,12 +20,26 @@ class Zorem_Woocommerce_Advanced_Shipment_Tracking {
 	 *
 	 * @var string
 	 */
-	public $version = '3.6.2';
+	public $version = '3.6.3';
+	public $plugin_file;
+	public $plugin_path;
+	public $table;
+	public $actions;
+	public $install;
+	public $admin_notice;
+	public $admin;
+	public $settings;
+	public $ast_integration;
+	public $customizer;
 	
 	/**
 	 * Initialize the main plugin function
 	*/
-	public function __construct() {								
+	public function __construct() {
+		
+		if ( ! $this->is_wc_active() ) {
+			return;
+		}
 		
 		$this->plugin_file = __FILE__;
 		
@@ -62,34 +76,31 @@ class Zorem_Woocommerce_Advanced_Shipment_Tracking {
 		}
 
 		if ( ! $this->is_ast_pro_active() || ! $this->ast_pro_version_check() ) {
-			if ( $this->is_wc_active() ) {			
-				
-				// Include required files.
-				$this->includes();
-						
-				// Init REST API.
-				$this->init_rest_api();
-				
-				//start adding hooks
-				$this->init();
-				
-				//admin class init
-				$this->admin->init();
-				
-				//admin class init
-				$this->settings->init();
-				
-				//plugin install class init
-				$this->install->init();
-				
-				//plugin admin_notice class init
-				$this->admin_notice->init();													
-				
-				add_action( 'plugins_loaded', array( $this, 'on_plugins_loaded' ) );								
-				
-				add_action( 'admin_footer', array( $this, 'uninstall_notice') );	
-				add_action( 'plugin_action_links_' . plugin_basename( __FILE__ ), array( $this, 'ast_plugin_action_links' ) );	
-			}	
+			// Include required files.
+			$this->includes();
+					
+			// Init REST API.
+			$this->init_rest_api();
+			
+			//start adding hooks
+			$this->init();
+			
+			//admin class init
+			$this->admin->init();
+			
+			//admin class init
+			$this->settings->init();
+			
+			//plugin install class init
+			$this->install->init();
+			
+			//plugin admin_notice class init
+			$this->admin_notice->init();													
+			
+			add_action( 'plugins_loaded', array( $this, 'on_plugins_loaded' ) );								
+			
+			add_action( 'admin_footer', array( $this, 'uninstall_notice') );	
+			add_action( 'plugin_action_links_' . plugin_basename( __FILE__ ), array( $this, 'ast_plugin_action_links' ) );			
 		}	
 	}
 	
@@ -394,7 +405,7 @@ class Zorem_Woocommerce_Advanced_Shipment_Tracking {
 		$screen = get_current_screen();
 		
 		if ( 'plugins.php' == $screen->parent_file ) {
-			wp_enqueue_style( 'ast_styles', wc_advanced_shipment_tracking()->plugin_dir_url() . 'assets/css/admin.css', array(), wc_advanced_shipment_tracking()->version );
+			wp_enqueue_style( 'ast_styles', wc_advanced_shipment_tracking()->plugin_dir_url() . 'assets/css/admin.css', array(), time() );
 			$suffix = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min';
 			wp_enqueue_script( 'jquery-blockui', WC()->plugin_url() . '/assets/js/jquery-blockui/jquery.blockUI' . $suffix . '.js', array( 'jquery' ), '2.70', true );
 		}

@@ -35,26 +35,26 @@ jQuery(document).on("submit", "#wc_ast_upload_csv_form", function(){
 	}
 	
 	var regex = /([a-zA-Z0-9\s_\\.\-\(\):])+(.csv|.txt)$/;
-    if (regex.test(jQuery("#trcking_csv_file").val().toLowerCase())) {
+	if (regex.test(jQuery("#trcking_csv_file").val().toLowerCase())) {
 		if (typeof (FileReader) != "undefined") {
 			var reader = new FileReader();
-            reader.onload = function (e) {
-                
+			reader.onload = function (e) {
+				
 				var trackings = new Array();
-                var rows = e.target.result.split("\n");						 
+				var rows = e.target.result.split("\n");						 
 				
 				if(rows.length <= 1){
 					 alert('There are some issue with CSV file.');
 					 return false;
 				}		
-                
+				
 				for (var i = 1; i < rows.length; i++) {
-                    var cells = rows[i].split(",");
-                    if (cells.length > 1) {
-                        var tracking = {};
-                        tracking.order_id = cells[0];								 
-                        tracking.tracking_provider = cells[1];
-                        tracking.tracking_number = cells[2];
+					var cells = rows[i].split(",");
+					if (cells.length > 1) {
+						var tracking = {};
+						tracking.order_id = cells[0];								 
+						tracking.tracking_provider = cells[1];
+						tracking.tracking_number = cells[2];
 						 tracking.date_shipped = cells[3];
 						 tracking.status_shipped = cells[4];
 						 if(cells[5]){
@@ -66,8 +66,8 @@ jQuery(document).on("submit", "#wc_ast_upload_csv_form", function(){
 						 if(tracking.order_id){
 							trackings.push(tracking);	
 						 }						
-                    }
-                }  				
+					}
+				}  				
  			
 				var csv_length = trackings.length;
 				var run_data = 0; 
@@ -210,14 +210,14 @@ jQuery(document).on("submit", "#wc_ast_upload_csv_form", function(){
 					jQuery.ajaxQueue.run();					
 					run_data++;					
 				});											
-            
+			
 			}				
-            reader.readAsText(jQuery("#trcking_csv_file")[0].files[0]);						
-        } else {
-            alert(shipment_tracking_table_rows.i18n.browser_not_html);
-        }
-    } else {
-        alert(shipment_tracking_table_rows.i18n.upload_valid_csv_file);
+			reader.readAsText(jQuery("#trcking_csv_file")[0].files[0]);						
+		} else {
+			alert(shipment_tracking_table_rows.i18n.browser_not_html);
+		}
+	} else {
+		alert(shipment_tracking_table_rows.i18n.upload_valid_csv_file);
 	}
 	return false;
 });
@@ -256,23 +256,47 @@ jQuery(document).on("click", ".csv_upload_again", function(){
 
 jQuery(document).click(function(event){
 	var $trigger = jQuery(".provider_settings");
-    if($trigger !== event.target && !$trigger.has(event.target).length){
+	if($trigger !== event.target && !$trigger.has(event.target).length){
 		jQuery(".provider-settings-ul").hide();
-    }   
+	}   
+});
+jQuery(document).on("click", ".enable_carriers", function(){
+	jQuery('.provider-settings-ul').hide();
+	jQuery('#search_default_provider').val('');
+	jQuery(".search-carrier-icon").click();
+});
+jQuery(document).on("click", ".reset_providers", function(){	
+	jQuery('.provider-settings-ul').hide();
+	jQuery('div.shipping-carriers-selected-provider-message').show();
+	jQuery('#delete_provider_bulk').attr('data-remove', 'selected-page');
 });
 
-jQuery(document).on("click", "#provider-settings", function(){	
+jQuery(document).on("click", ".reset_providers.Deselect", function(){	
+	jQuery('.provider-settings-ul').hide();
+	jQuery('div.shipping-carriers-selected-provider-message, div.all-shipping-carriers-selected').hide();
+	jQuery('#delete_provider_bulk').attr('data-remove', 'selected-page');
+});
+
+jQuery(document).on("click", "#provider-settings", function(){
+	var data_remove_selected = jQuery('.provider-grid-row.grid-row').attr('data-shippment-providers');
+
+	if ( data_remove_selected == 'false' ) {
+		jQuery('.reset_providers').hide();
+	} else {
+		jQuery('.reset_providers').show();
+	}
+
 	jQuery('.provider-settings-ul').show();
 });
 
 jQuery(document).on("click", ".status_slide", function(){
 	var id = jQuery(this).val();
 	if(jQuery(this).prop("checked") == true){
-       var checked = 1;
+	   var checked = 1;
 	   jQuery(this).closest('.provider').addClass('active_provider');
 	   jQuery('#make_default_'+id).prop('disabled', false);
 	   jQuery('#default_label_'+id).removeClass('disable_label');
-    } else{
+	} else{
 		var checked = 0;
 		jQuery(this).closest('.provider').removeClass('active_provider');
 		jQuery('#make_default_'+id).prop('disabled', true);
@@ -317,7 +341,7 @@ jQuery(document).on("click", ".pagination_link", function(){
 			background: "#fff",
 			opacity: .6
 		}	
-    });
+	});
 
 	jQuery.ajax({
 		url: ajaxurl,		
@@ -348,7 +372,7 @@ jQuery(document).on( "click", ".search-icon", function(){
 			background: "#fff",
 			opacity: .6
 		}	
-    });
+	});
 
 	jQuery.ajax({
 		url: ajaxurl,		
@@ -371,12 +395,12 @@ jQuery(document).on("change", ".make_provider_default", function(){
 			background: "#fff",
 			opacity: .6
 		}	
-    });
+	});
 	if(jQuery(this).prop("checked") == true){
 	   jQuery('.make_provider_default').removeAttr('checked');
-       var checked = 1;	   
+	   var checked = 1;	   
 	   jQuery(this).prop('checked',true);	   
-    } else{
+	} else{
 		var checked = 0;		
 	}
 	var id = jQuery(this).data('id');
@@ -421,7 +445,7 @@ jQuery(document).on("click", ".remove", function(){
 			background: "#fff",
 			opacity: .6
 		}	
-    });
+	});
 	var r = confirm( shipment_tracking_table_rows.i18n.delete_provider );
 	if (r === true) {		
 	} else {
@@ -465,7 +489,7 @@ jQuery(document).on("click", ".edit_provider", function(){
 			background: "#fff",
 			opacity: .6
 		}	
-    });
+	});
 
 	var ajax_data = {
 		action: 'get_provider_details',
@@ -494,12 +518,12 @@ jQuery(document).on("click", ".edit_provider", function(){
 });
 
 function IsValidJSONString(str) {
-    try {
-        JSON.parse(str);
-    } catch (e) {
-        return false;
-    }
-    return true;
+	try {
+		JSON.parse(str);
+	} catch (e) {
+		return false;
+	}
+	return true;
 }
 
 jQuery(document).on("click", ".reset_default_provider", function(){
@@ -511,7 +535,7 @@ jQuery(document).on("click", ".reset_default_provider", function(){
 			background: "#fff",
 			opacity: .6
 		}	
-    });
+	});
 	
 	jQuery('#search_provider').removeAttr('value');
 	var provider_id = jQuery(form).find('#provider_id').val();
@@ -586,7 +610,7 @@ jQuery(document).on("submit", "#edit_provider_form", function(){
 			background: "#fff",
 			opacity: .6
 		}	
-    });
+	});
 	
 	jQuery('#search_provider').removeAttr('value');
 	
@@ -615,28 +639,59 @@ jQuery( ".thumb_url" ).blur(function() {
 });
 
 jQuery(document).on("click", ".bulk_select_provider", function(){
+	jQuery('#delete_provider_bulk').attr('data-remove', 'selected-page');
+	jQuery('div.all-shipping-carriers-selected').hide();
+	var length_get = jQuery('input[name="bulk_select_provider[]"]:checked').length;
+	jQuery('#selected_provider_total').text(length_get);
+
 	if (jQuery('input[name="bulk_select_provider[]"]:checked').length > 0) {
 		jQuery('#delete_provider_bulk').show();
+		jQuery('div.shipping-carriers-selected-provider-message').show();
 	} else {
 		jQuery('#delete_provider_bulk').hide();
+		jQuery('div.shipping-carriers-selected-provider-message').hide();
 	}
 });
 
+jQuery(document).on("click", ".remove_all_shipping_carrier", function(){	
+	jQuery('div.all-shipping-carriers-selected').show();
+	jQuery('div.shipping-carriers-selected-provider-message').hide();
+	jQuery('.bulk_select_provider').prop('checked', true);
+});
+
 jQuery(document).on("click", ".reset_providers", function(){	
-	
+	jQuery('#delete_provider_bulk').attr('data-remove', 'selected-page');
 	var reset_checked = jQuery(this).data('reset');	
+	var counter = 0;
 
 	if ( 1 == reset_checked ) {
 		jQuery('.bulk_select_provider').prop('checked', true);
 		jQuery('#delete_provider_bulk').show();
+		counter = jQuery('.bulk_select_provider:checked').length;
 	} else {
 		jQuery('.bulk_select_provider').prop('checked', false);
 		jQuery('#delete_provider_bulk').hide();
-	}	
+	}
+	jQuery('#selected_provider_total').text(counter);
+});
+
+jQuery(document).on("click", ".remove_all_shipping_carrier", function(){
+    jQuery('#delete_provider_bulk').attr('data-remove', 'all');
+});
+
+jQuery(document).on("click", ".remove_selected_shipping_carrier", function(){
+    jQuery('#delete_provider_bulk').attr('data-remove', 'selected-page');
+	jQuery('div.all-shipping-carriers-selected').hide();
+	jQuery('div.shipping-carriers-selected-provider-message').show();
+	var length_get = jQuery('input[name="bulk_select_provider[]"]:checked').length;
+	jQuery('#selected_provider_total').text(length_get);
 });
 
 jQuery(document).on("click", "#delete_provider_bulk", function(){	
-	
+	jQuery('div.all-shipping-carriers-selected').hide();
+	jQuery('div.shipping-carriers-selected-provider-message').hide();
+
+	var data_remove_selected = jQuery(this).attr('data-remove');
 	var selectedProviderValues = jQuery('input[name="bulk_select_provider[]"]:checked').map(function() {
 		return jQuery(this).val();
 	}).get();
@@ -647,23 +702,26 @@ jQuery(document).on("click", "#delete_provider_bulk", function(){
 			background: "#fff",
 			opacity: .6
 		}	
-    });
+	});
 	var r = confirm( shipment_tracking_table_rows.i18n.delete_provider );
-	if (r === true) {		
+	if (r === true) {
 	} else {
-		jQuery("#content1").unblock();	
+		jQuery('#delete_provider_bulk').hide();
+		jQuery('.bulk_select_provider').prop('checked', false);
+		jQuery("#content1").unblock();
 		return;
 	}
 	
 	jQuery('#search_provider').removeAttr('value');	
 	jQuery(".provider-settings-ul").hide();
-	
+
 	var nonce = jQuery( '#nonce_shipping_provider' ).val();	
 	var error;		
 	
 	var ajax_data = {
 		action: 'update_provider_status',
 		providers_id: selectedProviderValues,
+		data_remove_selected : data_remove_selected,
 		security: nonce,	
 	};
 	
@@ -688,9 +746,9 @@ jQuery(document).on("click", ".provider_actions_btn", function(){
 
 jQuery(document).click(function(event){
 	var $trigger = jQuery(".grid-provider-settings");
-    if($trigger !== event.target && !$trigger.has(event.target).length){
+	if($trigger !== event.target && !$trigger.has(event.target).length){
 		jQuery(".provider-action-ul").hide();
-    }   
+	}   
 });
 
 jQuery(document).on("click", ".upgrade_to_ast_pro", function(){		
@@ -704,8 +762,10 @@ jQuery(document).on("click", ".sync_providers", function(){
 });
 
 jQuery(document).on("click", ".sync_providers_btn", function(){
+	var btn = jQuery('.right_side_db_btn .sync_providers_btn');
+	btn.html('<div class="dot-carousel"></div>');	
 	
-	jQuery('.sync_providers_btn').attr("disabled", true);	
+	// jQuery('.sync_providers_btn').attr("disabled", true);	
 	jQuery('#reset_tracking_providers').val;
 	
 	var reset_checked = 0;
@@ -723,7 +783,7 @@ jQuery(document).on("click", ".sync_providers_btn", function(){
 			background: "#fff",
 			opacity: .6
 		}	
-    });
+	});
 
 	var ajax_data = {
 		action: 'sync_providers',
@@ -735,7 +795,9 @@ jQuery(document).on("click", ".sync_providers_btn", function(){
 		data: ajax_data,		
 		type: 'POST',
 		dataType: "json",
-		success: function(response) {			
+		success: function(response) {	
+			jQuery(".shipping_provider_msg").hide();
+			jQuery(".shipping_provider_msg_updated").css('display','block');
 			jQuery(".sync_provider_popup").unblock();	
 			jQuery(".provider_list").replaceWith(response.html);			
 			
@@ -778,9 +840,27 @@ jQuery(document).on("click", ".sync_providers_btn", function(){
 	});
 });
 
-jQuery(document).on("click", ".add_custom_provider", function(){
-	jQuery(".provider-settings-ul").hide();
+jQuery(document).on("click", ".enable_carriers, .provider_list div.add-provider-container", function(){
+	jQuery('#search_default_provider').val('');
+	jQuery(".search-carrier-icon").click();
+	jQuery(".provider-settings-ul").hide();	
 	jQuery('.add_provider_popup').slideOutForm();
+	// jQuery('.add_custom_carriers_popup').slideInForm();
+	jQuery('.custom_provider_instruction').show();
+	var isAddDefaultProvider = jQuery('.add_default_provider').length > 0;
+
+    // Show or hide .shipping_carriers_arrow_pagination based on the existence of .add_default_provider
+    if (isAddDefaultProvider) {
+        jQuery('.shipping_carriers_arrow_pagination').show();
+    } else {
+        jQuery('.shipping_carriers_arrow_pagination').hide();
+    }
+});
+
+jQuery(document).on("click", ".add_custom_carriers", function(){
+	jQuery(".provider-settings-ul").hide();
+	jQuery('.add_custom_carriers_popup').slideOutForm();
+	// jQuery('.add_provider_popup').slideInForm();
 	jQuery('.custom_provider_instruction').show();
 });
 
@@ -790,7 +870,69 @@ jQuery("#search_default_provider").keyup(function(event) {
 	}
 });
 
-jQuery(document).on( "click", ".search-carrier-icon", function(){	
+jQuery(document).on("click", ".arrow_pagination", function () {
+	
+	var number = jQuery(this).data('number');
+	var side = jQuery(this).data('side');
+
+	if (number === 0 && side === 'left') {
+		return; // Do nothing if on the first page and clicking left
+	}
+	jQuery('.add_provider_popup').animate({ scrollTop: 0 }, 'slow');
+	jQuery('.default_spinner').addClass('default_privder_list_spinner');
+	var div = jQuery('.top_carrier_section');
+	div.find(".spinner").addClass("active");
+
+	var ajax_data = {
+		action: 'shipping_pagination',
+		paged: number,
+		search:jQuery('#search_default_provider').val(),
+		security: jQuery('#nonce_shipping_pagination_provider').val(),
+	};
+
+	jQuery.ajax({
+		url: ajaxurl,
+		data: ajax_data,
+		type: 'POST',
+		success: function (response) {
+			jQuery('.default_spinner').removeClass('default_privder_list_spinner');
+			var div = jQuery('.top_carrier_section');
+			div.find(".spinner").removeClass("active");
+			jQuery(".arrow_pagination").each(function () {
+				var currentNumber = jQuery(this).data('number');
+				
+				if (side === 'left') {
+					currentNumber = (currentNumber > 0) ? currentNumber - 1 : 0;
+				} else {
+					currentNumber++;
+				}
+
+				jQuery(this).data('number', currentNumber).attr('data-number', currentNumber);
+			});
+
+			var leftValue = jQuery(".dashicons-arrow-left-alt.arrow_pagination").data('number');
+			if (leftValue <= 0) {
+				jQuery(".dashicons-arrow-left-alt.arrow_pagination").addClass('disabled');
+			} else {
+				jQuery(".dashicons-arrow-left-alt.arrow_pagination").removeClass('disabled');
+			}
+			jQuery(".add_provider_popup .default_privder_list").replaceWith(response);
+			
+			var data_total_provider = jQuery('.default_privder_list').data('total-provider');
+			if ( data_total_provider == 10 ) {
+				jQuery('.shipping_carriers_arrow_pagination').show();
+			} else {
+				jQuery('.shipping_carriers_arrow_pagination').hide();
+			}
+		},
+		error: function (response) {
+			console.log(response);
+		}
+	});
+});
+
+jQuery(document).on( "click", ".search-carrier-icon", function(){
+	
 	var search_term = jQuery('#search_default_provider').val();
 	var nonce = jQuery( '#nonce_shipping_provider' ).val();
 	var ajax_data = {
@@ -805,7 +947,7 @@ jQuery(document).on( "click", ".search-carrier-icon", function(){
 			background: "#fff",
 			opacity: .6
 		}	
-    });
+	});
 
 	jQuery.ajax({
 		url: ajaxurl,		
@@ -813,7 +955,22 @@ jQuery(document).on( "click", ".search-carrier-icon", function(){
 		type: 'POST',
 		success: function(response) {	
 			jQuery(".default_privder_list").html(response);
-			jQuery("#add_default_carrier_section").unblock();							
+			jQuery("#add_default_carrier_section").unblock();
+			var tempElement = jQuery('<div>').html(response);
+			var textContent = tempElement.find('.provider_msg').text();
+			if ( textContent == 'Shipping Carrier Not Found!' || textContent == 'Shipping Carrier Already Added' ) {
+				jQuery('.shipping_carriers_arrow_pagination').hide();
+			} else {
+				jQuery('.shipping_carriers_arrow_pagination').show();
+			}
+			var data_total_provider = jQuery('.data-shippment-total-provider').attr('data-shippment-total-provider');
+			if ( data_total_provider == 'true' ) {
+				jQuery('.shipping_carriers_arrow_pagination').show();
+			} else {
+				jQuery('.shipping_carriers_arrow_pagination').hide();
+			}
+			jQuery('.shipping_carriers_arrow_pagination .dashicons-arrow-left-alt').attr('data-number', 1);
+			jQuery('.shipping_carriers_arrow_pagination .dashicons-arrow-right-alt').attr('data-number', 2);
 		},
 		error: function(response) {	
 			console.log(response);				
@@ -872,11 +1029,19 @@ function refresh_shipping_carriers_list() {
 }
 
 jQuery(document).on("click", ".add_slidout_close", function(){
-	jQuery('.add_provider_popup').slideInForm();	
+	jQuery('.add_provider_popup').slideInForm();
+	jQuery('.add_custom_carriers_popup').slideInForm();
+});
+jQuery(document).on("click", ".add_slidout_custom_carriers_close", function(){
+	jQuery('.add_custom_carriers_popup').slideInForm();
+	jQuery('.add_provider_popup').slideInForm();
+});
+jQuery(document).on("click", ".right_side_db_btn button", function(){
+	// jQuery('.add_provider_popup').slideInForm();
 });
 
 jQuery(document).on("click", ".edit_slidout_close", function(){
-	jQuery('.edit_provider_popup').slideInForm();	
+	jQuery('.edit_provider_popup').slideInForm();
 });
 
 jQuery(document).on("click", ".close_synch_popup, .synch_slidout_close", function(){		
@@ -886,8 +1051,7 @@ jQuery(document).on("click", ".close_synch_popup, .synch_slidout_close", functio
 	jQuery(".synch_result").hide();
 	jQuery(".reset_db_message").hide();
 	jQuery(".view_synch_details").remove();
-	jQuery(".updated_details").remove();	
-	
+	jQuery(".updated_details").remove();
 	jQuery(".sync_providers_btn").show();
 	jQuery(".close_synch_popup").hide();
 });
@@ -927,8 +1091,8 @@ jQuery(document).on("click", "#hide_deleted_details", function(){
 
 function validate (input) {
 	if(jQuery(input).val().trim() == '' || jQuery(input).val().trim() == 0){
-        return false;
-    }
+		return false;
+	}
 }
 
 function showerror(element){
@@ -949,7 +1113,8 @@ jQuery(document).on("change", "#wc_ast_status_shipped", function(){
 
 jQuery(document).on("click", ".tab_input", function(){
 	var tab = jQuery(this).data('tab');
-	var label = jQuery(this).data('label');	
+	var label = jQuery(this).data('label');
+	jQuery('.zorem-layout__header .breadcums_page_heading').text(label);
 	var url = window.location.protocol + "//" + window.location.host + window.location.pathname+"?page=woocommerce-advanced-shipment-tracking&tab="+tab;
 	window.history.pushState({path:url},'',url);	
 });
@@ -996,7 +1161,6 @@ jQuery(document).on("click", ".woocommerce-save-button", function(e){
 	});
 	return false;
 });
-
 
 jQuery(document).on("change", "#wc_ast_settings_form .ast-settings-toggle,.order_status_toggle,.enable_order_status_email_input,.custom_order_color_select, #wc_ast_status_shipped", function(){	
 	jQuery('span.ast-accordion-btn button').prop("disabled", false);
@@ -1123,7 +1287,7 @@ jQuery(document).on("click", ".integration_slidout_close", function(){
 		var $formContainer = $(this);
 		$formContainer.addClass('slideout');
 		var htmlContent = '<div class="append_slideout"></div>';
-    	$('body').append(htmlContent);
+		$('body').append(htmlContent);
 		$('body').css('overflow', 'hidden');
 	};
 	$.fn.slideInForm = function() {
