@@ -55,6 +55,7 @@ class WC_Advanced_Shipment_Tracking_Admin_Notice {
 
 		add_action( 'admin_notices', array( $this, 'ast_return_for_woocommerce_notice' ) );
 		add_action( 'admin_init', array( $this, 'ast_return_for_woocommerce_notice_ignore' ) );
+
 	}
 	
 	public function ast_settings_admin_notice() {
@@ -410,5 +411,4 @@ class WC_Advanced_Shipment_Tracking_Admin_Notice {
 		</div>
 		<?php 				
 	}
-
 }
