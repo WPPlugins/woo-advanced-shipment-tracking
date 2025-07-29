@@ -13,7 +13,7 @@ class WC_AST_Tracker {
 	 *
 	 * @var string
 	 */
-	private static $api_url = 'https://test.zorem.dev/wp-json/zorem-usage-tracking/v1';
+	private static $api_url = 'https://tracking.zorem.com/wp-json/usage-tracking/v1/update';
 
 	/**
 	 * Initialize the main plugin function
@@ -47,9 +47,51 @@ class WC_AST_Tracker {
 	* init from parent mail class
 	*/
 	public function init() {
+		add_action( 'before_ast_settings', array( $this, 'usage_data_signup_box' ) );
+		add_action( 'wp_ajax_ast_activate_usage_data', array( $this, 'ast_activate_usage_data_fun') );
+		add_action( 'wp_ajax_ast_skip_usage_data', array( $this, 'ast_skip_usage_data_fun') );	
 		add_action( 'zorem_usage_tracker_send', array( $this, 'send_tracking_data' ) );
-		//add_action( 'wp_ajax_zorem_usage_tracker_send', array($this, 'send_tracking_data') );
-		//add_action( 'wp_ajax_nopriv_zorem_usage_tracker_send', array($this, 'send_tracking_data') );		
+		add_action( 'wp_ajax_zorem_usage_tracker_send', array($this, 'send_tracking_data') );
+		add_action( 'wp_ajax_nopriv_zorem_usage_tracker_send', array($this, 'send_tracking_data') );		
+	}
+
+	public function usage_data_signup_box() {
+		include 'views/usage_data_signup_box.php';
+	}
+
+	public function ast_activate_usage_data_fun() {
+		if ( ! current_user_can( 'manage_woocommerce' ) ) {
+			exit( 'You are not allowed' );
+		}
+		
+		check_ajax_referer( 'ast_usage_data_form', 'ast_usage_data_form_nonce' );
+
+		if ( isset( $_POST[ 'ast_optin_email_notification' ] ) ) {						
+			update_option( 'ast_optin_email_notification', wc_clean( $_POST[ 'ast_optin_email_notification' ] ) );
+		}
+
+		if ( isset( $_POST[ 'ast_enable_usage_data' ] ) ) {						
+			update_option( 'ast_enable_usage_data', wc_clean( $_POST[ 'ast_enable_usage_data' ] ) );			
+		}
+
+		if ( ! wp_next_scheduled ( 'zorem_usage_tracker_send' ) ) {
+			wp_schedule_event( time() + 10, 'daily', 'zorem_usage_tracker_send' );
+		}
+
+		update_option( 'ast_usage_data_selector', true );		
+	}
+
+	public function ast_skip_usage_data_fun() {
+
+		if ( ! current_user_can( 'manage_woocommerce' ) ) {
+			exit( 'You are not allowed' );
+		}
+
+		check_ajax_referer( 'ast_usage_skip_form', 'ast_usage_skip_form_nonce' );
+
+		wp_clear_scheduled_hook( 'zorem_usage_tracker_send' );
+
+		update_option( 'ast_usage_data_selector', true );
 	}
 
 	public function send_tracking_data() {
@@ -57,7 +99,7 @@ class WC_AST_Tracker {
 		if ( Constants::is_true( 'DOING_AJAX' ) ) {
 			return;
 		}
-
+		
 		// Update time first before sending to ensure it is set.
 		update_option( 'ast_usage_tracker_last_send', time() );
 
@@ -86,36 +128,33 @@ class WC_AST_Tracker {
 	public function get_tracking_data() {
 		$data = array();
 
+		$ast_enable_usage_data = get_option( 'ast_enable_usage_data', 0 );
+		$ast_optin_email_notification = get_option( 'ast_optin_email_notification', 0 );
+		
 		// General site info.
 		$data['url']   = home_url();
 		$data['email'] = get_option( 'admin_email' );
-		$data['theme'] = $this->get_theme_info();
+		$data['opt_in'] = $ast_optin_email_notification;
+		$data['plugin'] = 'Advanced Shipment Tracking for WooCommerce';
+		
+		if ( 1 == $ast_enable_usage_data ) {
 
-		// WordPress Info.
-		$data['wp'] = $this->get_wordpress_info();
+			$data['theme'] = $this->get_theme_info();
 
-		// Server Info.
-		$data['server'] = $this->get_server_info();
+			// WordPress Info.
+			$data['wp'] = $this->get_wordpress_info();
 
-		// Plugin info.
-		$all_plugins              = $this->get_all_plugins();
-		$data['active_plugins']   = $all_plugins['active_plugins'];
-		$data['inactive_plugins'] = $all_plugins['inactive_plugins'];		
+			// Server Info.
+			$data['server'] = $this->get_server_info();
 
-		// Payment gateway info.
-		$data['gateways'] = $this->get_active_payment_gateways();
+			// Plugin info.
+			$all_plugins              = $this->get_all_plugins();
+			$data['active_plugins']   = $all_plugins['active_plugins'];		
 
-		// WcPay settings info.
-		$data['wcpay_settings'] = $this->get_wcpay_settings();
+			// Shipping method info.
+			$data['shipping_methods'] = $this->get_active_shipping_methods();	
 
-		// Shipping method info.
-		$data['shipping_methods'] = $this->get_active_shipping_methods();
-
-		// Get all WooCommerce options info.
-		$data['settings'] = $this->get_all_woocommerce_options_values();		
-
-		// Mobile info.
-		$data['wc_mobile_usage'] = $this->get_woocommerce_mobile_usage();
+		}
 
 		return $data;
 	}
@@ -252,36 +291,7 @@ class WC_AST_Tracker {
 			'active_plugins'   => $active_plugins,
 			'inactive_plugins' => $plugins,
 		);
-	}
-
-	/**
-	 * Get a list of all active payment gateways.
-	 *
-	 * @return array
-	 */
-	public function get_active_payment_gateways() {
-		$active_gateways = array();
-		$gateways        = WC()->payment_gateways->payment_gateways();
-		foreach ( $gateways as $id => $gateway ) {
-			if ( isset( $gateway->enabled ) && 'yes' === $gateway->enabled ) {
-				$active_gateways[ $id ] = array(
-					'title'    => $gateway->title,
-					'supports' => $gateway->supports,
-				);
-			}
-		}
-
-		return $active_gateways;
-	}
-
-	/**
-	 * Get the settings of WooCommerce Payments plugin
-	 *
-	 * @return array
-	 */
-	public function get_wcpay_settings() {
-		return get_option( 'woocommerce_woocommerce_payments_settings' );
-	}
+	}	
 
 	/**
 	 * Get a list of all active shipping methods.
@@ -291,54 +301,23 @@ class WC_AST_Tracker {
 	public function get_active_shipping_methods() {
 		$active_methods   = array();
 		$shipping_methods = WC()->shipping()->get_shipping_methods();
+		global $wpdb;
+		
 		foreach ( $shipping_methods as $id => $shipping_method ) {
 			if ( isset( $shipping_method->enabled ) && 'yes' === $shipping_method->enabled ) {
+				
+				$shipping_stats = $wpdb->get_row( $wpdb->prepare( "SELECT FLOOR( SUM(total_sales) ) as revenue, COUNT(*) as orders, SUM(shipping_total) as shipping_charge FROM {$wpdb->prefix}wc_order_stats as stats LEFT JOIN {$wpdb->prefix}woocommerce_order_items as order_items ON(stats.order_id = order_items.order_id) WHERE order_items.order_item_name = %s", $shipping_method->method_title ) );
+				
+				//echo '<pre>';print_r($results);echo '</pre>';exit;
 				$active_methods[ $id ] = array(
-					'title'      => $shipping_method->title,
-					'tax_status' => $shipping_method->tax_status,
+					'title' => $shipping_method->method_title,
+					'orders' => $shipping_stats->orders,
+					'revenue' => $shipping_stats->revenue,
+					'shipping_charge' => $shipping_stats->shipping_charge,
 				);
 			}
 		}
 
 		return $active_methods;
-	}
-
-	/**
-	 * Get all options starting with woocommerce_ prefix.
-	 *
-	 * @return array
-	 */
-	public function get_all_woocommerce_options_values() {
-		return array(
-			'version'                               => WC()->version,
-			'currency'                              => get_woocommerce_currency(),
-			'base_location'                         => WC()->countries->get_base_country(),
-			'base_state'                            => WC()->countries->get_base_state(),
-			'base_postcode'                         => WC()->countries->get_base_postcode(),
-			'selling_locations'                     => WC()->countries->get_allowed_countries(),
-			'api_enabled'                           => get_option( 'woocommerce_api_enabled' ),
-			'weight_unit'                           => get_option( 'woocommerce_weight_unit' ),
-			'dimension_unit'                        => get_option( 'woocommerce_dimension_unit' ),
-			'download_method'                       => get_option( 'woocommerce_file_download_method' ),
-			'download_require_login'                => get_option( 'woocommerce_downloads_require_login' ),
-			'calc_taxes'                            => get_option( 'woocommerce_calc_taxes' ),
-			'coupons_enabled'                       => get_option( 'woocommerce_enable_coupons' ),
-			'guest_checkout'                        => get_option( 'woocommerce_enable_guest_checkout' ),
-			'checkout_login_reminder'               => get_option( 'woocommerce_enable_checkout_login_reminder' ),
-			'secure_checkout'                       => get_option( 'woocommerce_force_ssl_checkout' ),
-			'enable_signup_and_login_from_checkout' => get_option( 'woocommerce_enable_signup_and_login_from_checkout' ),
-			'enable_myaccount_registration'         => get_option( 'woocommerce_enable_myaccount_registration' ),
-			'registration_generate_username'        => get_option( 'woocommerce_registration_generate_username' ),
-			'registration_generate_password'        => get_option( 'woocommerce_registration_generate_password' ),
-		);
-	}
-
-	/**
-	 * Get info about WooCommerce Mobile App usage
-	 *
-	 * @return array
-	 */
-	public function get_woocommerce_mobile_usage() {
-		return get_option( 'woocommerce_mobile_app_usage' );
-	}
+	}	
 }

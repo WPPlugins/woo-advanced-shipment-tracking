@@ -2,9 +2,9 @@
 Contributors: zorem
 Tags: WooCommerce, delivery, shipping, shipment tracking, tracking
 Requires at least: 5.3
-Tested up to: 6.1
+Tested up to: 6.1.1
 Requires PHP: 7.2
-Stable tag: 3.5.1
+Stable tag: 3.5.2
 License: GPLv2 
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -104,6 +104,15 @@ Yes, if you use external shipping services that work with the WooCommerce REST A
 3. Select default shipping provider from setting page and add tracking number in order page.
 
 == Changelog ==
+
+= 3.5.2 =
+* Enhancement - Added admin message for Survey
+* Dev - Add validation in CSV Import when added short tracking number
+* Dev - Remove the TrackSip message for TrackShip connected but TrackShip For WooCommerce is not installed
+* Dev - Add Plain Fluid Tracking Info template
+* Dev - Delete old tracking from TrackShip while Replace tracking information in CSV Import
+* Dev - Change tracking info email template structure from Div to Table
+* Fix - Customizer save issue in Firefox
 
 = 3.5.1 =
 * Fix - Fatal Error - Error message: Uncaught Automaic\WooCommerce\Vendor\League\Container\Excep@on\NotFoundExcep@on: Alias (Automaic\WooCommerce\Internal\DataStores\Orders\CustomOrdersTableController) is not being managed by the container

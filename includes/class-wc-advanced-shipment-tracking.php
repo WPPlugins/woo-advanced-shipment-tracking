@@ -652,7 +652,7 @@ class WC_Advanced_Shipment_Tracking_Actions {
 		
 		$tracking_provider = isset( $_POST['tracking_provider'] ) ? wc_clean( $_POST['tracking_provider'] ) : '';
 		$tracking_number = isset( $_POST['tracking_number'] ) ? wc_clean( $_POST['tracking_number'] ) : '';
-		$tracking_number = str_replace( ' ', '', $tracking_number );				
+		//$tracking_number = str_replace( ' ', '', $tracking_number );				
 		
 		if ( strlen( $tracking_number ) > 0 && '' != $tracking_provider ) {	
 	
@@ -1020,7 +1020,7 @@ class WC_Advanced_Shipment_Tracking_Actions {
 			
 		if ( $link_format ) {
 			$searchVal = array( '%number%', str_replace( ' ', '', '%2 $ s' ) );
-			$tracking_number = str_replace( ' ', '', $tracking_item['tracking_number'] );
+			$tracking_number = $tracking_item['tracking_number'];
 			$replaceVal = array( $tracking_number, urlencode( $postcode ) );
 			$link_format = str_replace( $searchVal, $replaceVal, $link_format );
 			
