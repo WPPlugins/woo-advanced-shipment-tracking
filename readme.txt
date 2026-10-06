@@ -1,22 +1,20 @@
 === Advanced Shipment Tracking for WooCommerce ===
 Contributors: zorem, gaurav1092, eranzorem, satishzorem
-Tags: shipment tracking, order tracking, tracking number, fulfillment, shipping notifications
+Tags: shipment tracking, order tracking, tracking number, shipping, fulfillment
 Requires at least: 5.3
-Tested up to: 7.1
-Stable tag: 4.0.3
+Tested up to: 7.1.2
+Stable tag: 4.0.4
 Requires PHP: 7.2
 WC requires at least: 5.0
-WC tested up to: 11.1.0
+WC tested up to: 11.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Add tracking numbers, notify customers & manage every WooCommerce shipment from one place. 1010+ carriers, branded shipping notifications.
+The #1 WooCommerce shipment tracking plugin. Add tracking numbers, auto-update order status & send branded shipping notifications. 1010+ carriers.
 
 == Description ==
 
-**Add tracking numbers, notify customers, and manage every shipment — from one place.**
-
-Trusted by 80,000+ WooCommerce stores worldwide, Advanced Shipment Tracking (AST) is the #1 WooCommerce shipment tracking plugin. Add tracking numbers to orders and automatically share them with customers — stopping "Where is my order?" support tickets before they start and keeping shoppers informed from checkout to delivery.
+**Trusted by 80,000+ WooCommerce stores worldwide.** Advanced Shipment Tracking (AST) is the #1 WooCommerce shipment tracking plugin. Add tracking numbers to orders and automatically share them with customers — stopping "Where is my order?" support tickets before they start and keeping shoppers informed from checkout to delivery.
 
 When you ship an order, your customer instantly gets a tracking link in their order email and on their **My Account > Orders** page. No external accounts. No complex setup. No monthly fees.
 
@@ -29,7 +27,7 @@ Whether you ship 5 orders a day or 5,000, AST fits your workflow without adding 
 * **Add Tracking Numbers Instantly** — Add one or multiple tracking numbers per order from the Edit Order page or the order list. Takes seconds.
 * **"Shipped" & "Partially Shipped" Statuses** — Replace the default "Completed" status with "Shipped" and use "Partially Shipped" for split shipments, so customers always know the status of their order.
 * **Customizable Tracking Widget** — A responsive tracking widget appears in order emails and on My Account > Orders. Customize colors, layout, and content with a live preview customizer — no code required.
-* **1010+ Shipping Carriers Worldwide** — Pre-configured tracking links for USPS, UPS, FedEx, DHL, Royal Mail, Evri, DPD, Australia Post, Canada Post, Delhivery, PostNL, Correos, Japan Post, China Post, ePacket, and a thousand more — see the full regional carrier list below. [View the complete carrier list](https://docs.zorem.com/docs/ast-free/shipping-carriers/#shipping-carriers-list-options/).
+* **1010+ Shipping Carriers Worldwide** — Pre-configured tracking links for USPS, UPS, FedEx, DHL, Royal Mail, Australia Post, Canada Post, Delhivery, ePacket, La Poste, Correos, Japan Post, China Post, and hundreds more. [View the full carrier list](https://docs.zorem.com/docs/ast-free/shipping-carriers/#shipping-carriers-list-options/).
 * **Shipment Tracking REST API** — Let third-party shipping services, ERPs, and label generators push tracking data directly to your orders via the WooCommerce REST API. [API documentation](https://docs.zorem.com/docs/ast-free/add-tracking-to-orders/shipment-tracking-api/).
 * **Bulk CSV Import** — Upload a CSV to add tracking numbers to hundreds of orders at once. Perfect for high-volume stores and dropshippers. [CSV import guide](https://docs.zorem.com/docs/ast-free/add-tracking-to-orders/csv-import/).
 * **Works With Your Existing Shipping Tools** — Compatible with ShipStation, WooCommerce Shipping, Ordoro, Royal Mail Click & Drop, Sendcloud, Printful, AliExpress dropshipping, and all major label generators.
@@ -95,36 +93,15 @@ With TrackShip you can:
 
 AST is tested and compatible with the WooCommerce plugins you're already using:
 
-* **Shipping label tools** — ShipStation, WooCommerce Shipping, Ordoro, Sendcloud, Pirate Ship, Stamps.com, Shippo, EasyPost, Printful, Printify, Royal Mail Click & Drop
+* **Shipping label tools** — ShipStation, WooCommerce Shipping, Ordoro, Sendcloud, Pirate Ship, Printful, Royal Mail Click & Drop
 * **Email customizers** — Kadence WooMail, YayMail, WP HTML Mail, Woo Email Customizer
-* **Multi-vendor** — Dokan, WCFM Marketplace, Product Vendors, WC Vendors, MultiVendorX
-* **Inventory & ERP** — Veeqo, Linnworks, Katana, Zoho Inventory, and any system that can push tracking through the REST API
+* **Multi-vendor** — Dokan, WCFM Marketplace, Product Vendors
 * **Dropshipping** — AliExpress, CJ Dropshipping, DSers, Spocket, Zendrop
 * **PDF invoices** — PDF Invoices & Packing Slips for WooCommerce, WooCommerce PDF Invoices
-* **SMS notifications** — SMS for WooCommerce, YITH WooCommerce SMS Notifications, Twilio, WhatsApp
+* **SMS notifications** — SMS for WooCommerce, YITH WooCommerce SMS Notifications
 * **Custom order numbers** — Sequential Order Number, WooCommerce Custom Order Numbers
 
 [Full compatibility list →](https://docs.zorem.com/docs/ast-free/compatibility/)
-
-= 1010+ Shipping Carriers Worldwide =
-
-AST ships with predefined tracking links for over 1010 carriers, so the "Track" button in your customer's email always points to the right place. A sample of what's supported out of the box:
-
-**United States & Canada** — USPS, UPS, FedEx, DHL Express, DHL eCommerce, OnTrac, LaserShip, GSO, Lone Star Overnight, Spee-Dee Delivery, Pitney Bowes, Canada Post, Purolator.
-
-**United Kingdom & Ireland** — Royal Mail, Parcelforce, Evri (Hermes), DPD UK, Yodel, DX, Tuffnells, An Post, Fastway.
-
-**Europe** — DPD, GLS, DHL Paket, Deutsche Post, PostNL, Bpost, Colissimo, La Poste, Chronopost, Mondial Relay, Correos, SEUR, MRW, CTT, Poste Italiane, BRT, InPost, Swiss Post, PostNord, Posti, Bring, Omniva, TNT.
-
-**Asia Pacific** — Australia Post, StarTrack, Sendle, New Zealand Post, Japan Post, Yamato Transport, Sagawa Express, China Post, China EMS, SF Express, Cainiao, 4PX, Yun Express, Yanwen, ePacket, Korea Post, CJ Logistics, Singapore Post, Pos Malaysia, Ninja Van, J&T Express, Flash Express, Kerry Express.
-
-**India** — Delhivery, Blue Dart, DTDC, India Post, Ecom Express, XpressBees, Shiprocket.
-
-**Middle East, Africa & Latin America** — Aramex, Emirates Post, Saudi Post, Türkiye PTT, Skynet, Correios, Estafeta.
-
-Also supported: Asendia, Landmark Global, DoorDash, and hundreds of regional and last-mile carriers.
-
-[View the complete carrier list →](https://docs.zorem.com/docs/ast-free/shipping-carriers/shipping-carriers-reference/)
 
 = Translations =
 
@@ -163,6 +140,15 @@ Upload the `woo-advanced-shipment-tracking` folder to `/wp-content/plugins/` and
 
 **Migrating from WooCommerce Shipment Tracking (official)?**
 AST automatically detects and migrates all existing tracking data when you activate it. No manual work needed.
+
+== Screenshots ==
+
+1. The shipment tracking widget in your customer's order email — carrier logo, tracking number, shipped date and a one-click Track Order button, with a progress bar showing where the parcel is.
+2. 1010+ pre-configured shipping carriers worldwide, from USPS, UPS, FedEx and DHL to Australia Post, India Post, La Poste and Japan Post. Switch on the ones you ship with and the tracking links are built for you.
+3. Add a tracking number to any WooCommerce order in seconds — pick the carrier, enter the number, and mark the order Shipped. The customer is emailed automatically.
+4. See tracking for every order at a glance: the Shipment Tracking column on the WooCommerce orders list shows the carrier, tracking number and who added it.
+5. Customers find their tracking on My Account > Orders too, with the same Track Order button — no support ticket, no "where is my order?" email.
+6. Import tracking numbers for hundreds of orders at once from a CSV file, matching the date format your shipping tool exports.
 
 == Frequently Asked Questions ==
 
@@ -247,36 +233,11 @@ No. AST is built for performance. It loads tracking assets only on admin order p
 Yes. AST is compatible with popular custom order number plugins. You can use custom order numbers in the CSV import. See the [compatibility list](https://docs.zorem.com/docs/ast-free/compatibility/) for supported plugins.
 
 
-= How do I track a WooCommerce order? =
-
-With AST installed, every order you ship carries its tracking number and shipping carrier. Customers get a clickable "Track" button in their shipping notification email and on **My Account > Orders**, which opens the tracking page on the carrier's website. Store owners can see the tracking number for every order directly in the **Shipment Tracking** column on the WooCommerce orders list.
-
-= Can customers track their order without logging in? =
-
-Yes. Guest customers can use the standard WooCommerce order tracking page by entering their order ID and billing email, and the tracking number and "Track" link from AST appear there. The tracking link is also included in the order email, so no account is needed.
-
-= Does AST work with Royal Mail, Evri, DPD, or other UK carriers? =
-
-Yes. AST includes predefined tracking links for Royal Mail, Parcelforce, Evri (Hermes), DPD UK, Yodel, DX, Tuffnells, and other UK and Ireland carriers. AST PRO also integrates directly with Royal Mail Click & Drop so tracking numbers import automatically when labels are created.
-
-= Does AST work with Sendcloud, Shippo, Pirate Ship, or Stamps.com? =
-
-Yes. AST PRO imports tracking numbers automatically from Sendcloud, Pirate Ship, Stamps.com, ShipStation, WooCommerce Shipping, Ordoro, and Royal Mail Click & Drop. With AST Free, tracking from any of these tools can be added by CSV import or pushed in through the Shipment Tracking REST API.
-
-= Can I rename the "Completed" order status to "Shipped"? =
-
-Yes. AST lets you replace WooCommerce's default "Completed" status with "Shipped", and adds a "Partially Shipped" status for orders that go out in more than one package. Both statuses have their own customizable customer emails.
-
-= Does AST work with WPML or other multilingual plugins? =
-
-Yes. AST is tested with WPML and WooCommerce Multilingual, and is compatible with Weglot. Tracking widget strings, order statuses, and shipping notification emails can all be translated per language.
-
-= Which shipping carriers does AST support for dropshipping from China? =
-
-AST covers the carriers dropshippers depend on, including ePacket, Yanwen, Yun Express, China Post, China EMS, 4PX, Cainiao, SF Express, and J&T Express. Supplier tracking numbers can be imported in bulk from a CSV file.
-
-
 == Changelog ==
+
+= 4.0.4 =
+* Dev – Tested with WooCommerce 11.1.2 and WordPress 7.1.2
+* Security – The email customizer preview is now limited to store administrators
 
 = 4.0.3 =
 * Dev – Tested with WooCommerce 11.1.0 and WordPress 7.1
