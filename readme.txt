@@ -3,10 +3,10 @@ Contributors: zorem, gaurav1092, eranzorem, satishzorem
 Tags: shipment tracking, order tracking, tracking number, fulfillment, shipping notifications
 Requires at least: 5.3
 Tested up to: 7.2
-Stable tag: 4.0.9
+Stable tag: 4.1.0
 Requires PHP: 7.2
 WC requires at least: 5.0
-WC tested up to: 11.3.1
+WC tested up to: 11.3.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -279,6 +279,10 @@ Yes. AST is compatible with popular custom order number plugins. You can use cus
 * Dev – Tested with WooCommerce 11.3.1 and WordPress 7.2 (pre-release)
 
 == Changelog ==
+
+= 4.1.0 =
+* Dev – Tested with WooCommerce 11.3.2 and WordPress 7.2
+* New – AI agents can now view, add and remove shipment tracking on your orders. See the new Agents OS tab on the settings page to get started (requires WordPress 6.9 or later).
 
 = 4.0.9 =
 * Dev – Tested with WooCommerce 11.3.1 and WordPress 7.2 (pre-release)
